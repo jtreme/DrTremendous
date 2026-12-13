@@ -17,7 +17,8 @@
   color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;touch-action:manipulation}
+button,.controls,.top,#recap,#pins{touch-action:manipulation}
 html,body{height:100%;margin:0}
 body{background:var(--night);color:var(--ink);font-family:var(--body);overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -783,6 +784,8 @@ function silentWav(){const sr=8000,n=4000,b=new Uint8Array(44+n),dv=new DataView
   let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(t)}
 function mediaChannel(on){try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch(e){}
   try{if(on){if(!sil){sil=new Audio(silentWav());sil.loop=true;sil.setAttribute('playsinline','');sil.preload='auto'}const p=sil.play();if(p&&p.catch)p.catch(()=>{})}else if(sil)sil.pause()}catch(e){}}
+let lastTap=0;document.addEventListener('touchend',e=>{const now=Date.now(),t=e.target;if(now-lastTap<350&&t&&t.closest&&t.closest('button')){e.preventDefault();t.closest('button').click()}lastTap=now},{passive:false});
+document.addEventListener('gesturestart',e=>{if(e.target!==cvs)e.preventDefault()});
 const wake=()=>{if(soundOn&&actx&&actx.state!=='running'){try{actx.resume()}catch(e){}}};
 ['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wake,true));
 document.addEventListener('visibilitychange',()=>{if(!actx)return;try{if(document.hidden){actx.suspend();if(sil)sil.pause()}else if(soundOn){actx.resume();if(sil){const p=sil.play();if(p&&p.catch)p.catch(()=>{})}}}catch(e){}});
