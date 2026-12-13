@@ -61,6 +61,10 @@ button:focus-visible,#gl:focus-visible{outline:3px solid var(--brass);outline-of
 #ask button{font-size:17px;padding:.7em 1.7em}
 #skip{background:none!important;border-color:transparent!important;text-decoration:underline;font-size:14px!important;padding:.7em .6em!important}
 #np{font-size:clamp(15px,2.3vh,19px)!important;font-weight:600}
+/* the question sits on its own dark card so it reads over snow, brass and glass alike */
+#ask{position:relative;box-sizing:border-box;max-width:25em;padding:14px 14px 4px;border-radius:20px;background:rgba(9,11,32,.84);border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#ask #np{color:#fff;text-shadow:none;margin:0 0 4px;min-height:0;text-wrap:balance}
+#ask #added{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);width:max-content;max-width:92vw;min-height:0;padding:.3em 1em;border-radius:999px;background:rgba(9,11,32,.86);border:1px solid rgba(255,215,94,.5);text-shadow:none;pointer-events:none}
 #fail{position:fixed;inset:0;display:none;align-items:center;justify-content:center;padding:24px;text-align:center;color:var(--muted)}
 </style>
 <canvas id="gl" tabindex="0" aria-label="3D snow globe. Drag to turn it, scroll to zoom, press Enter to shake."></canvas>
@@ -71,9 +75,9 @@ button:focus-visible,#gl:focus-visible{outline:3px solid var(--brass);outline-of
   <p class="hint" id="hint">Answer a few quick questions about your year and hear it turn into a song.</p>
 </header>
 <div class="controls">
-  <p id="added" aria-live="polite"></p>
-  <p id="np" aria-live="polite"></p>
   <div id="ask" hidden>
+    <p id="added" aria-live="polite"></p>
+    <p id="np" aria-live="polite"></p>
     <button class="gold" id="yes" type="button">Yes, I did</button>
     <button id="no" type="button">No</button>
     <button id="skip" type="button">Skip the rest</button>
