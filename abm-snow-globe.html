@@ -629,14 +629,13 @@ const confetti=[],cfR=rng(77),CF=[0xffd75e,0xff5a6a,0x7fd6ff,0x8be28b,0xffffff];
 for(let i=0;i<16;i++){const m=add(svGrp,new T.BoxGeometry(.024,.024,.004),hot(CF[i%5],1.5),(cfR()-.5)*.68,.1+cfR()*.6,(cfR()-.5)*.3+.05);m.rotation.set(cfR()*3,cfR()*3,cfR()*3);confetti.push(m)}
 
 // ---------- things with no question, to find
-const pup=new T.Group();pup.position.set(2.2,H(2.2,-.15),-.15);pup.rotation.y=-.5;world.add(pup);
-const fur=std(0x8a8f9c),furD=std(0x5d6270),ink=std(0x15151c);
-add(pup,new T.SphereGeometry(.07,12,10),fur,0,.085,0).scale.set(1,.85,1.5);add(pup,new T.SphereGeometry(.055,12,10),fur,0,.16,.1);
-add(pup,new T.ConeGeometry(.03,.06,8),fur,0,.15,.16).rotation.x=Math.PI/2;add(pup,new T.SphereGeometry(.012,6,6),ink,0,.155,.19);
-[-.03,.03].forEach(x=>add(pup,new T.ConeGeometry(.018,.045,6),furD,x,.215,.09));[-.022,.022].forEach(x=>add(pup,new T.SphereGeometry(.008,6,6),ink,x,.175,.147));
-const tail=new T.Group();tail.position.set(0,.1,-.09);pup.add(tail);add(tail,new T.ConeGeometry(.022,.1,6),furD,0,.03,-.04).rotation.x=-1;
-add(pup,new T.TorusGeometry(.046,.014,6,14),std(0xcc1f2d),0,.125,.07).rotation.x=Math.PI/2-.5;
-[[-.04,.06],[.04,.06],[-.04,-.06],[.04,-.06]].forEach(p=>add(pup,new T.CylinderGeometry(.013,.013,.05,6),furD,p[0],.025,p[1]));
+// a spreadsheet cell planted in the snow, for everyone who has taken the Excel class
+const xl=new T.Group();xl.position.set(2.2,H(2.2,-.15)-.01,-.15);xl.rotation.y=.45;world.add(xl);const ink=std(0x15151c);
+{const cell=tex(400,190,(c,w,h)=>{c.fillStyle='#ffffff';c.fillRect(0,0,w,h);c.fillStyle='#e9eef0';c.fillRect(0,0,w,40);c.fillStyle='#5b6670';c.font='italic 700 26px Georgia, serif';c.textBaseline='middle';c.fillText('fx',14,21);
+   c.fillStyle='#15151c';c.font='700 46px "Courier New", monospace';c.textAlign='center';c.fillText('=XLOOKUP(',w/2,88);c.font='700 34px "Courier New", monospace';c.fillText('"you",ABM)',w/2,140);
+   c.strokeStyle='#1d6f42';c.lineWidth=12;c.strokeRect(6,6,w-12,h-12);c.fillStyle='#1d6f42';c.fillRect(w-30,h-30,30,30);c.strokeStyle='#fff';c.lineWidth=4;c.strokeRect(w-30,h-30,32,32)});
+ const m=new T.MeshStandardMaterial({map:cell,emissiveMap:cell,emissive:0xffffff,emissiveIntensity:.6,roughness:.8,side:T.DoubleSide});
+ add(xl,new T.BoxGeometry(.56,.27,.02),[iron,iron,iron,iron,m,m],0,.36,0);[-.2,.2].forEach(x=>add(xl,new T.CylinderGeometry(.012,.014,.24,6),iron,x,.12,0));lump(xl,0,.505,0,.26,.025,.03)}
 const bird=new T.Group();bird.position.set(-2.4,H(-2.4,.5)+1.085,.5);bird.rotation.y=.9;world.add(bird);
 const redB=std(0xd3202f);add(bird,new T.SphereGeometry(.035,10,8),redB,0,.03,0).scale.set(1,1,1.3);add(bird,new T.SphereGeometry(.026,10,8),redB,0,.066,.03);
 add(bird,new T.ConeGeometry(.012,.035,6),redB,0,.1,.02);add(bird,new T.ConeGeometry(.009,.026,6),std(0xe9a83a),0,.062,.062).rotation.x=Math.PI/2;add(bird,new T.ConeGeometry(.014,.06,6),redB,0,.03,-.065).rotation.x=-Math.PI/2+.3;
@@ -667,7 +666,7 @@ const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);ad
 // invisible, generous tap targets so small things can be found on a phone
 const HIT=new T.MeshBasicMaterial({visible:false}),hit=(g,r,x,y,z)=>add(g,new T.SphereGeometry(r,8,6),HIT,x||0,y||0,z||0);
 {const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';hit(m1,.16,0,.06,0);const m2=mug(el,0,2.12,.7,1.25);m2.userData.egg='an ABM mug on the grain elevator';hit(m2,.16,0,.06,0);const m3=mug(tr,-.14,.7,0,1.2);m3.userData.egg='an ABM mug on the tractor';hit(m3,.16,0,.06,0)}
-const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(pup,.28,0,.12,.03);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';pup.userData.egg='Mr. Wolf';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
+const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(xl,.3,0,.34,0);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';xl.userData.egg='the XLOOKUP. No #N/A here';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
 
 // shadows
 world.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial){o.receiveShadow=true;if(!o.userData.ground)o.castShadow=true}});
@@ -1048,7 +1047,7 @@ function frame(now){
   painters.forEach((w,i)=>{w.arms[1].rotation.x=-1.25+(reduce?0:.22*Math.sin(t*5+i*2))});
   const fl=reduce?1:.8+.2*Math.sin(t*11)+.12*Math.sin(t*23.7);fireL.intensity=1.3*fl;flames.forEach((f,i)=>{f.scale.set(1,.8+.35*Math.sin(t*(9+i*3.1)+i),1)});candle.scale.setScalar(.9+.2*fl);
   guide.arms[1].rotation.z=reduce?2.4:2.3+.5*Math.sin(t*6);
-  if(!reduce){confetti.forEach((m,i)=>{const c=(t*.13+i*.0625)%1;m.position.y=.76-c*.68;m.rotation.x=t*2+i;m.rotation.y=t*1.3+i*2});tail.rotation.y=.6*Math.sin(t*9);dogTail.rotation.y=.5*Math.sin(t*7);
+  if(!reduce){confetti.forEach((m,i)=>{const c=(t*.13+i*.0625)%1;m.position.y=.76-c*.68;m.rotation.x=t*2+i;m.rotation.y=t*1.3+i*2});dogTail.rotation.y=.5*Math.sin(t*7);
     const c=(t*.38)%1,f=Math.min(1,c/.6);bball.position.set(.14-f*.39,f<1?.5+f*.17+Math.sin(f*Math.PI)*.3:Math.max(.04,.67-(c-.6)*1.9),0);drt.arms.forEach(a=>a.rotation.x=c<.1?-1.5-c*11:-2.6)}
   else drt.arms.forEach(a=>a.rotation.x=-2.6);
   const cyc=(t%5)/5,who=Math.floor(t/5)%2,lit=cyc>.5&&cyc<.86;
