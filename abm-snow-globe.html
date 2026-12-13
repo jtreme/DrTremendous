@@ -302,7 +302,7 @@ function mug(p,x,y,z,s){const g=new T.Group();g.position.set(x,y,z);g.scale.setS
   add(g,new T.CylinderGeometry(.06,.055,.12,16),MUG,0,.06,0);add(g,new T.TorusGeometry(.06,.008,6,18),RIM,0,.12,0).rotation.x=Math.PI/2;
   add(g,new T.CircleGeometry(.054,16),COCOA,0,.116,0).rotation.x=-Math.PI/2;const h=add(g,new T.TorusGeometry(.035,.011,6,12,Math.PI),MUG,.06,.06,0);h.rotation.z=-Math.PI/2;return g}
 const disc=tex(128,128,(c,w)=>{const g=c.createRadialGradient(64,64,0,64,64,64);g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.75,'rgba(255,255,255,.8)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,w)});
-const sign=(txt,bg,w,h,fs)=>tex(w,h,(c)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle='#fff';c.font='700 '+fs+'px Figtree, Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,h/2+2)});
+const sign=(txt,bg,w,h,fs,fg)=>tex(w,h,(c)=>{c.fillStyle=bg;c.fillRect(0,0,w,h);c.fillStyle=fg||'#fff';c.font='700 '+fs+'px Figtree, Arial, sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(txt,w/2,h/2+2)});
 // ---------- terrain
 {const rings=30,segs=96,pos=[0,H(0,0),0],idx=[];
  for(let i=1;i<=rings;i++){const r=RT*i/rings;for(let j=0;j<segs;j++){const a=j/segs*TAU,x=Math.cos(a)*r,z=Math.sin(a)*r;pos.push(x,H(x,z),z)}}
@@ -636,14 +636,27 @@ const bird=new T.Group();bird.position.set(-2.4,H(-2.4,.5)+1.085,.5);bird.rotati
 const redB=std(0xd3202f);add(bird,new T.SphereGeometry(.035,10,8),redB,0,.03,0).scale.set(1,1,1.3);add(bird,new T.SphereGeometry(.026,10,8),redB,0,.066,.03);
 add(bird,new T.ConeGeometry(.012,.035,6),redB,0,.1,.02);add(bird,new T.ConeGeometry(.009,.026,6),std(0xe9a83a),0,.062,.062).rotation.x=Math.PI/2;add(bird,new T.ConeGeometry(.014,.06,6),redB,0,.03,-.065).rotation.x=-Math.PI/2+.3;
 
-const hoop=new T.Group();hoop.position.set(-2.95,H(-2.95,-1.85)-.01,-1.85);hoop.rotation.y=.55;world.add(hoop);
+const hoop=new T.Group();hoop.position.set(-2.85,H(-2.85,-1.55)-.01,-1.55);hoop.rotation.y=-1.27;world.add(hoop);
 add(hoop,new T.CylinderGeometry(.016,.02,.74,8),iron,-.34,.37,0);add(hoop,new T.BoxGeometry(.02,.17,.24),std(0xffffff),-.31,.74,0);add(hoop,new T.BoxGeometry(.004,.07,.1),std(0xcc1f2d),-.298,.71,0);
 add(hoop,new T.TorusGeometry(.046,.007,6,18),hot(0xff7a2a,1.3),-.25,.67,0).rotation.x=Math.PI/2;
 add(hoop,new T.CylinderGeometry(.045,.03,.07,10,1,true),new T.MeshStandardMaterial({color:0xffffff,wireframe:true}),-.25,.633,0);
 const blonde=std(0xf2d16b,{roughness:.6}),drt=person(0xcc1f2d,0xf2d16b,SK[0],0xffffff);drt.g.position.set(.2,0,0);{const pom=drt.g.children.find(c=>c.isMesh&&Math.abs(c.position.y-.565)<.001);if(pom)drt.g.remove(pom)}add(drt.g,new T.SphereGeometry(.024,8,6),std(0xcc1f2d),0,.52,-.08);const pony=add(drt.g,new T.SphereGeometry(.034,10,8),blonde,0,.45,-.125);pony.scale.set(.75,1.9,.75);pony.rotation.x=.35;drt.g.rotation.y=-Math.PI/2;hoop.add(drt.g);
-[-1,1].forEach(k=>add(drt.g,new T.BoxGeometry(.055,.04,.11),hot(0xff4fa3,1.25),k*.045,.02,.02));
-add(drt.g,new T.PlaneGeometry(.13,.055),std(0xffffff,{map:sign('TREME','#cc1f2d',130,55,30)}),0,.3,-.1).rotation.y=Math.PI;
+[-1,1].forEach(k=>add(drt.g,new T.BoxGeometry(.07,.055,.14),hot(0xff3d9a,1.7),k*.048,.027,.02));
+{const jm=sign('TREME','#ffffff',200,80,58,'#cc1f2d');add(drt.g,new T.PlaneGeometry(.17,.07),new T.MeshStandardMaterial({map:jm,emissiveMap:jm,emissive:0xffffff,emissiveIntensity:.55,roughness:.8}),0,.29,-.102).rotation.y=Math.PI}
 const bball=add(hoop,new T.SphereGeometry(.036,12,10),std(0xe8742a),.14,.5,0);
+
+// a gray dog with a white chest and reindeer antlers, sitting by the ornament table
+const dog=new T.Group();dog.position.set(.3,H(.3,2.6),2.6);dog.rotation.y=.25;world.add(dog);
+{const gy=std(0x5b6069,{roughness:.75}),gl=std(0x777c86,{roughness:.75}),wh=std(0xffffff),ant=std(0x5a2e1c,{roughness:.35,metalness:.35}),hol=std(0x1f9d57),ber=hot(0xff3040,1.3);
+ const el=(r,m,x,y,z,sx,sy,sz)=>{const o=add(dog,new T.SphereGeometry(r,14,12),m,x,y,z);o.scale.set(sx,sy,sz);return o};
+ el(.085,gy,0,.075,-.05,1.15,.85,1.1);el(.075,gy,0,.16,.01,1,1.35,.95).rotation.x=-.25;el(.05,wh,0,.15,.07,.6,1,.32).rotation.x=-.25;
+ [-1,1].forEach(k=>{add(dog,new T.CylinderGeometry(.019,.017,.15,8),gy,k*.042,.085,.075);el(.022,wh,k*.042,.014,.09,1,.65,1.25);el(.026,gy,k*.085,.02,.02,1,.75,1.5);el(.016,wh,k*.085,.014,.055,1,.7,1)});
+ el(.072,gy,0,.285,.05,1.12,.95,1);el(.045,gl,0,.262,.105,1.15,.8,1);el(.017,ink,0,.272,.145,1.1,.8,.8);[-1,1].forEach(k=>{el(.0105,ink,k*.03,.305,.108,1,1,1);el(.026,gy,k*.068,.3,.03,.5,1,.8).rotation.z=k*.5});
+ add(dog,new T.TorusGeometry(.066,.012,6,18,Math.PI),ant,0,.3,.035).rotation.y=0;
+ [-1,1].forEach(k=>{const a=new T.Group();a.position.set(k*.045,.35,.035);a.rotation.z=-k*.28;dog.add(a);add(a,new T.CylinderGeometry(.009,.012,.12,6),ant,0,.06,0);
+   [[.04,.035,.7],[.075,.03,-.75],[.1,.022,.6]].forEach(t=>{const b=add(a,new T.CylinderGeometry(.007,.008,t[1]*1.6,5),ant,k*Math.sin(t[2])*t[1]*.7,t[0]+Math.cos(t[2])*t[1]*.5,0);b.rotation.z=-k*t[2]});
+   const lf=add(a,new T.SphereGeometry(.02,8,6),hol,k*.012,.006,.012);lf.scale.set(1.3,.35,.8);const lf2=add(a,new T.SphereGeometry(.018,8,6),hol,-k*.014,.01,.012);lf2.scale.set(1.2,.35,.8);lf2.rotation.z=.8;add(a,new T.SphereGeometry(.008,6,6),ber,0,.012,.024);add(a,new T.SphereGeometry(.007,6,6),ber,k*.012,.018,.02)})}
+const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);add(dogTail,new T.ConeGeometry(.016,.11,6),std(0x5b6069),0,0,-.05).rotation.x=-Math.PI/2;
 
 // ---------- hidden mugs
 mug(hall,1.45,1.615,.35,1.25).rotation.y=1;
@@ -1023,7 +1036,7 @@ function frame(now){
   painters.forEach((w,i)=>{w.arms[1].rotation.x=-1.25+(reduce?0:.22*Math.sin(t*5+i*2))});
   const fl=reduce?1:.8+.2*Math.sin(t*11)+.12*Math.sin(t*23.7);fireL.intensity=1.3*fl;flames.forEach((f,i)=>{f.scale.set(1,.8+.35*Math.sin(t*(9+i*3.1)+i),1)});candle.scale.setScalar(.9+.2*fl);
   guide.arms[1].rotation.z=reduce?2.4:2.3+.5*Math.sin(t*6);
-  if(!reduce){confetti.forEach((m,i)=>{const c=(t*.13+i*.0625)%1;m.position.y=.76-c*.68;m.rotation.x=t*2+i;m.rotation.y=t*1.3+i*2});tail.rotation.y=.6*Math.sin(t*9);
+  if(!reduce){confetti.forEach((m,i)=>{const c=(t*.13+i*.0625)%1;m.position.y=.76-c*.68;m.rotation.x=t*2+i;m.rotation.y=t*1.3+i*2});tail.rotation.y=.6*Math.sin(t*9);dogTail.rotation.y=.5*Math.sin(t*7);
     const c=(t*.38)%1,f=Math.min(1,c/.6);bball.position.set(.14-f*.39,f<1?.5+f*.17+Math.sin(f*Math.PI)*.3:Math.max(.04,.67-(c-.6)*1.9),0);drt.arms.forEach(a=>a.rotation.x=c<.1?-1.5-c*11:-2.6)}
   else drt.arms.forEach(a=>a.rotation.x=-2.6);
   const cyc=(t%5)/5,who=Math.floor(t/5)%2,lit=cyc>.5&&cyc<.86;
