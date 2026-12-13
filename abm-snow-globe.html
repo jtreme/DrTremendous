@@ -667,7 +667,7 @@ const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);ad
 // invisible, generous tap targets so small things can be found on a phone
 const HIT=new T.MeshBasicMaterial({visible:false}),hit=(g,r,x,y,z)=>add(g,new T.SphereGeometry(r,8,6),HIT,x||0,y||0,z||0);
 {const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';hit(m1,.16,0,.06,0);const m2=mug(el,0,2.12,.7,1.25);m2.userData.egg='an ABM mug on the grain elevator';hit(m2,.16,0,.06,0);const m3=mug(tr,-.14,.7,0,1.2);m3.userData.egg='an ABM mug on the tractor';hit(m3,.16,0,.06,0)}
-const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(pup,.28,0,.12,.03);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';pup.userData.egg='a wolf pup';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
+const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(pup,.28,0,.12,.03);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';pup.userData.egg='Mr. Wolf';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
 
 // shadows
 world.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial){o.receiveShadow=true;if(!o.userData.ground)o.castShadow=true}});
