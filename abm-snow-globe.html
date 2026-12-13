@@ -459,6 +459,8 @@ const flames=[[0,.2,0xff7a1a,.09,.3],[.04,.16,0xffc23a,.06,.22],[-.04,.15,0xff4a
 const fireL=new T.PointLight(0xff9a4a,1.3,4.2,1.6);fireL.position.set(0,.45,0);club.add(fireL);
 [[2.9,0xcc1f2d,0x2b2b3d,2],[.25,0x2f7fb5,0xffffff,0],[4.6,0x2e7d4f,0xcc1f2d,3]].forEach(d=>{const px=Math.cos(d[0])*.44,pz=Math.sin(d[0])*.44,w=person(d[1],d[2],SK[d[3]],0xffffff);w.g.position.set(px,0,pz);w.g.rotation.y=Math.atan2(-px,-pz);w.arms[1].rotation.x=-1.1;mug(w.arms[1],0,-.2,.02,.75).rotation.x=1.1;club.add(w.g)});
 banner(club,'ABM CLUB','#cc1f2d',.7,.86,-.68,60);
+const mason=new T.Group();mason.position.set(.19,-.07,.3);mason.rotation.y=Math.atan2(-.19,-.3);club.add(mason);
+{const mp=person(0x1d2a5c,0xcc1f2d,SK[0],0xffffff);mp.g.rotation.x=.5;mason.add(mp.g);mp.arms[1].rotation.x=-1.25;add(mp.arms[1],new T.CylinderGeometry(.006,.006,.14,5),std(0xd9b98a),0,-.27,0);add(mp.arms[1],new T.SphereGeometry(.016,8,6),hot(0xffb03a,3),0,-.345,0)}
 
 // ---------- ABM Ambassadors tent
 const amb=new T.Group();amb.position.set(-3.3,H(-3.3,.85)-.02,.85);amb.rotation.y=1.05;world.add(amb);
@@ -662,11 +664,19 @@ const dog=new T.Group();dog.position.set(.3,H(.3,2.6),2.6);dog.rotation.y=.25;wo
    const lf=add(a,new T.SphereGeometry(.02,8,6),hol,k*.012,.006,.012);lf.scale.set(1.3,.35,.8);const lf2=add(a,new T.SphereGeometry(.018,8,6),hol,-k*.014,.01,.012);lf2.scale.set(1.2,.35,.8);lf2.rotation.z=.8;add(a,new T.SphereGeometry(.008,6,6),ber,0,.012,.024);add(a,new T.SphereGeometry(.007,6,6),ber,k*.012,.018,.02)})}
 const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);add(dogTail,new T.ConeGeometry(.016,.11,6),std(0x5b6069),0,0,-.05).rotation.x=-Math.PI/2;
 
+// ---------- the Georgia farm trip: a van, a banner, crates of peaches
+const gaG=new T.Group();gaG.position.set(-1.95,H(-1.95,.82)-.02,.82);gaG.rotation.y=.2;world.add(gaG);
+banner(gaG,'GEORGIA FARM TRIP','#d9642a',.62,.56,-.2,34);
+{const wht=std(0xf4f4f0),dk=std(0x20242e);add(gaG,new T.BoxGeometry(.36,.15,.17),wht,-.04,.135,0);add(gaG,new T.BoxGeometry(.1,.09,.165),wht,.19,.105,0);add(gaG,new T.BoxGeometry(.3,.055,.172),dk,-.05,.17,0);add(gaG,new T.BoxGeometry(.012,.06,.15),dk,.142,.17,0);add(gaG,new T.BoxGeometry(.37,.02,.174),std(0xcc1f2d),-.04,.095,0);
+ [[-.15,.09],[.16,.09],[-.15,-.09],[.16,-.09]].forEach(p=>{add(gaG,new T.CylinderGeometry(.036,.036,.02,12),dk,p[0],.04,p[1]).rotation.x=Math.PI/2});lump(gaG,-.04,.215,0,.17,.02,.08);
+ const pch=std(0xff9a5a);[[.3,.16],[.4,.12]].forEach((c,i)=>{add(gaG,new T.BoxGeometry(.1,.06,.08),std(0x8d6b4a),c[0],.03,c[1]);[[-.025,0],[.025,0],[0,.02],[0,-.02]].forEach(q=>add(gaG,new T.SphereGeometry(.02,8,6),pch,c[0]+q[0],.072,c[1]+q[1]))});
+ const tr1=person(0x2e7d4f,0xe9a83a,SK[1],0xffffff);tr1.g.position.set(-.3,0,.16);tr1.g.rotation.y=.3;tr1.arms[1].rotation.z=2.4;gaG.add(tr1.g)}
+
 // ---------- hidden mugs
 // invisible, generous tap targets so small things can be found on a phone
 const HIT=new T.MeshBasicMaterial({visible:false}),hit=(g,r,x,y,z)=>add(g,new T.SphereGeometry(r,8,6),HIT,x||0,y||0,z||0);
-{const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';hit(m1,.16,0,.06,0);const m2=mug(el,0,2.12,.7,1.25);m2.userData.egg='an ABM mug on the grain elevator';hit(m2,.16,0,.06,0);const m3=mug(tr,-.14,.7,0,1.2);m3.userData.egg='an ABM mug on the tractor';hit(m3,.16,0,.06,0)}
-const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(xl,.3,0,.34,0);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';xl.userData.egg='the XLOOKUP. No #N/A here';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
+{const m2=mug(el,0,2.12,.7,1.25);m2.userData.egg='an ABM mug on the grain elevator';hit(m2,.16,0,.06,0);const m3=mug(tr,-.14,.7,0,1.2);m3.userData.egg='an ABM mug on the tractor';hit(m3,.16,0,.06,0)}
+const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';mason.userData.egg='Mason lighting the campfire';hit(mason,.2,0,.24,.08);hit(lm,.16,0,.06,0);hit(xl,.3,0,.34,0);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg='Tuffy';xl.userData.egg='the XLOOKUP. No #N/A here';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
 
 // shadows
 world.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial){o.receiveShadow=true;if(!o.userData.ground)o.castShadow=true}});
@@ -750,7 +760,7 @@ cvs.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDef
 document.getElementById('shake').addEventListener('click',kick);
 
 // ---------- activities you can tap
-const ACT={},pinBox=document.getElementById('pins'),PINH={hall:2.15,tree:2.4,tr:3.15,sm:1.6,club:1.15,wia:1.1,amb:1.1,cap:1.0,sb:1.2,orn:1.15,ch:.75,court:.8,quiz:.8,sd:1.15,grad:.85,cs:.95,uta:1.15,conf:1.15,int:.8,lead:.85,nama:1.3,sales:1.15,sw:1.15,friend:.85,job:1.15,intern:.85,surv:1.05};
+const ACT={},pinBox=document.getElementById('pins'),PINH={hall:2.15,tree:2.4,tr:3.15,sm:1.6,club:1.15,wia:1.1,amb:1.1,cap:1.0,sb:1.2,orn:1.15,ch:.75,court:.8,quiz:.8,sd:1.15,grad:.85,cs:.95,uta:1.15,conf:1.15,int:.8,lead:.85,nama:1.3,sales:1.15,sw:1.15,ga:1,friend:.85,job:1.15,intern:.85,surv:1.05};
 function syncPins(){nOn=Object.values(ACT).filter(a=>a.on).length;for(const k in ACT){const a=ACT[k];a.pin.classList.toggle('on',a.on);a.pin.firstChild.textContent=a.on?'\u2713':'+';a.pin.setAttribute('aria-pressed',a.on);if(a.ring)a.ring.visible=a.on;if(!a.on)a.groups.forEach(g=>g.position.y=g.userData.by)}}
 function toggleAct(k,flash){const a=ACT[k];a.on=!a.on;if(!soundOn)setSound(true);if(a.on)spotlight(k);syncPins();nowPlaying();if(flash){a.pin.classList.add('show');clearTimeout(a.ft);a.ft=setTimeout(()=>a.pin.classList.remove('show'),2200)}}
 function act(key,name,inst,groups,r,cx,cz,did,cat){groups.forEach(g=>{g.userData.act=key;g.userData.by=g.position.y});const a=ACT[key]={name,inst,groups,on:false,did,cat};
@@ -781,6 +791,7 @@ act('nama','NAMA team','synth riff',[nama],.7,undefined,undefined,'NAMA team','p
 act('sales','Sales Team','cymbals',[sales],.6,undefined,undefined,'Sales Team','p');
 act('sw','sales workshop','snaps',[sw],.6,undefined,undefined,'Sales workshop','x');
 act('tr','grain markets workshop','shaker',[el,tr],.95,undefined,undefined,'Grain markets workshop','x');
+act('ga','Georgia farm trip','banjo',[gaG],.5,undefined,undefined,'Georgia farm trip','x');
 act('friend','a new friend','ukulele',[frGrp],.5,undefined,undefined,'Made a new friend','c');
 act('job','a job','cash register',[jobGrp],.5,undefined,undefined,'Worked a job','x');
 act('intern','an internship','typewriter',[inGrp],.34,undefined,undefined,'Completed an internship','x');
@@ -790,9 +801,9 @@ function nowPlaying(){if(mode!=='done')return;const on=Object.values(ACT).filter
 let azT=null,mode='idle',qi=0,zt=null,tfx=0,tfz=0,cfx=0,cfz=0;
 // Fifteen questions, easy yeses first. A grouped question asks "Which ones?" only after a yes, so nobody taps No four times in a row.
 const FLOW=[{k:'sd'},{k:'friend'},{k:'job'},{k:'intern'},{g:['club','wia'],t:'Did you go to a club meeting this year, like ABM Club or Women in Agribusiness?'},{g:['tree','orn'],q:'come to Cheer and Chill or paint an ornament'},{g:['ch','court'],q:'play cornhole or ABM intramurals'},{k:'int'},
-  {g:['tr','sw'],t:'Did you take a workshop this year, like grain markets or sales?'},{g:['cap','conf'],t:'Did you travel with ABM this year, like the DC trip or a conference?'},{g:['quiz','sb','nama','sales'],q:'compete on an ABM team'},{g:['uta','amb'],q:'serve as a UTA or an ABM Ambassador'},{k:'lead'},{k:'grad'},{k:'surv',t:'Did you survive another semester of college?'}];
+  {g:['tr','sw'],t:'Did you take a workshop this year, like grain markets or sales?'},{g:['cap','ga','conf'],t:'Did you travel with ABM this year, like the DC trip, the Georgia farm trip or a conference?'},{g:['quiz','sb','nama','sales'],q:'compete on an ABM team'},{g:['uta','amb'],q:'serve as a UTA or an ABM Ambassador'},{k:'lead'},{k:'grad'},{k:'surv',t:'Did you survive another semester of college?'}];
 const ORDER=FLOW.reduce((a,f)=>a.concat(f.g||[f.k]),[]);
-const OPT={club:'ABM Club',wia:'Women in Agribusiness',tree:'Cheer and Chill',orn:'Painted an ornament',ch:'Cornhole',court:'Intramurals',tr:'Grain markets',sw:'Sales workshop',cap:'DC trip',conf:'A conference',quiz:'Quiz Bowl',sb:'Spreadsheet team',nama:'NAMA team',sales:'Sales Team',uta:'UTA',amb:'Ambassador'};
+const OPT={club:'ABM Club',wia:'Women in Agribusiness',tree:'Cheer and Chill',orn:'Painted an ornament',ch:'Cornhole',court:'Intramurals',tr:'Grain markets',sw:'Sales workshop',cap:'DC trip',ga:'Georgia farm trip',conf:'A conference',quiz:'Quiz Bowl',sb:'Spreadsheet team',nama:'NAMA team',sales:'Sales Team',uta:'UTA',amb:'Ambassador'};
 const Q={int:'do the Interview Competition or employer interviews with Terra Green',lead:'hold an officer role in a club',sd:'read the ABM Drop',grad:'graduate',friend:'make a new friend in ABM',job:'work a job while taking classes',intern:'complete an internship',surv:'survive another semester of college'};
 const $=id=>document.getElementById(id);
 function setMode(m){mode=m;$('hint').hidden=m!=='idle';pinBox.classList.toggle('asking',m==='asking');$('ask').hidden=m!=='asking';$('start').hidden=m!=='idle';$('clear').hidden=m!=='done';$('openRecap').hidden=m!=='done';$('shake').hidden=m==='asking';$('sound').hidden=m==='asking';$('zin').hidden=$('zout').hidden=m==='asking';document.querySelector('.controls').classList.toggle('done',m==='done');tip(m==='done'?TIP0:'')}
@@ -883,6 +894,7 @@ function play(st,t){const bar=st>>4,s=st&15,L=level,C=chordAt(bar,s),r=C[0],c=C[
   if(A('sales')){if(st===0||st===128)noise(t,1.6,.09,'highpass',5500,1,.4);if(s%4===0){noise(t,.25,.07,'bandpass',6500,9);tone('sine',5200,t,.2,.014)}}
   if(A('sd')){if(st===0||st===128){[79,91].forEach(m=>{tone('sine',mtof(m),t,2.6,.12,{wet:.8});tone('sine',mtof(m)*2.76,t,1.2,.03,{wet:.8})})}if(bar===15&&s>=8){const m=[86,83,81,79,78,76,74,71][s-8];tone('sine',mtof(m+12),t,.5,.05,{wet:.7})}}
   if(mel&&A('surv')){const f=mtof(mel[0]),du=Math.min(.8,Math.max(.25,mel[1]*stepDur()));tone('sine',f,t,du,.085,{wet:.35});tone('sine',f*2,t,du*.6,.04,{wet:.3});tone('sine',f*4,t,.1,.012)}
+  if(A('ga')&&s%2===0){pluck([c[0]+12,c[2]+12,c[1]+24,c[2]+12][(s>>1)&3],t,.055)}
   if(A('friend')&&s%4===2){[c[0]+12,c[1]+12,c[2]+12,c[0]+24].forEach((m,i)=>pluck(m,t+i*.011,s===2||s===10?.1:.07))}
   if(A('job')&&s===0&&bar%4===0){tone('sine',2093,t,.5,.06,{wet:.5});tone('sine',2637,t+.1,.8,.07,{wet:.5});noise(t,.03,.07,'highpass',6000,1)}
   if(A('intern')){if(s%2===1&&(st*7)%5<3)noise(t,.012,.075,'bandpass',4200,3);if(bar%4===3&&s===15)tone('sine',3136,t,.5,.05,{wet:.5})}
@@ -933,12 +945,13 @@ const NOTICED=[[h=>h.grad,'And then you graduated. Hard to top that.'],
   [h=>h.int,'You practiced interviewing before you needed to. Future you says thanks.'],
   [h=>h.sales||h.nama,'You pitched in front of judges on purpose. Bold.'],
   [h=>h.amb,'You gave the tour. Somebody picked this major because of you.'],
+  [h=>h.ga,'You rode to Georgia to walk real farms. The produce aisle will never look the same.'],
   [h=>h.job,'A job and a full course load at the same time. That is the hard version of college, and you did it.'],
   [h=>h.intern,'You finished an internship. Somebody out there already knows how you work.'],
   [h=>h.friend,'You made a friend in ABM. That one outlasts the transcript.'],
   [h=>h.sd,'You read the Drop. We noticed.'],
   [h=>h.hall,'You went to class. Respect.']];
-const W={intern:6.5,job:5.5,friend:4.5,surv:1,grad:10,lead:9,uta:9,sales:8,nama:8,sb:8,quiz:8,cap:8,conf:7,amb:7,tr:7,sw:7,int:6,wia:6,club:6,court:5,sd:4,ch:3,tree:3,orn:3,cs:2,sm:2,hall:1};
+const W={ga:8,intern:6.5,job:5.5,friend:4.5,surv:1,grad:10,lead:9,uta:9,sales:8,nama:8,sb:8,quiz:8,cap:8,conf:7,amb:7,tr:7,sw:7,int:6,wia:6,club:6,court:5,sd:4,ch:3,tree:3,orn:3,cs:2,sm:2,hall:1};
 const snapRT=new T.WebGLRenderTarget(256,256),snapCam=new T.PerspectiveCamera(30,1,.3,90),snaps={};
 function snap(key){if(snaps[key])return snaps[key];try{
   if(key==='globe'){snapCam.position.set(5,3.5,20);snapCam.lookAt(0,-1.2,0)}
