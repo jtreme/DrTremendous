@@ -664,8 +664,10 @@ const dog=new T.Group();dog.position.set(.3,H(.3,2.6),2.6);dog.rotation.y=.25;wo
 const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);add(dogTail,new T.ConeGeometry(.016,.11,6),std(0x5b6069),0,0,-.05).rotation.x=-Math.PI/2;
 
 // ---------- hidden mugs
-{const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';mug(el,0,2.12,.7,1.25).userData.egg='an ABM mug on the grain elevator';mug(tr,-.14,.7,0,1.2).userData.egg='an ABM mug on the tractor'}
-const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg="Matt's dog in reindeer antlers";pup.userData.egg='a wolf pup';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
+// invisible, generous tap targets so small things can be found on a phone
+const HIT=new T.MeshBasicMaterial({visible:false}),hit=(g,r,x,y,z)=>add(g,new T.SphereGeometry(r,8,6),HIT,x||0,y||0,z||0);
+{const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';hit(m1,.16,0,.06,0);const m2=mug(el,0,2.12,.7,1.25);m2.userData.egg='an ABM mug on the grain elevator';hit(m2,.16,0,.06,0);const m3=mug(tr,-.14,.7,0,1.2);m3.userData.egg='an ABM mug on the tractor';hit(m3,.16,0,.06,0)}
+const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hit(lm,.16,0,.06,0);hit(pup,.28,0,.12,.03);hit(bird,.22,0,.05,0);hit(dog,.24,0,.2,.03);hit(hoop,.3,.2,.28,0);hit(hoop,.16,-.27,.68,0);hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg="Tuffy, Matt's dog";pup.userData.egg='a wolf pup';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
 
 // shadows
 world.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial){o.receiveShadow=true;if(!o.userData.ground)o.castShadow=true}});
@@ -815,7 +817,7 @@ function finish(){clearInterval(tourT);sub=false;for(const k in ACT)ACT[k].pin.c
 function startAsk(){Object.values(ACT).forEach(a=>{a.on=false});syncPins();if(!soundOn)setSound(true);qi=0;setMode('asking');ask()}
 $('start').addEventListener('click',startAsk);$('yes').addEventListener('click',()=>answer(true));$('no').addEventListener('click',()=>answer(false));$('skip').addEventListener('click',finish);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
-const NEGG=8,found=new Set(),TIP0='Drag to turn. Tap anything to look closer. '+NEGG+' things are hiding in here.',tipEl=$('tip');let tipT=0;
+const NEGG=8,found=new Set(),TIP0='Drag to turn. Tap anything to look closer. A few things are hiding in here.',tipEl=$('tip');let tipT=0;
 function tip(msg,ms){tipEl.innerHTML=msg?'<span></span>':'';if(msg)tipEl.firstChild.textContent=msg;clearTimeout(tipT);if(ms)tipT=setTimeout(()=>tip(mode==='done'?TIP0:''),ms)}
 function lookAt(x,z){const r=Math.hypot(x,z),k=r>3.5?3.5/r:1;tfx=x*k;tfz=z*k;zt=Math.min(zoom,.5);idle=0}
 function zoomBy(f){const z=Math.max(.38,Math.min(1,(zt===null?zoom:zt)*f));zt=z;idle=0;if(z>.9){tfx=tfz=0}}
@@ -823,7 +825,7 @@ $('zin').addEventListener('click',()=>zoomBy(.78));$('zout').addEventListener('c
 function pick(e){if(mode==='asking')return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
   for(const h of ray.intersectObjects(world.children,true)){let o=h.object,k=null,eg=null;const p=world.worldToLocal(h.point.clone());if(o.userData.ground){lookAt(p.x,p.z);return}
     while(o&&o!==world){if(o.userData.egg&&!eg)eg=o.userData.egg;if(o.userData.act&&!k)k=o.userData.act;o=o.parent}
-    if(eg){found.add(eg);lookAt(p.x,p.z);tip('You found '+eg+'. '+found.size+' of '+NEGG+'.',6000);chime();return}
+    if(eg){found.add(eg);lookAt(p.x,p.z);tip('You found '+eg+'.'+(found.size===NEGG?' That is all '+NEGG+'. Nothing gets past you.':found.size>1?' '+found.size+' found so far.':''),6000);chime();return}
     if(k){const a=ACT[k];lookAt(a.anchor.x,a.anchor.z);for(const j in ACT)ACT[j].pin.classList.remove('cur');a.pin.classList.add('cur');clearTimeout(a.ft);a.ft=setTimeout(()=>a.pin.classList.remove('cur'),2600);return}}}
 
 // ---------- music
