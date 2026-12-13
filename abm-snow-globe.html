@@ -723,7 +723,7 @@ const BPM=104,SD=60/BPM/4,sbtn=document.getElementById('sound');
 const mtof=m=>440*Math.pow(2,(m-69)/12);
 function initAudio(){if(actx)return true;try{actx=new (window.AudioContext||window.webkitAudioContext)()}catch(e){return false}
   master=actx.createGain();master.gain.value=.6;const comp=actx.createDynamicsCompressor();comp.threshold.value=-9;comp.ratio.value=3;comp.attack.value=.01;comp.release.value=.2;master.connect(comp).connect(actx.destination);
-  const sr=actx.sampleRate,ir=actx.createBuffer(2,sr*2.2,sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
+  const sr=actx.sampleRate,ir=actx.createBuffer(2,Math.floor(sr*2.2),sr);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
   const cv=actx.createConvolver();cv.buffer=ir;wetBus=actx.createGain();wetBus.gain.value=.3;wetBus.connect(cv).connect(master);
   noiseBuf=actx.createBuffer(1,sr,sr);const nd=noiseBuf.getChannelData(0);for(let i=0;i<sr;i++)nd[i]=Math.random()*2-1;return true}
 let OUT=null;const buses={};function bus(k){if(!buses[k]){buses[k]=actx.createGain();buses[k].connect(master)}return buses[k]}
@@ -775,7 +775,18 @@ function play(st,t){const bar=st>>4,s=st&15,L=level,C=chordAt(bar,s),r=C[0],c=C[
   if(A('sm')&&(s===2||s===10)){tone('sine',2637,t,.6,.06,{wet:.6});tone('sine',2637*2.76,t,.3,.012,{wet:.4})}}
 function tick(){if(!actx)return;while(nextT<actx.currentTime+.14){const s=step&3,d=stepDur();level+=(Math.min(1,nOn/11)-level)*.03;
   if(s===0)beats.push(nextT);play(step,nextT+(s===2?level*.667*d:s?level*.33*d:0));step=(step+1)%256;nextT+=d}}
-function setSound(on){if(on&&!initAudio())on=false;soundOn=on;
+// iPhones mute web audio when the ring switch is on silent. Asking for the "playback" session, and keeping a silent
+// media element playing, moves the song onto the media channel so it is heard anyway.
+let sil=null;
+function silentWav(){const sr=8000,n=4000,b=new Uint8Array(44+n),dv=new DataView(b.buffer),w=(o,t)=>{for(let i=0;i<t.length;i++)b[o+i]=t.charCodeAt(i)};
+  w(0,'RIFF');dv.setUint32(4,36+n,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);dv.setUint32(24,sr,true);dv.setUint32(28,sr,true);dv.setUint16(32,1,true);dv.setUint16(34,8,true);w(36,'data');dv.setUint32(40,n,true);b.fill(128,44);
+  let t='';for(let i=0;i<b.length;i++)t+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(t)}
+function mediaChannel(on){try{if(navigator.audioSession)navigator.audioSession.type=on?'playback':'auto'}catch(e){}
+  try{if(on){if(!sil){sil=new Audio(silentWav());sil.loop=true;sil.setAttribute('playsinline','');sil.preload='auto'}const p=sil.play();if(p&&p.catch)p.catch(()=>{})}else if(sil)sil.pause()}catch(e){}}
+const wake=()=>{if(soundOn&&actx&&actx.state!=='running'){try{actx.resume()}catch(e){}}};
+['touchend','click','keydown'].forEach(ev=>document.addEventListener(ev,wake,true));
+document.addEventListener('visibilitychange',()=>{if(!actx)return;try{if(document.hidden){actx.suspend();if(sil)sil.pause()}else if(soundOn){actx.resume();if(sil){const p=sil.play();if(p&&p.catch)p.catch(()=>{})}}}catch(e){}});
+function setSound(on){if(on)mediaChannel(true);if(on&&!initAudio())on=false;soundOn=on;if(!on)mediaChannel(false);
   if(on){actx.resume();master.gain.setTargetAtTime(.6,actx.currentTime,.05);step=0;beats=[];nextT=t0=actx.currentTime+.08;clearInterval(timer);timer=setInterval(tick,25);
 }
   else{clearInterval(timer);if(master)master.gain.setTargetAtTime(0,actx.currentTime,.05)}
