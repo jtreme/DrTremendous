@@ -36,7 +36,10 @@ h1{font-family:var(--display);font-style:italic;font-weight:500;font-size:clamp(
 .hint{margin:.45em auto 0;max-width:30em;color:#d9d7f3;font-size:clamp(14px,2vh,17px);line-height:1.35;text-wrap:balance;text-shadow:0 1px 12px rgba(0,0,0,.8)}
 .top{transition:opacity .5s}.top.away{opacity:0}
 .controls{position:fixed;left:0;right:0;bottom:clamp(14px,3.5vh,30px);display:flex;gap:10px;justify-content:center;flex-wrap:wrap;padding:0 16px}
-#np:empty,#added:empty{display:none}
+#np:empty,#added:empty,#tip:empty{display:none}
+#tip{flex-basis:100%;margin:0 0 2px;text-align:center;font-size:14px;line-height:1.35}#tip span{display:inline-block;padding:.35em 1em;border-radius:14px;background:rgba(9,11,32,.84);border:1px solid rgba(255,255,255,.2)}
+.zb{position:fixed;right:10px;z-index:3;width:44px;height:44px;border-radius:50%;padding:0!important;font-size:24px!important;line-height:1}#zin{bottom:calc(52% + 4px)}#zout{bottom:calc(52% - 46px)}
+.controls.done button{font-size:13.5px;padding:.55em 1.05em}
 #np{flex-basis:100%;margin:0 0 2px;text-align:center;color:var(--ink);font-size:clamp(13px,1.9vh,15px);text-shadow:0 1px 10px rgba(0,0,0,.8);min-height:1.3em}
 button{font:600 15px var(--body);color:var(--ink);background:rgba(20,24,60,.6);border:1px solid rgba(255,255,255,.3);
   border-radius:999px;padding:.65em 1.4em;cursor:pointer;backdrop-filter:blur(6px)}
@@ -77,7 +80,9 @@ button:focus-visible,#gl:focus-visible{outline:3px solid var(--brass);outline-of
   <h1>Warm wishes from Nelson Hall</h1>
   <p class="hint" id="hint">Answer a few quick questions about your year and hear it turn into a song.</p>
 </header>
+<button class="zb" id="zin" type="button" aria-label="Zoom in">+</button><button class="zb" id="zout" type="button" aria-label="Zoom out">−</button>
 <div class="controls">
+  <p id="tip" aria-live="polite"></p>
   <div id="ask" hidden>
     <p id="added" aria-live="polite"></p>
     <p id="np" aria-live="polite"></p>
@@ -659,10 +664,8 @@ const dog=new T.Group();dog.position.set(.3,H(.3,2.6),2.6);dog.rotation.y=.25;wo
 const dogTail=new T.Group();dogTail.position.set(0,.04,-.13);dog.add(dogTail);add(dogTail,new T.ConeGeometry(.016,.11,6),std(0x5b6069),0,0,-.05).rotation.x=-Math.PI/2;
 
 // ---------- hidden mugs
-mug(hall,1.45,1.615,.35,1.25).rotation.y=1;
-mug(el,0,2.12,.7,1.25);
-mug(tr,-.14,.7,0,1.2);
-const lm=mug(tree,-.52,.075,-.3,1.25);lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
+{const m1=mug(hall,1.45,1.615,.35,1.25);m1.rotation.y=1;m1.userData.egg='an ABM mug on the roof';mug(el,0,2.12,.7,1.25).userData.egg='an ABM mug on the grain elevator';mug(tr,-.14,.7,0,1.2).userData.egg='an ABM mug on the tractor'}
+const lm=mug(tree,-.52,.075,-.3,1.25);lm.userData.egg='an ABM mug under the tree';hoop.userData.egg='Dr. Treme at the hoop';dog.userData.egg="Matt's dog in reindeer antlers";pup.userData.egg='a wolf pup';bird.userData.egg='a cardinal';lm.rotation.z=Math.PI/2;lm.rotation.y=.6;
 
 // shadows
 world.traverse(o=>{if(o.isMesh&&o.material&&!o.material.isMeshBasicMaterial){o.receiveShadow=true;if(!o.userData.ground)o.castShadow=true}});
@@ -751,7 +754,7 @@ function syncPins(){nOn=Object.values(ACT).filter(a=>a.on).length;for(const k in
 function toggleAct(k,flash){const a=ACT[k];a.on=!a.on;if(!soundOn)setSound(true);if(a.on)spotlight(k);syncPins();nowPlaying();if(flash){a.pin.classList.add('show');clearTimeout(a.ft);a.ft=setTimeout(()=>a.pin.classList.remove('show'),2200)}}
 function act(key,name,inst,groups,r,cx,cz,did,cat){groups.forEach(g=>{g.userData.act=key;g.userData.by=g.position.y});const a=ACT[key]={name,inst,groups,on:false,did,cat};
   {const x=(cx===undefined||!r)?groups[0].position.x:cx,z=(cz===undefined||!r)?groups[0].position.z:cz;a.anchor=new T.Vector3(x,H(x,z)+(PINH[key]||1),z);
-   const b=document.createElement('button');b.type='button';b.className='pin';b.innerHTML='<b>+</b><span></span>';b.lastChild.textContent=name.charAt(0).toUpperCase()+name.slice(1);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(mode==='asking')pinTap(key);else toggleAct(key,true)});pinBox.appendChild(b);a.pin=b}
+   const b=document.createElement('button');b.type='button';b.className='pin';b.innerHTML='<b>+</b><span></span>';b.lastChild.textContent=name.charAt(0).toUpperCase()+name.slice(1);b.setAttribute('aria-pressed','false');b.addEventListener('click',()=>{if(mode==='asking')pinTap(key)});pinBox.appendChild(b);a.pin=b}
   if(r){const x=cx===undefined?groups[0].position.x:cx,z=cz===undefined?groups[0].position.z:cz;const m=new T.Mesh(new T.RingGeometry(r-.035,r,48),new T.MeshBasicMaterial({color:new T.Color(0xffd75e).multiplyScalar(2.2),transparent:true,opacity:.9,side:T.DoubleSide,depthWrite:false}));
     m.rotation.x=-Math.PI/2;m.position.set(x,H(x,z)+.045,z);m.visible=false;world.add(m);a.ring=m}}
 act('hall','Nelson Hall','piano',[hall],0,0,0,'Class in Nelson Hall','x');
@@ -780,7 +783,7 @@ act('tr','grain markets workshop','shaker',[el,tr],.95,undefined,undefined,'Grai
 act('friend','a new friend','ukulele',[frGrp],.5,undefined,undefined,'Made a new friend','c');
 act('job','a job','cash register',[jobGrp],.5,undefined,undefined,'Worked a job','x');
 act('intern','an internship','typewriter',[inGrp],.34,undefined,undefined,'Completed an internship','x');
-act('surv','finals, done','kazoo',[svGrp],.55,undefined,undefined,'Survived the semester','x');
+act('surv','finals, done','steel drums',[svGrp],.55,undefined,undefined,'Survived the semester','x');
 const np=document.getElementById('np');
 function nowPlaying(){if(mode!=='done')return;const on=Object.values(ACT).filter(a=>a.on).map(a=>a.inst);np.textContent=''}
 let azT=null,mode='idle',qi=0,zt=null,tfx=0,tfz=0,cfx=0,cfz=0;
@@ -791,7 +794,7 @@ const ORDER=FLOW.reduce((a,f)=>a.concat(f.g||[f.k]),[]);
 const OPT={club:'ABM Club',wia:'Women in Agribusiness',tree:'Cheer and Chill',orn:'Painted an ornament',ch:'Cornhole',court:'Intramurals',tr:'Grain markets',sw:'Sales workshop',cap:'DC trip',conf:'A conference',quiz:'Quiz Bowl',sb:'Spreadsheet team',nama:'NAMA team',sales:'Sales Team',uta:'UTA',amb:'Ambassador'};
 const Q={int:'do the Interview Competition or employer interviews with Terra Green',lead:'hold an officer role in a club',sd:'read the ABM Drop',grad:'graduate',friend:'make a new friend in ABM',job:'work a job while taking classes',intern:'complete an internship',surv:'survive another semester of college'};
 const $=id=>document.getElementById(id);
-function setMode(m){mode=m;$('hint').hidden=m!=='idle';pinBox.classList.toggle('asking',m==='asking');$('ask').hidden=m!=='asking';$('start').hidden=m!=='idle';$('clear').hidden=m!=='done';$('openRecap').hidden=m!=='done';$('shake').hidden=m==='asking';$('sound').hidden=m==='asking'}
+function setMode(m){mode=m;$('hint').hidden=m!=='idle';pinBox.classList.toggle('asking',m==='asking');$('ask').hidden=m!=='asking';$('start').hidden=m!=='idle';$('clear').hidden=m!=='done';$('openRecap').hidden=m!=='done';$('shake').hidden=m==='asking';$('sound').hidden=m==='asking';$('zin').hidden=$('zout').hidden=m==='asking';document.querySelector('.controls').classList.toggle('done',m==='done');tip(m==='done'?TIP0:'')}
 let tourT=0,sub=false,subAt=0;
 function focusAct(k){for(const j in ACT)ACT[j].pin.classList.remove('cur');const a=ACT[k];a.pin.classList.add('cur');tfx=a.anchor.x;tfz=a.anchor.z;zt=.52;idle=0;azT=a.anchor.z<-2.4?Math.atan2(a.anchor.x,a.anchor.z):.32}
 function ask(){clearInterval(tourT);sub=false;if(qi>=FLOW.length){finish();return}const f=FLOW[qi],ks=f.g||[f.k];
@@ -812,9 +815,16 @@ function finish(){clearInterval(tourT);sub=false;for(const k in ACT)ACT[k].pin.c
 function startAsk(){Object.values(ACT).forEach(a=>{a.on=false});syncPins();if(!soundOn)setSound(true);qi=0;setMode('asking');ask()}
 $('start').addEventListener('click',startAsk);$('yes').addEventListener('click',()=>answer(true));$('no').addEventListener('click',()=>answer(false));$('skip').addEventListener('click',finish);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
-function pick(e){if(mode!=='done')return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
-  for(const h of ray.intersectObjects(world.children,true)){let o=h.object,k=null;if(o.userData.ground)return;while(o&&o!==world){if(o.userData.act){k=o.userData.act;break}o=o.parent}
-    if(k){toggleAct(k,true);return}}}
+const NEGG=8,found=new Set(),TIP0='Drag to turn. Tap anything to look closer. '+NEGG+' things are hiding in here.',tipEl=$('tip');let tipT=0;
+function tip(msg,ms){tipEl.innerHTML=msg?'<span></span>':'';if(msg)tipEl.firstChild.textContent=msg;clearTimeout(tipT);if(ms)tipT=setTimeout(()=>tip(mode==='done'?TIP0:''),ms)}
+function lookAt(x,z){const r=Math.hypot(x,z),k=r>3.5?3.5/r:1;tfx=x*k;tfz=z*k;zt=Math.min(zoom,.5);idle=0}
+function zoomBy(f){const z=Math.max(.38,Math.min(1,(zt===null?zoom:zt)*f));zt=z;idle=0;if(z>.9){tfx=tfz=0}}
+$('zin').addEventListener('click',()=>zoomBy(.78));$('zout').addEventListener('click',()=>zoomBy(1/.78));
+function pick(e){if(mode==='asking')return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
+  for(const h of ray.intersectObjects(world.children,true)){let o=h.object,k=null,eg=null;const p=world.worldToLocal(h.point.clone());if(o.userData.ground){lookAt(p.x,p.z);return}
+    while(o&&o!==world){if(o.userData.egg&&!eg)eg=o.userData.egg;if(o.userData.act&&!k)k=o.userData.act;o=o.parent}
+    if(eg){found.add(eg);lookAt(p.x,p.z);tip('You found '+eg+'. '+found.size+' of '+NEGG+'.',6000);chime();return}
+    if(k){const a=ACT[k];lookAt(a.anchor.x,a.anchor.z);for(const j in ACT)ACT[j].pin.classList.remove('cur');a.pin.classList.add('cur');clearTimeout(a.ft);a.ft=setTimeout(()=>a.pin.classList.remove('cur'),2600);return}}}
 
 // ---------- music
 let actx=null,soundOn=false,lastChime=0,master=null,wetBus=null,noiseBuf=null,timer=null,step=0,nextT=0,t0=0;
@@ -871,7 +881,7 @@ function play(st,t){const bar=st>>4,s=st&15,L=level,C=chordAt(bar,s),r=C[0],c=C[
   if(A('lead')){if(s===0&&bar%8===0){const f=mtof(r+12);tone('sine',f*1.5,t,.8,.3,{to:f,toT:.06,wet:.4})}if((bar===7||bar===15)&&s>=8&&s%2===0){const f=mtof(50);tone('sine',f*1.4,t,.4,.1+.05*(s-8)/2,{to:f,toT:.05,wet:.4})}}
   if(A('sales')){if(st===0||st===128)noise(t,1.6,.09,'highpass',5500,1,.4);if(s%4===0){noise(t,.25,.07,'bandpass',6500,9);tone('sine',5200,t,.2,.014)}}
   if(A('sd')){if(st===0||st===128){[79,91].forEach(m=>{tone('sine',mtof(m),t,2.6,.12,{wet:.8});tone('sine',mtof(m)*2.76,t,1.2,.03,{wet:.8})})}if(bar===15&&s>=8){const m=[86,83,81,79,78,76,74,71][s-8];tone('sine',mtof(m+12),t,.5,.05,{wet:.7})}}
-  if(mel&&A('surv')){const f=mtof(mel[0]+12),du=Math.max(.16,mel[1]*stepDur()*.85);tone('sawtooth',f*.92,t,du,.08,{to:f,toT:.05,vib:9,lp:2400,q:7});tone('square',f*.92,t,du,.028,{to:f,toT:.05,vib:9,lp:3200,q:4})}
+  if(mel&&A('surv')){const f=mtof(mel[0]),du=Math.min(.8,Math.max(.25,mel[1]*stepDur()));tone('sine',f,t,du,.085,{wet:.35});tone('sine',f*2,t,du*.6,.04,{wet:.3});tone('sine',f*4,t,.1,.012)}
   if(A('friend')&&s%4===2){[c[0]+12,c[1]+12,c[2]+12,c[0]+24].forEach((m,i)=>pluck(m,t+i*.011,s===2||s===10?.1:.07))}
   if(A('job')&&s===0&&bar%4===0){tone('sine',2093,t,.5,.06,{wet:.5});tone('sine',2637,t+.1,.8,.07,{wet:.5});noise(t,.03,.07,'highpass',6000,1)}
   if(A('intern')){if(s%2===1&&(st*7)%5<3)noise(t,.012,.075,'bandpass',4200,3);if(bar%4===3&&s===15)tone('sine',3136,t,.5,.05,{wet:.5})}
@@ -927,7 +937,7 @@ const NOTICED=[[h=>h.grad,'And then you graduated. Hard to top that.'],
   [h=>h.friend,'You made a friend in ABM. That one outlasts the transcript.'],
   [h=>h.sd,'You read the Drop. We noticed.'],
   [h=>h.hall,'You went to class. Respect.']];
-const W={intern:9,job:7,friend:6,surv:1,grad:10,lead:9,uta:9,sales:8,nama:8,sb:8,quiz:8,cap:8,conf:7,amb:7,tr:7,sw:7,int:6,wia:6,club:6,court:5,sd:4,ch:3,tree:3,orn:3,cs:2,sm:2,hall:1};
+const W={intern:6.5,job:5.5,friend:4.5,surv:1,grad:10,lead:9,uta:9,sales:8,nama:8,sb:8,quiz:8,cap:8,conf:7,amb:7,tr:7,sw:7,int:6,wia:6,club:6,court:5,sd:4,ch:3,tree:3,orn:3,cs:2,sm:2,hall:1};
 const snapRT=new T.WebGLRenderTarget(256,256),snapCam=new T.PerspectiveCamera(30,1,.3,90),snaps={};
 function snap(key){if(snaps[key])return snaps[key];try{
   if(key==='globe'){snapCam.position.set(5,3.5,20);snapCam.lookAt(0,-1.2,0)}
@@ -982,7 +992,7 @@ function buildRecap(){const on=ORDER.filter(k=>ACT[k].on),n=on.length,tot=ORDER.
   if(lines.length)cards.push({bg:'pine',h:'<p class="eye c">Year-end review</p><div class="memo"><h3>MEMO</h3><p class="to">To: You<br>From: Nelson Hall<br>Re: Your 2026</p><ul>'+lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul><div class="stamp">Nice list</div></div>'});
   cards.push(
    {bg:'night',h:'<p class="eye">One more thing</p><h2>We wrapped you a song.</h2><div class="lp"><div class="disc"></div><div class="sleeve"><small data-fitw>ABM Holiday Single</small><div class="ti"><b>'+song+'</b></div><em>'+genre+'</em></div></div><p class="lead c">'+esc(lead.inst.charAt(0).toUpperCase()+lead.inst.slice(1))+' out front'+(n>1?', '+(n-1)+' more behind it':'')+'.</p><div class="pill">It is playing right now</div>'},
-   {bg:'berry',h:'<div class="sheet"><div class="sh">ABM · 2026<small>YEAR IN REVIEW</small></div><div class="sg"><div><img alt="" src="'+snap(top[0])+'"><span class="k">Top moments</span><ol>'+top.map((k,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(ACT[k].did)+'</span></li>').join('')+'</ol></div><div><img alt="" src="'+snap(spirit)+'"><span class="k">My alignment</span><p><b>'+TYPE+'</b>'+tone+'</p></div><div><div class="wr">'+n+'</div><span class="k">Moments this year</span></div><div><span class="k" style="margin-top:8px">My song</span><p><b>'+song+'</b>'+genre+'</p></div></div><p class="ft">Warm wishes from Nelson Hall</p></div><p class="lead c">That is a wrap. See you in 2027.</p><div class="row"><button type="button" data-close>Keep listening</button></div><a class="more" href="https://jtreme.github.io/abm-news/internships/" target="_blank" rel="noopener">Want more in 2027? Start here</a>'});
+   {bg:'berry',h:'<div class="sheet"><div class="sh">ABM · 2026<small>YEAR IN REVIEW</small></div><div class="sg"><div><img alt="" src="'+snap(top[0])+'"><span class="k">Top moments</span><ol>'+top.map((k,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(ACT[k].did)+'</span></li>').join('')+'</ol></div><div><img alt="" src="'+snap(spirit)+'"><span class="k">My alignment</span><p><b>'+TYPE+'</b>'+tone+'</p></div><div><div class="wr">'+n+'</div><span class="k">Moments this year</span></div><div><span class="k" style="margin-top:8px">My song</span><p><b>'+song+'</b>'+genre+'</p></div></div><p class="ft">Warm wishes from Nelson Hall</p></div><p class="lead c">That is a wrap. See you in 2027.</p><div class="row"><button type="button" data-close data-explore>Explore the globe</button></div><a class="more" href="https://jtreme.github.io/abm-news/internships/" target="_blank" rel="noopener">Want more in 2027? Start here</a>'});
   return cards}
 let tzc=null;
 function textZoom(){if(tzc)return tzc;const p=document.createElement('div');p.style.cssText='position:absolute;left:-999px;top:0;visibility:hidden;font:100px/1 sans-serif;padding:0;border:0;white-space:nowrap';p.textContent='M';document.body.appendChild(p);
@@ -1003,7 +1013,7 @@ function showCard(){const c=rcCards[rci];rc.innerHTML='<div class="rc '+c.bg+'">
 function openRecap(){rcCards=buildRecap();rci=0;showCard();rc.classList.add('open');const x=rc.querySelector('.x');if(x)x.focus()}
 function closeRecap(){rc.classList.remove('open');rc.innerHTML=''}
 document.getElementById('openRecap').addEventListener('click',()=>{openRecap()});
-rc.addEventListener('click',e=>{const t=e.target;if(t.closest('a'))return;if(t===rc||t.closest('[data-close]')){closeRecap();return}if(t.closest('[data-mute]')){setSound(!soundOn);const m=rc.querySelector('.mu');if(m){m.innerHTML=muIcon();m.setAttribute('aria-label',soundOn?'Mute the music':'Turn the music on')}return}
+rc.addEventListener('click',e=>{const t=e.target;if(t.closest('a'))return;if(t===rc||t.closest('[data-close]')){closeRecap();if(t.closest&&t.closest('[data-explore]')){zt=.8;idle=0}return}if(t.closest('[data-mute]')){setSound(!soundOn);const m=rc.querySelector('.mu');if(m){m.innerHTML=muIcon();m.setAttribute('aria-label',soundOn?'Mute the music':'Turn the music on')}return}
   if(t.closest('[data-nonav]'))return;
   if(t.dataset.copy){const done=()=>{t.textContent='Copied'};try{navigator.clipboard.writeText(t.dataset.copy).then(done,()=>{t.textContent='Copy failed'})}catch(_){t.textContent='Copy failed'}return}
   const card=rc.querySelector('.rc');if(!card)return;const r=card.getBoundingClientRect();if(e.clientX<r.left+r.width*.3){if(rci>0){rci--;showCard()}}else if(rci<rcCards.length-1){rci++;showCard()}else closeRecap()});
