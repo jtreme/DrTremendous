@@ -142,7 +142,7 @@ button:focus-visible,#gl:focus-visible{outline:3px solid var(--brass);outline-of
 .rc .gift .tg{position:absolute;right:-34px;top:92px;background:var(--cream);color:var(--ink);font:700 13px/1.3 var(--body);padding:8px 12px 8px 24px;clip-path:polygon(14px 0,100% 0,100% 100%,14px 100%,0 50%);rotate:10deg}
 .rc.night .gift .bx,.rc.berry .gift .bx{background:linear-gradient(90deg,#0c5a40,#1f8a62 50%,#0c5a40)}.rc.night .gift .ld,.rc.berry .gift .ld{background:linear-gradient(90deg,#0e6a4b,#27a073 50%,#0e6a4b)}
 /* mug */
-.rc .mug{position:relative;width:250px;align-self:center;margin:auto 0}
+.rc .mug{position:relative;width:250px;align-self:center;margin:66px 0 12px}
 .rc .mug svg{display:block;width:100%;filter:drop-shadow(0 0 28px rgba(255,120,130,.45)) drop-shadow(0 14px 18px rgba(0,0,0,.45))}
 .rc .moon{position:absolute;right:38px;top:74px;width:56px;height:56px;border-radius:50%;box-shadow:inset 15px -7px 0 0 #fff3c4;filter:drop-shadow(0 0 14px rgba(255,243,196,.7));animation:none!important}
 .rc .mug b{position:absolute;left:0;width:78%;top:27%;text-align:center;font-family:var(--hd);font-weight:400;font-size:80px;line-height:1;color:#fff7e6;text-shadow:0 4px 0 rgba(0,0,0,.18)}
@@ -816,7 +816,7 @@ function finish(){clearInterval(tourT);sub=false;for(const k in ACT)ACT[k].pin.c
 function startAsk(){Object.values(ACT).forEach(a=>{a.on=false});syncPins();if(!soundOn)setSound(true);qi=0;setMode('asking');ask()}
 $('start').addEventListener('click',startAsk);$('yes').addEventListener('click',()=>answer(true));$('no').addEventListener('click',()=>answer(false));$('skip').addEventListener('click',finish);
 const ray=new T.Raycaster(),ndc=new T.Vector2();
-const NEGG=8,found=new Set(),TIP0='Drag to turn. Tap anything to look closer. A few things are hiding in here.',tipEl=$('tip');let tipT=0;
+const NEGG=8,found=new Set(),TIP0='Drag to turn, tap to look closer. '+NEGG+' Easter eggs are hidden in here.',tipEl=$('tip');let tipT=0;
 function tip(msg,ms){tipEl.innerHTML=msg?'<span></span>':'';if(msg)tipEl.firstChild.textContent=msg;clearTimeout(tipT);if(ms)tipT=setTimeout(()=>tip(mode==='done'?TIP0:''),ms)}
 function lookAt(x,z){const r=Math.hypot(x,z),k=r>3.5?3.5/r:1;tfx=x*k;tfz=z*k;zt=Math.min(zoom,.5);idle=0}
 function zoomBy(f){const z=Math.max(.38,Math.min(1,(zt===null?zoom:zt)*f));zt=z;idle=0;if(z>.9){tfx=tfz=0}}
@@ -824,7 +824,7 @@ $('zin').addEventListener('click',()=>zoomBy(.78));$('zout').addEventListener('c
 function pick(e){if(mode==='asking')return;const r=cvs.getBoundingClientRect();ndc.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1);ray.setFromCamera(ndc,cam);
   for(const h of ray.intersectObjects(world.children,true)){let o=h.object,k=null,eg=null;const p=world.worldToLocal(h.point.clone());if(o.userData.ground){lookAt(p.x,p.z);return}
     while(o&&o!==world){if(o.userData.egg&&!eg)eg=o.userData.egg;if(o.userData.act&&!k)k=o.userData.act;o=o.parent}
-    if(eg){found.add(eg);lookAt(p.x,p.z);tip('You found '+eg+'.'+(found.size===NEGG?' That is all '+NEGG+'. Nothing gets past you.':found.size>1?' '+found.size+' found so far.':''),6000);chime();return}
+    if(eg){found.add(eg);lookAt(p.x,p.z);tip('You found '+eg+'. '+(found.size===NEGG?'That is all '+NEGG+' Easter eggs. Nothing gets past you.':found.size+' of '+NEGG+'.'),6000);chime();return}
     if(k){const a=ACT[k];lookAt(a.anchor.x,a.anchor.z);for(const j in ACT)ACT[j].pin.classList.remove('cur');a.pin.classList.add('cur');clearTimeout(a.ft);a.ft=setTimeout(()=>a.pin.classList.remove('cur'),2600);return}}}
 
 // ---------- music
@@ -887,7 +887,7 @@ function play(st,t){const bar=st>>4,s=st&15,L=level,C=chordAt(bar,s),r=C[0],c=C[
   if(A('job')&&s===0&&bar%4===0){tone('sine',2093,t,.5,.06,{wet:.5});tone('sine',2637,t+.1,.8,.07,{wet:.5});noise(t,.03,.07,'highpass',6000,1)}
   if(A('intern')){if(s%2===1&&(st*7)%5<3)noise(t,.012,.075,'bandpass',4200,3);if(bar%4===3&&s===15)tone('sine',3136,t,.5,.05,{wet:.5})}
   if(A('sm')&&(s===2||s===10)){tone('sine',2637,t,.6,.06,{wet:.6});tone('sine',2637*2.76,t,.3,.012,{wet:.4})}}
-function tick(){if(!actx)return;while(nextT<actx.currentTime+.14){const s=step&3,d=stepDur();level+=(Math.min(1,nOn/11)-level)*.03;
+function tick(){if(!actx)return;while(nextT<actx.currentTime-.03){step=(step+1)%256;nextT+=stepDur()}while(nextT<actx.currentTime+.32){const s=step&3,d=stepDur();level+=(Math.min(1,nOn/11)-level)*.03;
   if(s===0)beats.push(nextT);play(step,nextT+(s===2?level*.667*d:s?level*.33*d:0));step=(step+1)%256;nextT+=d}}
 // iPhones mute web audio when the ring switch is on silent. Asking for the "playback" session, and keeping a silent
 // media element playing, moves the song onto the media channel so it is heard anyway.
@@ -966,15 +966,15 @@ function buildRecap(){const on=ORDER.filter(k=>ACT[k].on),n=on.length,tot=ORDER.
   const cnt={c:0,p:0,x:0},has={n};on.forEach(k=>cnt[ACT[k].cat]++);for(const k in ACT)has[k]=ACT[k].on;
   const xi=n<=5?0:n<=10?1:2,xp=Math.min(1,n/16),d=(cnt.p-cnt.c)/Math.max(1,cnt.p+cnt.c),yi=d>.2?0:d<-.2?2:1;
   const px=12+xp*76,py=yi===1?50-d*40:50-d*38,TYPE=XW[xi]+' '+YW[yi],spirit=SPIRIT[yi][xi],tone=['Low key','Steady pace','High energy'][xi]+', '+['in it to win it','a bit of everything','there for the people'][yi];
-  const genre=['Buzzer-Beater Pop','Holiday Chaos','Campfire Folk'][yi],word=['Buzzer Beater','Snow Day','Campfire'][yi],kind=n<4?'Lullaby':n<9?'Carol':'Anthem',song='The '+word+' '+kind;
+  const genre=['Buzzer-Beater Pop','Holiday Chaos','Campfire Folk'][yi],song=[['Silent Night, Loud Buzzer','Deck the Scoreboard','Sleigh the Competition'],['A Quiet Little Snow Day','Twelve Days of Showing Up','Dashing Through the Semester'],['One Mug by the Fire','Joy to the Group Chat','We Wish You a Merry Everything']][yi][xi];
   const ranked=on.slice().sort((a,b)=>W[b]-W[a]),top=ranked.slice(0,5),lead=ACT[on.find(k=>['club','orn','amb','grad','nama','uta'].includes(k))||on[0]];
   const lines=NOTICED.filter(r=>r[0](has)).slice(0,3).map(r=>r[1]);
   const txt='My 2026 ABM recap: '+TYPE+'. Top moment: '+ACT[top[0]].did+'. My song: "'+song+'".';
   const cards=[
    {bg:'berry',h:'<p class="eye">The ABM Drop · 2026</p><h2>Your year in ABM, wrapped.</h2>'+gift('To: You<br>From: Dr. Treme')+'<p class="tapnote">Tap to unwrap</p>'},
-   {bg:'night',h:'<i class="moon"></i>'+stSvg(16,'left:12%;top:17%')+stSvg(11,'left:27%;top:26%')+stSvg(13,'right:30%;top:14%')+stSvg(10,'left:8%;top:46%')+stSvg(12,'right:9%;top:40%')+'<p class="eye c">This year you showed up for</p><div class="mug"><i class="stm"></i><i class="stm"></i><i class="stm"></i>'+MUGSVG+'<b data-count="'+n+'">'+n+'</b></div><p class="lead c">'+(n===1?'thing':'things')+'. That is a full mug.</p>'},
+   {bg:'night',h:'<i class="moon"></i>'+stSvg(16,'left:12%;top:17%')+stSvg(11,'left:27%;top:26%')+stSvg(13,'right:30%;top:14%')+stSvg(10,'left:8%;top:46%')+stSvg(12,'right:9%;top:40%')+'<p class="eye c" style="margin-top:auto">This year you showed up for</p><div class="mug"><i class="stm"></i><i class="stm"></i><i class="stm"></i>'+MUGSVG+'<b data-count="'+n+'">'+n+'</b></div><p class="lead c" style="margin-bottom:auto">'+(n===1?'thing':'things')+'. That is a full mug.</p>'},
    {bg:'pine',h:starEl('bigstar')+'<h2 class="c" style="margin-bottom:auto">One moment went on top of the tree.</h2>'},
-   {bg:'pine',h:'<p class="eye c">Top of your tree</p><div class="orn"><b class="n1">1</b><img alt="" src="'+snap(top[0])+'"></div><p class="nm">'+esc(ACT[top[0]].did)+'</p><p class="sub">'+esc(ACT[top[0]].inst)+' in your song</p><div class="tags">'+top.slice(1).map((k,i)=>'<div class="tagr"><b>'+(i+2)+'</b><span>'+esc(ACT[k].did)+'</span><img alt="" src="'+snap(k)+'"></div>').join('')+'</div>'}];
+   {bg:'pine',h:'<p class="eye c">Top of your tree</p><div class="orn"><b class="n1">1</b><img alt="" data-snap="'+top[0]+'"></div><p class="nm">'+esc(ACT[top[0]].did)+'</p><p class="sub">'+esc(ACT[top[0]].inst)+' in your song</p><div class="tags">'+top.slice(1).map((k,i)=>'<div class="tagr"><b>'+(i+2)+'</b><span>'+esc(ACT[k].did)+'</span><img alt="" data-snap="'+k+'"></div>').join('')+'</div>'}];
   if(n>5)cards.push({bg:'knit',h:'<div class="collar"></div><div class="sw" style="--n:'+Math.max(6,n)+'">'+ranked.map((k,i)=>'<div class="kr" style="animation-delay:'+(i*.05).toFixed(2)+'s"><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(ACT[k].did)+'</div>').join('')+'</div><div class="hem"></div><div class="over"><div>Everything you did, knitted into one sweater.</div></div>',
     init(el){el.querySelectorAll('.kr').forEach(bd=>{let f=fsz(bd);while(f>9&&bd.scrollWidth>bd.clientWidth+1){f-=1;bd.style.fontSize=f+'px'}})}});
   cards.push(
@@ -989,11 +989,11 @@ function buildRecap(){const on=ORDER.filter(k=>ACT[k].on),n=on.length,tot=ORDER.
    {bg:'cream',h:'<p class="eye c">FY2026 year-end review · Style</p><div class="sticky" id="yn">Were you there to win, or there for the people?</div><p class="sm c" id="yl" style="min-height:1.4em"></p>'+chartHtml(xi,-1,px,50),
     init(el){const st=el.querySelector('.cstar');setTimeout(()=>{if(!st.isConnected)return;st.style.top=py+'%';const ys=el.querySelectorAll('.cy span');if(ys[yi])ys[yi].classList.add('hl');const nt=el.querySelector('#yn');nt.className='stamp';nt.style.fontSize='';nt.textContent=YW[yi];unzoom(nt);el.querySelector('#yl').textContent=YL[yi]},1600)}},
    {bg:'pine',h:'<p class="eye c">It is official. You are a</p><div class="shirt">'+stSvg(34,'left:2%;top:4%;rotate:-14deg')+stSvg(22,'right:6%;top:-2%')+stSvg(28,'right:0;bottom:16%;rotate:12deg')+SHIRT+'<div class="tx"><small>ABM</small><b><span data-fit style="display:inline-block">'+XW[xi]+'<br>'+YW[yi]+'</span></b><i></i></div></div><p class="lead c">'+tone+'. We put it on a sweatshirt.</p>'},
-   {bg:'berry',h:'<h2 class="c">Nine ways to do ABM</h2><div class="g9">'+XW.map((w,i)=>'<div class="lb"><span class="'+(i===xi?'hl':'')+'">'+w.toUpperCase()+'</span></div>').join('')+SPIRIT.map((row,r)=>'<div class="lb v"><span class="'+(r===yi?'hl':'')+'">'+YW[r].toUpperCase()+'</span></div>'+row.map((k,c)=>{const me=r===yi&&c===xi;return '<div class="'+(me?'me':'')+'" style="animation-delay:'+((r*3+c)*.07).toFixed(2)+'s"><img alt="" src="'+snap(k)+'"><em>'+(r*3+c+1)+'</em>'+(me?starEl('', '#8a6410'):'')+'</div>'}).join('')).join('')+'</div><p class="lead c">Your door on the advent calendar: '+esc(ACT[spirit].name)+'.</p>'});
+   {bg:'berry',h:'<h2 class="c">Nine ways to do ABM</h2><div class="g9">'+XW.map((w,i)=>'<div class="lb"><span class="'+(i===xi?'hl':'')+'">'+w.toUpperCase()+'</span></div>').join('')+SPIRIT.map((row,r)=>'<div class="lb v"><span class="'+(r===yi?'hl':'')+'">'+YW[r].toUpperCase()+'</span></div>'+row.map((k,c)=>{const me=r===yi&&c===xi;return '<div class="'+(me?'me':'')+'" style="animation-delay:'+((r*3+c)*.07).toFixed(2)+'s"><img alt="" data-snap="'+k+'"><em>'+(r*3+c+1)+'</em>'+(me?starEl('', '#8a6410'):'')+'</div>'}).join('')).join('')+'</div><p class="lead c">Your door on the advent calendar: '+esc(ACT[spirit].name)+'.</p>'});
   if(lines.length)cards.push({bg:'pine',h:'<p class="eye c">Year-end review</p><div class="memo"><h3>MEMO</h3><p class="to">To: You<br>From: Nelson Hall<br>Re: Your 2026</p><ul>'+lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ul><div class="stamp">Nice list</div></div>'});
   cards.push(
    {bg:'night',h:'<p class="eye">One more thing</p><h2>We wrapped you a song.</h2><div class="lp"><div class="disc"></div><div class="sleeve"><small data-fitw>ABM Holiday Single</small><div class="ti"><b>'+song+'</b></div><em>'+genre+'</em></div></div><p class="lead c">'+esc(lead.inst.charAt(0).toUpperCase()+lead.inst.slice(1))+' out front'+(n>1?', '+(n-1)+' more behind it':'')+'.</p><div class="pill">It is playing right now</div>'},
-   {bg:'berry',h:'<div class="sheet"><div class="sh">ABM · 2026<small>YEAR IN REVIEW</small></div><div class="sg"><div><img alt="" src="'+snap(top[0])+'"><span class="k">Top moments</span><ol>'+top.map((k,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(ACT[k].did)+'</span></li>').join('')+'</ol></div><div><img alt="" src="'+snap(spirit)+'"><span class="k">My alignment</span><p><b>'+TYPE+'</b>'+tone+'</p></div><div><div class="wr">'+n+'</div><span class="k">Moments this year</span></div><div><span class="k" style="margin-top:8px">My song</span><p><b>'+song+'</b>'+genre+'</p></div></div><p class="ft">Warm wishes from Nelson Hall</p></div><p class="lead c">That is a wrap. See you in 2027.</p><div class="row"><button type="button" data-close data-explore>Explore the globe</button></div><a class="more" href="https://jtreme.github.io/abm-news/internships/" target="_blank" rel="noopener">Want more in 2027? Start here</a>'});
+   {bg:'berry',h:'<div class="sheet"><div class="sh">ABM · 2026<small>YEAR IN REVIEW</small></div><div class="sg"><div><img alt="" data-snap="'+top[0]+'"><span class="k">Top moments</span><ol>'+top.map((k,i)=>'<li><b>'+(i+1)+'</b><span>'+esc(ACT[k].did)+'</span></li>').join('')+'</ol></div><div><img alt="" data-snap="'+spirit+'"><span class="k">My alignment</span><p><b>'+TYPE+'</b>'+tone+'</p></div><div><div class="wr">'+n+'</div><span class="k">Moments this year</span></div><div><span class="k" style="margin-top:8px">My song</span><p><b>'+song+'</b>'+genre+'</p></div></div><p class="ft">Warm wishes from Nelson Hall</p></div><p class="lead c">That is a wrap. See you in 2027.</p><div class="row"><button type="button" data-close data-explore>Explore the globe</button></div><a class="more" href="https://jtreme.github.io/abm-news/internships/" target="_blank" rel="noopener">Want more in 2027? Start here</a>'});
   return cards}
 let tzc=null;
 function textZoom(){if(tzc)return tzc;const p=document.createElement('div');p.style.cssText='position:absolute;left:-999px;top:0;visibility:hidden;font:100px/1 sans-serif;padding:0;border:0;white-space:nowrap';p.textContent='M';document.body.appendChild(p);
@@ -1005,13 +1005,17 @@ function fitCard(){const card=rc.querySelector('.rc');if(card)card.style.transfo
 addEventListener('resize',fitCard);
 const muIcon=()=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z" fill="currentColor"/>'+(soundOn?'<path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/>':'<path d="M16 9.5l5 5M21 9.5l-5 5"/>')+'</svg>';
 function showCard(){const c=rcCards[rci];rc.innerHTML='<div class="rc '+c.bg+'"><div class="bars">'+rcCards.map((_,i)=>'<i class="'+(i<=rci?'on':'')+'"></i>').join('')+'</div><button class="mu" type="button" data-mute aria-label="'+(soundOn?'Mute the music':'Turn the music on')+'">'+muIcon()+'</button><button class="x" type="button" data-close aria-label="Close recap">×</button>'+c.h+'</div>';
-  const card=rc.querySelector('.rc');fitCard();unzoom(card);if(c.init)c.init(card);
+  const card=rc.querySelector('.rc');fitCard();unzoom(card);snapFill(card);if(c.init)c.init(card);
   rc.querySelectorAll('.vibe').forEach(el=>{const maxH=card.clientHeight*.24;let f=110;el.style.fontSize=f+'px';while(f>20&&(el.scrollWidth>el.clientWidth||el.offsetHeight>maxH)){f-=3;el.style.fontSize=f+'px'}});
   rc.querySelectorAll('[data-fit]').forEach(el=>{const box=el.closest('.tx');let f=fsz(el);while(f>12&&el.offsetWidth>box.clientWidth-8){f-=1;el.style.fontSize=f+'px'}});
   rc.querySelectorAll('[data-fitw]').forEach(el=>{let f=fsz(el);while(f>9&&el.scrollWidth>el.clientWidth){f-=.5;el.style.fontSize=f+'px'}});
   rc.querySelectorAll('.sleeve .ti').forEach(el=>{const t=el.firstChild;let f=fsz(t);while(f>14&&(el.scrollHeight>el.clientHeight||el.scrollWidth>el.clientWidth)){f-=1;t.style.fontSize=f+'px'}});
   const bg=rc.querySelector('[data-count]');if(bg&&!reduce){const n=+bg.dataset.count,t0=performance.now();const f=now=>{const u=(now-t0)/1100;bg.textContent=u<1?Math.floor(Math.random()*Math.max(10,n*2)):n;if(u<1&&bg.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}}
-function openRecap(){rcCards=buildRecap();rci=0;showCard();rc.classList.add('open');const x=rc.querySelector('.x');if(x)x.focus()}
+const snapQ=[];let snapT=0;
+function snapPump(){snapT=0;const k=snapQ.shift();if(!k)return;const u=snap(k);if(u)rc.querySelectorAll('img[data-snap="'+k+'"]').forEach(im=>{im.src=u});if(snapQ.length)snapT=setTimeout(snapPump,110)}
+function snapWant(k){if(snaps[k]||snapQ.includes(k))return;snapQ.push(k);if(!snapT)snapT=setTimeout(snapPump,110)}
+function snapFill(root){root.querySelectorAll('img[data-snap]').forEach(im=>{const k=im.dataset.snap;if(snaps[k])im.src=snaps[k];else{snapQ.splice(snapQ.indexOf(k)>=0?snapQ.indexOf(k):snapQ.length,1);snapQ.unshift(k);if(!snapT)snapT=setTimeout(snapPump,30)}})}
+function openRecap(){rcCards=buildRecap();rci=0;showCard();rc.classList.add('open');setTimeout(()=>rcCards.forEach(c=>(c.h.match(/data-snap="\w+"/g)||[]).forEach(m=>snapWant(m.slice(11,-1)))),700);const x=rc.querySelector('.x');if(x)x.focus()}
 function closeRecap(){rc.classList.remove('open');rc.innerHTML=''}
 document.getElementById('openRecap').addEventListener('click',()=>{openRecap()});
 rc.addEventListener('click',e=>{const t=e.target;if(t.closest('a'))return;if(t===rc||t.closest('[data-close]')){closeRecap();if(t.closest&&t.closest('[data-explore]')){zt=.8;idle=0}return}if(t.closest('[data-mute]')){setSound(!soundOn);const m=rc.querySelector('.mu');if(m){m.innerHTML=muIcon();m.setAttribute('aria-label',soundOn?'Mute the music':'Turn the music on')}return}
