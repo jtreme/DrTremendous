@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Multicollinearity — ARE 455</title>
+<title>Multicollinearity: ARE 455</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
@@ -105,6 +105,7 @@
   .gq-input:focus { border-color: #2a3354; box-shadow: 0 0 0 3px rgba(42,51,84,0.12); }
 
   footer { padding: .6rem 2.5rem; border-top: 1px solid var(--border); background: var(--surface); font-size: .7rem; color: var(--hint); font-family: 'JetBrains Mono'; display: flex; justify-content: space-between; flex-shrink: 0; }
+@media(max-width:640px){header{flex-wrap:wrap;padding:1rem 1.25rem;gap:.35rem 1rem}.hdr-sub{flex-basis:100%}}
 </style>
 </head>
 <body>
@@ -153,12 +154,12 @@
         <span id="dropX3Note" style="font-size:.75rem;font-family:'JetBrains Mono';color:#b45309;display:none">X3 removed. Watch SE(X2) collapse</span>
       </div>
       <div id="ovbWarning" style="display:none;margin-top:.5rem;padding:.5rem .75rem;background:#fef2f2;border:1px solid #fecaca;border-radius:8px;font-size:.76rem;color:#991b1b;line-height:1.5">
-        <strong>But be careful.</strong> Dropping X3 lowers SE(X2) only because X2 now absorbs X3's effect. If X3 truly affects Y, X2's coefficient is no longer its own separate effect — you've traded variance for omitted-variable bias. Only drop a variable that is genuinely redundant or not theoretically needed. <em>(The table keeps β̂₂ fixed to isolate the SE effect; in a real re-estimated model, β̂₂ would usually change too.)</em>
+        <strong>But be careful.</strong> Dropping X3 lowers SE(X2) only because X2 now absorbs X3's effect. If X3 truly affects Y, X2's coefficient is no longer its own separate effect, you've traded variance for omitted-variable bias. Only drop a variable that is genuinely redundant or not theoretically needed. <em>(The table keeps β̂₂ fixed to isolate the SE effect; in a real re-estimated model, β̂₂ would usually change too.)</em>
       </div>
     </div>
 
     <div class="insight green" id="insight">
-      r = 0.00 — no correlation. Each variable's effect can be estimated with little interference from the others. Coefficients are precise with respect to multicollinearity.
+      r = 0.00: no correlation. Each variable's effect can be estimated with little interference from the others. Coefficients are precise with respect to multicollinearity.
     </div>
 
     <!-- Stat table -->
@@ -204,7 +205,7 @@
         <span style="font-size:.68rem;font-family:'JetBrains Mono';color:var(--hint)" id="drawCount">0 draws</span>
       </div>
       <div style="font-size:.78rem;color:var(--muted);line-height:1.55">
-        Same true model, fresh noise each time. <strong style="color:var(--ink)">How far the dots spread is what a standard error describes</strong> — wide spread means a large SE.
+        Same true model, fresh noise each time. <strong style="color:var(--ink)">How far the dots spread is what a standard error describes</strong>, wide spread means a large SE.
       </div>
       <div style="display:flex;gap:.5rem;align-items:center;flex-wrap:wrap">
         <button id="drawBtn" onclick="drawSample()" style="padding:.5rem 1.1rem;border-radius:8px;border:none;background:var(--ink);color:#fff;font-family:'Inter';font-weight:600;font-size:.82rem;cursor:pointer;transition:all .15s">Draw new sample</button>
@@ -214,13 +215,13 @@
       <!-- live estimate readout -->
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:.5rem;font-family:'JetBrains Mono';font-size:.8rem">
         <div style="background:#fff7f4;border:1px solid #f3d4c6;border-radius:8px;padding:.45rem .7rem">
-          <span style="color:var(--x2)">β̂₂</span> = <span id="drawB2" style="font-weight:700;color:var(--ink)">—</span>
+          <span style="color:var(--x2)">β̂₂</span> = <span id="drawB2" style="font-weight:700;color:var(--ink)">–</span>
         </div>
         <div style="background:#f6f1fe;border:1px solid #ddd0f5;border-radius:8px;padding:.45rem .7rem">
-          <span style="color:var(--x3)">β̂₃</span> = <span id="drawB3" style="font-weight:700;color:var(--ink)">—</span>
+          <span style="color:var(--x3)">β̂₃</span> = <span id="drawB3" style="font-weight:700;color:var(--ink)">–</span>
         </div>
         <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:8px;padding:.45rem .7rem">
-          <span style="color:#166534">R²</span> = <span id="drawR2" style="font-weight:700;color:#166534">—</span>
+          <span style="color:#166534">R²</span> = <span id="drawR2" style="font-weight:700;color:#166534">–</span>
         </div>
       </div>
       <!-- scatter of estimates -->
@@ -232,7 +233,7 @@
 
     <!-- R²: fit holds up under multicollinearity -->
     <div class="r2-box">
-      <div class="r2-val" id="r2val">—</div>
+      <div class="r2-val" id="r2val">–</div>
       <div class="r2-text">
         <strong>Model fit often stays strong.</strong> Multicollinearity usually doesn't hurt in-sample fit, and the model can still predict well for similar data. What it destroys is attribution: the model knows the combined effect but can't separate it. (Prediction can still suffer for unusual X2–X3 combinations not seen in the data.)
       </div>
@@ -457,22 +458,22 @@ function updateStats() {
   document.getElementById('se1').textContent = BASE_SE.toFixed(2);
   document.getElementById('se2').textContent = se2.toFixed(2);
   document.getElementById('se2').style.color = se2 > 0.5 ? '#dc2626' : '#166534';
-  document.getElementById('se3').textContent = se3 !== null ? se3.toFixed(2) : '—';
+  document.getElementById('se3').textContent = se3 !== null ? se3.toFixed(2) : '–';
   document.getElementById('se3').style.color = se3 !== null && se3 > 0.5 ? '#dc2626' : '#9ca3af';
 
   document.getElementById('t1').textContent = t1.toFixed(2);
   document.getElementById('t2').textContent = t2.toFixed(2);
   document.getElementById('t2').style.color = Math.abs(t2) < 1.96 ? '#dc2626' : '#166534';
-  document.getElementById('t3').textContent = t3 !== null ? t3.toFixed(2) : '—';
+  document.getElementById('t3').textContent = t3 !== null ? t3.toFixed(2) : '–';
   document.getElementById('t3').style.color = t3 !== null && Math.abs(t3) < 1.96 ? '#dc2626' : '#9ca3af';
 
   document.getElementById('p1').textContent = pVal(t1);
   document.getElementById('p2').textContent = pVal(t2);
   document.getElementById('p2').style.color = Math.abs(t2) < 1.96 ? '#dc2626' : '#166534';
-  document.getElementById('p3').textContent = t3 !== null ? pVal(t3) : '—';
+  document.getElementById('p3').textContent = t3 !== null ? pVal(t3) : '–';
   document.getElementById('p3').style.color = t3 !== null && Math.abs(t3) < 1.96 ? '#dc2626' : '#9ca3af';
   const b3cell = document.getElementById('b3');
-  if (b3cell) { b3cell.textContent = dropX3 ? '—' : '0.70'; b3cell.style.color = dropX3 ? '#9ca3af' : ''; }
+  if (b3cell) { b3cell.textContent = dropX3 ? '–' : '0.70'; b3cell.style.color = dropX3 ? '#9ca3af' : ''; }
 
   document.getElementById('vifVal').textContent = dropX3 ? '1.00' : vif.toFixed(2);
   document.getElementById('vifVal').style.color = !dropX3 && vif > 10 ? '#dc2626' : !dropX3 && vif > 5 ? '#d97706' : '#374151';
@@ -488,16 +489,16 @@ function updateStats() {
   }
   if (r < 0.3) {
     ins.className = 'insight green';
-    ins.textContent = `r = ${r.toFixed(2)} — low correlation. Each variable's effect can be estimated with little interference from the others. All three are significant. Coefficients are precise with respect to multicollinearity (other assumptions still apply).`;
+    ins.textContent = `r = ${r.toFixed(2)}: low correlation. Each variable's effect can be estimated with little interference from the others. All three are significant. Coefficients are precise with respect to multicollinearity (other assumptions still apply).`;
   } else if (r < 0.7) {
     ins.className = 'insight amber';
-    ins.textContent = `r = ${r.toFixed(2)} — moderate multicollinearity. X2 and X3 SEs are growing. When X2 and X3 move together, there is less independent variation to sort. VIF = ${vif.toFixed(1)}.`;
+    ins.textContent = `r = ${r.toFixed(2)}: moderate multicollinearity. X2 and X3 SEs are growing. When X2 and X3 move together, there is less independent variation to sort. VIF = ${vif.toFixed(1)}.`;
   } else if (r < 0.95) {
     ins.className = 'insight red';
-    ins.innerHTML = `r = ${r.toFixed(2)} — high multicollinearity. X2 and X3 may appear insignificant even though both matter. VIF = ${vif.toFixed(1)}. <strong>Insignificant does NOT mean unimportant — it may mean indistinguishable.</strong>`;
+    ins.innerHTML = `r = ${r.toFixed(2)}: high multicollinearity. X2 and X3 may appear insignificant even though both matter. VIF = ${vif.toFixed(1)}. <strong>Insignificant does NOT mean unimportant, it may mean indistinguishable.</strong>`;
   } else {
     ins.className = 'insight red';
-    ins.innerHTML = `r = ${r.toFixed(2)} — near-perfect collinearity. Estimates still exist, but they are wildly sensitive to noise. Draw a few samples and watch. The machine isn't broken; the data contains almost no independent variation to separate X2 from X3. <strong>Insignificant does NOT mean unimportant. It may mean indistinguishable.</strong>`;
+    ins.innerHTML = `r = ${r.toFixed(2)}: near-perfect collinearity. Estimates still exist, but they are wildly sensitive to noise. Draw a few samples and watch. The machine isn't broken; the data contains almost no independent variation to separate X2 from X3. <strong>Insignificant does NOT mean unimportant. It may mean indistinguishable.</strong>`;
   }
 }
 
@@ -1094,11 +1095,11 @@ function drawSample() {
 function resetResamplePanel() {
   draws = [];
   lastDraw = null;
-  document.getElementById('drawB2').textContent = '—';
-  document.getElementById('drawB3').textContent = '—';
-  document.getElementById('drawR2').textContent = '—';
+  document.getElementById('drawB2').textContent = '–';
+  document.getElementById('drawB3').textContent = '–';
+  document.getElementById('drawR2').textContent = '–';
   const r2box = document.getElementById('r2val');
-  if (r2box) r2box.textContent = '—';
+  if (r2box) r2box.textContent = '–';
   document.getElementById('drawCount').textContent = '0 draws';
 }
 

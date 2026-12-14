@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Supply & Demand Practice — Dr. Tremendous</title>
+<title>Supply & Demand Practice · Dr. Tremendous</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
@@ -295,20 +295,20 @@ function optStyle(selected) {
 
 /* ── Question data ── */
 const Q1 = [
-  { t: "A severe drought reduces corn available for sale.", a: "supply", e: "Drought destroys crops — supply shifts." },
-  { t: "A popular health trend causes more people to want organic fruits.", a: "demand", e: "Tastes changed — demand shifts." },
-  { t: "Oil prices spike, raising transportation costs for grain.", a: "supply", e: "Higher input costs — supply shifts." },
-  { t: "Bird flu kills millions of egg-laying chickens.", a: "supply", e: "Fewer chickens = fewer eggs — supply shifts." },
+  { t: "A severe drought reduces corn available for sale.", a: "supply", e: "Drought destroys crops: supply shifts." },
+  { t: "A popular health trend causes more people to want organic fruits.", a: "demand", e: "Tastes changed: demand shifts." },
+  { t: "Oil prices spike, raising transportation costs for grain.", a: "supply", e: "Higher input costs: supply shifts." },
+  { t: "Bird flu kills millions of egg-laying chickens.", a: "supply", e: "Fewer chickens = fewer eggs, supply shifts." },
   { t: "A recession leads to fewer purchases of premium organic products.", a: "demand", e: "Lower income reduces demand." },
-  { t: "Cucumber prices rise, so consumers buy more zucchini.", a: "demand", e: "Substitute price rose — demand shifts." },
-  { t: "New technology reduces solar panel production costs.", a: "supply", e: "Lower costs — supply shifts." },
-  { t: "A law restricts the number of soybean farms.", a: "supply", e: "Fewer sellers — supply shifts." },
-  { t: "Consumers expect tomato prices to rise, so they buy more now.", a: "demand", e: "Consumer expectations — demand shifts." },
-  { t: "Minimum wage increase gives consumers more purchasing power.", a: "demand", e: "Income increase — demand shifts." },
-  { t: "Perfect weather produces a record wheat harvest.", a: "supply", e: "Good weather — supply shifts." },
-  { t: "Coffee prices rise, reducing pastry purchases (complements).", a: "demand", e: "Complement price rose — demand shifts." },
+  { t: "Cucumber prices rise, so consumers buy more zucchini.", a: "demand", e: "Substitute price rose: demand shifts." },
+  { t: "New technology reduces solar panel production costs.", a: "supply", e: "Lower costs: supply shifts." },
+  { t: "A law restricts the number of soybean farms.", a: "supply", e: "Fewer sellers: supply shifts." },
+  { t: "Consumers expect tomato prices to rise, so they buy more now.", a: "demand", e: "Consumer expectations: demand shifts." },
+  { t: "Minimum wage increase gives consumers more purchasing power.", a: "demand", e: "Income increase: demand shifts." },
+  { t: "Perfect weather produces a record wheat harvest.", a: "supply", e: "Good weather: supply shifts." },
+  { t: "Coffee prices rise, reducing pastry purchases (complements).", a: "demand", e: "Complement price rose: demand shifts." },
   { t: "Farmers expect higher corn prices, so they store more now.", a: "supply", e: "Producer expectations reduce current supply." },
-  { t: "Immigration increases the population needing food.", a: "demand", e: "More consumers — demand shifts." },
+  { t: "Immigration increases the population needing food.", a: "demand", e: "More consumers: demand shifts." },
   { t: "A screwworm outbreak in Mexico leads the USDA to ban all live cattle imports from Mexico, cutting off over 1 million head per year from the U.S. market.", a: "supply", e: "The import ban removes a major source of cattle from the domestic market. Fewer cattle available means the supply curve shifts left." },
 ];
 
@@ -322,7 +322,7 @@ const Q2 = [
   { t: "A study finds blueberries significantly reduce heart disease risk.", c: "demand", d: "right", e: "Blueberries are now seen as more of a necessity. Consumers want more at every price. The demand curve shifts RIGHT." },
   { t: "Fertilizer prices surge due to disruptions in the Strait of Hormuz.", c: "supply", d: "left", e: "Fertilizer is a key input for crop production. Higher input costs shift the supply curve LEFT." },
   { t: "The price of beef rises sharply, causing more consumers to buy chicken as a cheaper alternative.", c: "demand", d: "right", e: "Beef and chicken are substitutes. When the price of a substitute (beef) rises, demand for chicken increases. The demand curve for chicken shifts RIGHT." },
-  { t: "Incomes rise but consumers buy less ramen noodles, switching to higher-quality pasta instead.", c: "demand", d: "left", e: "Ramen is an inferior good — as income rises, demand decreases. The demand curve shifts LEFT." },
+  { t: "Incomes rise but consumers buy less ramen noodles, switching to higher-quality pasta instead.", c: "demand", d: "left", e: "Ramen is an inferior good, as income rises, demand decreases. The demand curve shifts LEFT." },
   { t: "The price of hot dog buns doubles, and consumers respond by buying fewer hot dogs.", c: "demand", d: "left", e: "Hot dogs and buns are complements. When the price of a complement rises, demand for the related good falls. The demand curve for hot dogs shifts LEFT." },
   { t: "News reports warn that coffee prices will spike next month due to a Brazilian drought. Consumers rush to stock up now.", c: "demand", d: "right", e: "Consumer expectations of higher future prices increase current demand. The demand curve shifts RIGHT." },
   { t: "Three major egg producers exit the market after sustained losses, reducing the number of sellers.", c: "supply", d: "left", e: "Fewer sellers in the market means less is supplied at every price. The supply curve shifts LEFT." },
@@ -337,10 +337,10 @@ const Q3 = [
 ];
 
 const Q4 = [
-  { t: "The USDA lifts the ban on Mexican cattle imports after the screwworm outbreak is contained, allowing over 1 million head per year back into the U.S. market. At the same time, summer grilling season arrives and more Americans are firing up their barbecues.", expectedD: 1, expectedS: 1, pA: "ambiguous", qA: "increase", ambigVar: "price", definiteVar: "quantity", definiteDir: "increase", e: "Lifting the import ban shifts supply right (more cattle available). Grilling season shifts demand right. Supply right pushes P down, demand right pushes P up — price is AMBIGUOUS. But both shifts push quantity up, so Q definitely ↑." },
-  { t: "Rising fuel costs from the war in Iran have significantly increased the cost of shipping pork to market. Meanwhile, record-high beef prices are causing many consumers to switch to pork as a cheaper alternative.", expectedD: 1, expectedS: -1, pA: "increase", qA: "ambiguous", ambigVar: "quantity", definiteVar: "price", definiteDir: "increase", e: "Higher shipping costs shift pork supply left. Consumers switching from beef shifts pork demand right. Both push price up → P definitely ↑. But supply left reduces Q while demand right increases Q — quantity is AMBIGUOUS." },
-  { t: "A recession has reduced consumer incomes across the country, causing families to cut back on spending. At the same time, a new trade agreement opens the U.S. market to cheaper imported chicken from Brazil.", expectedD: -1, expectedS: 1, pA: "decrease", qA: "ambiguous", ambigVar: "quantity", definiteVar: "price", definiteDir: "decrease", e: "Recession shifts demand left (lower income). Trade deal shifts supply right (cheaper imports). Both push price down → P definitely ↓. But demand left reduces Q while supply right increases Q — quantity is AMBIGUOUS." },
-  { t: "A new health scare links a popular artificial sweetener to cancer, causing consumers to switch back to sugar. At the same time, a record sugar cane harvest in Brazil floods the global market with cheap sugar.", expectedD: 1, expectedS: 1, pA: "ambiguous", qA: "increase", ambigVar: "price", definiteVar: "quantity", definiteDir: "increase", e: "Health scare shifts sugar demand right (more people want sugar). Record harvest shifts sugar supply right. Demand right pushes P up, supply right pushes P down — price is AMBIGUOUS. But both shifts push quantity up, so Q definitely ↑." },
+  { t: "The USDA lifts the ban on Mexican cattle imports after the screwworm outbreak is contained, allowing over 1 million head per year back into the U.S. market. At the same time, summer grilling season arrives and more Americans are firing up their barbecues.", expectedD: 1, expectedS: 1, pA: "ambiguous", qA: "increase", ambigVar: "price", definiteVar: "quantity", definiteDir: "increase", e: "Lifting the import ban shifts supply right (more cattle available). Grilling season shifts demand right. Supply right pushes P down, demand right pushes P up, price is AMBIGUOUS. But both shifts push quantity up, so Q definitely ↑." },
+  { t: "Rising fuel costs from the war in Iran have significantly increased the cost of shipping pork to market. Meanwhile, record-high beef prices are causing many consumers to switch to pork as a cheaper alternative.", expectedD: 1, expectedS: -1, pA: "increase", qA: "ambiguous", ambigVar: "quantity", definiteVar: "price", definiteDir: "increase", e: "Higher shipping costs shift pork supply left. Consumers switching from beef shifts pork demand right. Both push price up → P definitely ↑. But supply left reduces Q while demand right increases Q, quantity is AMBIGUOUS." },
+  { t: "A recession has reduced consumer incomes across the country, causing families to cut back on spending. At the same time, a new trade agreement opens the U.S. market to cheaper imported chicken from Brazil.", expectedD: -1, expectedS: 1, pA: "decrease", qA: "ambiguous", ambigVar: "quantity", definiteVar: "price", definiteDir: "decrease", e: "Recession shifts demand left (lower income). Trade deal shifts supply right (cheaper imports). Both push price down → P definitely ↓. But demand left reduces Q while supply right increases Q, quantity is AMBIGUOUS." },
+  { t: "A new health scare links a popular artificial sweetener to cancer, causing consumers to switch back to sugar. At the same time, a record sugar cane harvest in Brazil floods the global market with cheap sugar.", expectedD: 1, expectedS: 1, pA: "ambiguous", qA: "increase", ambigVar: "price", definiteVar: "quantity", definiteDir: "increase", e: "Health scare shifts sugar demand right (more people want sugar). Record harvest shifts sugar supply right. Demand right pushes P up, supply right pushes P down, price is AMBIGUOUS. But both shifts push quantity up, so Q definitely ↑." },
 ];
 
 const Q5 = [
@@ -349,7 +349,7 @@ const Q5 = [
     src: "WSJ, May 2026",
     ctx: "The administration is removing trade barriers on beef-exporting nations to bring down record-high prices. The U.S. cattle herd has been shrinking due to persistent drought, driving up feed costs and forcing ranchers to sell off herds. Meanwhile, a screwworm outbreak in Mexico led the USDA to halt live cattle imports from Mexico in November 2024, cutting off over 1 million head per year.",
     qs: [
-      { q: "How many separate events shifted the supply curve left, causing prices to rise?", o: ["One — just the import restrictions", "Two — drought shrinking the herd shifted supply left, AND screwworm halting Mexican cattle imports shifted supply left again", "Three — drought, screwworm, and increased demand all shifted supply left", "None — prices rose because the demand curve shifted right"], c: 1 },
+      { q: "How many separate events shifted the supply curve left, causing prices to rise?", o: ["One: just the import restrictions", "Two: drought shrinking the herd shifted supply left, AND screwworm halting Mexican cattle imports shifted supply left again", "Three: drought, screwworm, and increased demand all shifted supply left", "None: prices rose because the demand curve shifted right"], c: 1 },
       { q: "What is the government trying to do by removing trade barriers on beef?", o: ["Shift the demand curve left to reduce consumption", "Shift the supply curve right by allowing more imported beef into the U.S. market", "Create a price ceiling on beef", "Increase government revenue"], c: 1 },
       { q: "If the policy successfully increases beef imports, shifting the supply curve right, what happens to equilibrium price and quantity?", o: ["Price falls, quantity increases", "Price falls, quantity decreases", "Price rises, quantity increases", "No change"], c: 0 },
       { q: "Who is likely to OPPOSE this policy?", o: ["Consumers who buy beef at grocery stores", "Domestic cattle ranchers who now face more competition from imports", "Restaurant owners struggling with high beef costs", "All of the above"], c: 1 },
@@ -360,10 +360,10 @@ const Q5 = [
     src: "Cincinnati Enquirer, May 2026",
     ctx: "Tomatoes +22% YOY. Three factors: trade restrictions on Mexican tomatoes, a Florida freeze destroying crops, and high diesel fuel costs from the Iran war. Restaurants removing tomatoes. Beef CPI +14.5%.",
     qs: [
-      { q: "How many separate events shifted the supply curve left, driving the tomato price spike?", o: ["One", "Two", "Three — trade restrictions reduced imports, the freeze destroyed crops, and high fuel raised shipping costs", "Four"], c: 2 },
+      { q: "How many separate events shifted the supply curve left, driving the tomato price spike?", o: ["One", "Two", "Three: trade restrictions reduced imports, the freeze destroyed crops, and high fuel raised shipping costs", "Four"], c: 2 },
       { q: "Removing tomatoes rather than raising prices is:", o: ["Decrease in quantity demanded at higher price", "Decrease in demand", "A price ceiling", "A supply shift"], c: 0 },
       { q: "'I fear we might lose customers' suggests demand is:", o: ["Perfectly inelastic", "Relatively elastic", "Unit elastic", "Perfectly elastic"], c: 1 },
-      { q: "Beef +14.5% but stays on menus while tomatoes are cut. This suggests:", o: ["Beef supply is more elastic", "Beef demand is more inelastic — core item", "Beef prices will fall", "No profit on beef"], c: 1 },
+      { q: "Beef +14.5% but stays on menus while tomatoes are cut. This suggests:", o: ["Beef supply is more elastic", "Beef demand is more inelastic, core item", "Beef prices will fall", "No profit on beef"], c: 1 },
     ]
   },
   {
@@ -383,7 +383,7 @@ const LEVELS = [
   { l: "Level 1: Which Curve?", d: "Classify supply vs demand" },
   { l: "Level 2: Shift the Curve", d: "Drag the correct curve on the graph" },
   { l: "Level 3: Find Equilibrium", d: "Shift + predict P & Q changes" },
-  { l: "Level 4: Double Shifts", d: "Both curves — what's ambiguous?" },
+  { l: "Level 4: Double Shifts", d: "Both curves: what's ambiguous?" },
   { l: "Level 5: Real World", d: "Analyze current news articles" },
 ];
 
@@ -751,7 +751,7 @@ function Level4({ onDone }) {
                   {ambigVar === "price" ? "Price" : "Quantity"} {challengesDone === 0 ? "increased" : challengesDone === 1 ? "decreased" : "stayed the same"}
                   {challengesDone < 2 && (
                     <span style={{ color: C.text }}>
-                      {" — "}
+                      {"–"}
                       {(() => {
                         const dBigger = Math.abs(dS) > Math.abs(sS);
                         const equal = Math.abs(Math.abs(dS) - Math.abs(sS)) < 3;
@@ -763,7 +763,7 @@ function Level4({ onDone }) {
                     </span>
                   )}
                   {challengesDone === 2 && (
-                    <span style={{ color: C.text }}> — the shifts were about equal in size, so they canceled out.</span>
+                    <span style={{ color: C.text }}>, the shifts were about equal in size, so they canceled out.</span>
                   )}
                 </div>
                 <button onClick={() => {
@@ -792,7 +792,7 @@ function Level4({ onDone }) {
       {step === 5 && !sub && (
         <div style={{ marginTop: 10 }}>
           <div style={{ padding: "14px 18px", background: "#f0efe8", borderRadius: 8, marginBottom: 14, fontFamily: F, fontSize: 13, lineHeight: 1.6 }}>
-            You just showed that by changing the relative size of the shifts, {ambigVar} can increase, decrease, or stay the same — all from the same two shifts.
+            You just showed that by changing the relative size of the shifts, {ambigVar} can increase, decrease, or stay the same, all from the same two shifts.
           </div>
           <div style={{ marginBottom: 14 }}>
             <div style={{ fontSize: 14, fontWeight: 600, marginBottom: 8, color: C.primary, fontFamily: F }}>

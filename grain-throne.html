@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>The Grain Throne — Congressional Farm Bill Simulation</title>
+<title>The Grain Throne: Congressional Farm Bill Simulation</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Special+Elite&family=Libre+Baskerville:ital@0;1&family=Oswald:wght@400;600&family=Source+Sans+3:wght@300;400;600&display=swap" rel="stylesheet">
 <style>
@@ -451,7 +451,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
       <div class="sb-half">
         <div>
           <div class="sb-label">Political survival</div>
-          <div class="sb-score" id="hdr-ps" style="color:var(--orange);">—</div>
+          <div class="sb-score" id="hdr-ps" style="color:var(--orange);">–</div>
         </div>
         <div class="sb-bar-wrap">
           <div class="sb-bar-track"><div class="sb-bar-fill" id="hdr-ps-bar" style="width:0%;background:var(--orange);"></div></div>
@@ -462,7 +462,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
       <div class="sb-half">
         <div>
           <div class="sb-label">Policy outcomes</div>
-          <div class="sb-score" id="hdr-po" style="color:var(--green);">—</div>
+          <div class="sb-score" id="hdr-po" style="color:var(--green);">–</div>
         </div>
         <div class="sb-bar-wrap">
           <div class="sb-bar-track"><div class="sb-bar-fill" id="hdr-po-bar" style="width:0%;background:var(--green);"></div></div>
@@ -471,7 +471,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
       </div>
       <div class="sb-divider"></div>
       <div class="sb-gap">
-        <div class="gap-num" id="hdr-gap" style="color:var(--text-muted);">—</div>
+        <div class="gap-num" id="hdr-gap" style="color:var(--text-muted);">–</div>
         <div class="gap-label">Gap</div>
       </div>
     </div>
@@ -489,14 +489,14 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
     <div class="title-game">The Grain<br>Throne</div>
     <div class="title-tagline">The farm bill doesn't pass itself. Winter is coming for the baseline.</div>
     <div class="title-divider"></div>
-    <p class="title-intro">You are a U.S. Senator on the Agriculture Committee. A new Farm Bill is overdue. Before you vote, you need to understand why this system exists — and what happens when it fails.<br><br>Travel through <em>90 years of American agricultural history.</em> Then make the decisions that will define your legacy.</p>
+    <p class="title-intro">You are a U.S. Senator on the Agriculture Committee. A new Farm Bill is overdue. Before you vote, you need to understand why this system exists, and what happens when it fails.<br><br>Travel through <em>90 years of American agricultural history.</em> Then make the decisions that will define your legacy.</p>
     <button class="btn btn-pri" onclick="goPhase(1)" style="margin-top:0;">Begin the prologue →</button>
   </div>
 
   <!-- ══ PHASE 1: PROLOGUE ══ -->
   <div class="phase" id="phase-prologue">
     <div class="section-header">
-      <div class="section-title" id="prologue-era-title">Era I — The Crisis</div>
+      <div class="section-title" id="prologue-era-title">Era I: The Crisis</div>
       <div class="section-sub" id="prologue-era-sub">1929–1933</div>
     </div>
     <div class="era-slides" id="era-slides" style="position:relative;flex:1;overflow:hidden;"></div>
@@ -512,7 +512,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
   <!-- ══ PHASE 2: ACT 1 ══ -->
   <div class="phase" id="phase-act1" style="position:relative;">
     <div class="section-header">
-      <div class="section-title">Act I — Markup</div>
+      <div class="section-title">Act I: Markup</div>
       <div class="section-sub">Senate Agriculture Committee · 119th Congress · 2025</div>
     </div>
     <div class="persona-strip">
@@ -566,7 +566,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
   <!-- ══ PHASE VOTE: MARKUP VOTE ══ -->
   <div class="phase" id="phase-vote" style="position:relative;">
     <div class="section-header">
-      <div class="section-title" id="vote-round-title">Committee Vote — Round 1</div>
+      <div class="section-title" id="vote-round-title">Committee Vote: Round 1</div>
       <div class="section-sub" id="vote-round-sub">Senate Agriculture Committee · roll call</div>
     </div>
     <div style="padding:14px 20px;flex:1;overflow-y:auto;" id="vote-body">
@@ -596,7 +596,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
   <div class="phase" id="phase-townhall">
 
     <div class="section-header">
-      <div class="section-title">Town Hall — Dodge City, Kansas</div>
+      <div class="section-title">Town Hall: Dodge City, Kansas</div>
       <div class="section-sub">Post-markup accountability session · No internet · No notes</div>
     </div>
     <div class="th-constituent">
@@ -696,9 +696,9 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
       <div class="dq-head">Debrief questions</div>
       <div class="dq" id="dq-vote" style="border-left-color:var(--red);">Vote outcome loading...</div>
       <div class="dq" id="dq-deflect" style="border-left-color:var(--orange);display:none;">Deflect question loading...</div>
-      <div class="dq">Your <em>Political Survival</em> and <em>Policy Outcomes</em> scores diverge. What decisions drove that gap — and is the gap a problem?</div>
+      <div class="dq">Your <em>Political Survival</em> and <em>Policy Outcomes</em> scores diverge. What decisions drove that gap, and is the gap a problem?</div>
       <div class="dq" id="dq-chain">Causal chain loading...</div>
-      <div class="dq">What would have happened to your coalition strength — and your Title I votes — if you had cut SNAP below baseline?</div>
+      <div class="dq">What would have happened to your coalition strength, and your Title I votes, if you had cut SNAP below baseline?</div>
       <div class="dq">The environmental index sits below the others. What tradeoff did you implicitly make by keeping conservation at baseline while lifting commodity support?</div>
     </div>
     <div id="research-bar" style="display:none;padding:10px 20px;background:var(--bg1);border-top:1px solid var(--border-gold);align-items:center;justify-content:space-between;">
@@ -709,7 +709,7 @@ html,body,#app{background:#efe6d2!important;color:#241b14!important}
       <div class="nav-note">Session complete</div>
       <div style="display:flex;gap:8px;">
         <button class="btn btn-sec" onclick="restartGame()">Play again</button>
-        <button class="btn btn-pri" onclick="alert('In the full game, Act II: Floor Debate would begin here — coalition negotiation, amendments, horse-trading.')">Continue to Act II →</button>
+        <button class="btn btn-pri" onclick="alert('In the full game, Act II: Floor Debate would begin here, coalition negotiation, amendments, horse-trading.')">Continue to Act II →</button>
       </div>
     </div>
   </div>
@@ -756,7 +756,7 @@ function downloadLog(){
 if(RESEARCH_MODE){
   // App collects nothing identifying by default: this is a free-text code the student
   // writes on a separate paper consent form, not a name. Keeps the app itself out of PII scope.
-  var _participantCode = window.prompt('Research session — enter your session code (or leave blank):','');
+  var _participantCode = window.prompt('Research session: enter your session code (or leave blank):','');
   LOG.meta.participant = _participantCode || '';
 }
 
@@ -765,7 +765,7 @@ function goPhase(n) {
   document.querySelectorAll('.phase').forEach(function(p){p.classList.remove('active')});
   G.phase = n;
   var phases = ['phase-title','phase-prologue','phase-act1','phase-vote','phase-townhall','phase-debrief'];
-  var labels = ['Introduction','Prologue','Act I — Markup','Markup Vote','Town Hall','Debrief'];
+  var labels = ['Introduction','Prologue','Act I: Markup','Markup Vote','Town Hall','Debrief'];
   document.getElementById(phases[n]).classList.add('active');
   document.getElementById('phase-label').textContent = labels[n];
   ['pd-0','pd-1','pd-2','pd-3','pd-4'].forEach(function(id,i){
@@ -787,9 +787,9 @@ function updateHeader() {
   if(G.phase < 5){
     // Scores are sealed until the debrief so students can't optimize against a live objective function.
     var sub = G.phase < 2 ? 'Not yet active' : 'Sealed until debrief';
-    document.getElementById('hdr-ps').textContent = G.phase < 2 ? '—' : '\u2022\u2022';
-    document.getElementById('hdr-po').textContent = G.phase < 2 ? '—' : '\u2022\u2022';
-    document.getElementById('hdr-gap').textContent = G.phase < 2 ? '—' : '?';
+    document.getElementById('hdr-ps').textContent = G.phase < 2 ? '–' : '\u2022\u2022';
+    document.getElementById('hdr-po').textContent = G.phase < 2 ? '–' : '\u2022\u2022';
+    document.getElementById('hdr-gap').textContent = G.phase < 2 ? '–' : '?';
     document.getElementById('hdr-gap').style.color = 'var(--text-muted)';
     document.getElementById('hdr-ps-bar').style.width = '0%';
     document.getElementById('hdr-po-bar').style.width = '0%';
@@ -832,15 +832,15 @@ function computeScores() {
 
 // ══ PROLOGUE ══
 var pSlides = [
-  {type:'news', eraTitle:'Era I — The Crisis', eraSub:'1929–1933'},
-  {type:'portrait', eraTitle:'Era I — Henry A. Wallace', eraSub:'Secretary of Agriculture, 1933–1940'},
-  {type:'decision', eraTitle:'Era I — The Parity Trap', eraSub:'Micro-decision · 1932'},
-  {type:'portrait2', eraTitle:'Era II — The Great Society', eraSub:'Sullivan & the 1964 logroll'},
-  {type:'portrait3', eraTitle:'Era III — Earl Butz', eraSub:'Secretary of Agriculture, 1971–1976'},
-  {type:'decision2', eraTitle:'Era III — The Boom', eraSub:'Micro-decision · 1974 · Kansas'},
-  {type:'stark', eraTitle:'Era IV — The Reckoning', eraSub:'1979–1987'},
-  {type:'bridge', eraTitle:'Era V — Freedom to Farm', eraSub:'1996–2002'},
-  {type:'era9', eraTitle:'Era IX — The Bargain, Tested', eraSub:'2025–2026'},
+  {type:'news', eraTitle:'Era I: The Crisis', eraSub:'1929–1933'},
+  {type:'portrait', eraTitle:'Era I: Henry A. Wallace', eraSub:'Secretary of Agriculture, 1933–1940'},
+  {type:'decision', eraTitle:'Era I: The Parity Trap', eraSub:'Micro-decision · 1932'},
+  {type:'portrait2', eraTitle:'Era II: The Great Society', eraSub:'Sullivan & the 1964 logroll'},
+  {type:'portrait3', eraTitle:'Era III: Earl Butz', eraSub:'Secretary of Agriculture, 1971–1976'},
+  {type:'decision2', eraTitle:'Era III: The Boom', eraSub:'Micro-decision · 1974 · Kansas'},
+  {type:'stark', eraTitle:'Era IV: The Reckoning', eraSub:'1979–1987'},
+  {type:'bridge', eraTitle:'Era V: Freedom to Farm', eraSub:'1996–2002'},
+  {type:'era9', eraTitle:'Era IX: The Bargain, Tested', eraSub:'2025–2026'},
   {type:'handoff', eraTitle:'The Handoff', eraSub:'2026'}
 ];
 
@@ -864,7 +864,7 @@ function renderPrologueSlide() {
   slide.className = 'era-slide on';
 
   if(s.type==='news') {
-    slide.innerHTML = '<div class="np-header"><div class="np-name">The American Farmer\'s Record</div><div class="np-date">Wednesday, October 12, 1932 · One Cent</div></div><div class="np-body" style="background:#f5f0e0;flex:1;padding:16px 24px;display:grid;grid-template-columns:1fr 1px 1fr;gap:0 16px;"><div><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#5a4a2a;text-transform:uppercase;margin-bottom:6px;">Washington Bureau</div><div class="np-headline">Farm Prices Collapse; Foreclosures at Crisis Pitch</div><p class="np-text">One in four Americans farms for a living. Wheat fetches 30 cents a bushel — below the cost of production. Corn moves at 15 cents. Cotton, a nickel a pound.</p><div class="np-stat"><span class="np-stat-num">10,000</span><span class="np-stat-lab">Farm foreclosures per month</span></div></div><div class="np-col-div"></div><div><p class="np-text" style="font-style:italic;font-size:13px;margin-bottom:10px;">The core problem: land, debt, and production commitments were already in place. Most farmers could not reduce output quickly in the short run — even at prices below the cost of production. Parity pricing aimed to restore farm purchasing power to what it had been before the collapse.</p><div class="np-stat"><span class="np-stat-num">−50%</span><span class="np-stat-lab">Farm income since 1929</span></div><p class="np-text" style="margin-top:10px;">Dust storms have buried 100 million acres across Oklahoma, Kansas, and Texas. Franklin Roosevelt has won the presidency. His Agriculture Secretary will be an Iowa farmer named Henry Wallace.</p></div></div>';
+    slide.innerHTML = '<div class="np-header"><div class="np-name">The American Farmer\'s Record</div><div class="np-date">Wednesday, October 12, 1932 · One Cent</div></div><div class="np-body" style="background:#f5f0e0;flex:1;padding:16px 24px;display:grid;grid-template-columns:1fr 1px 1fr;gap:0 16px;"><div><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#5a4a2a;text-transform:uppercase;margin-bottom:6px;">Washington Bureau</div><div class="np-headline">Farm Prices Collapse; Foreclosures at Crisis Pitch</div><p class="np-text">One in four Americans farms for a living. Wheat fetches 30 cents a bushel, below the cost of production. Corn moves at 15 cents. Cotton, a nickel a pound.</p><div class="np-stat"><span class="np-stat-num">10,000</span><span class="np-stat-lab">Farm foreclosures per month</span></div></div><div class="np-col-div"></div><div><p class="np-text" style="font-style:italic;font-size:13px;margin-bottom:10px;">The core problem: land, debt, and production commitments were already in place. Most farmers could not reduce output quickly in the short run, even at prices below the cost of production. Parity pricing aimed to restore farm purchasing power to what it had been before the collapse.</p><div class="np-stat"><span class="np-stat-num">−50%</span><span class="np-stat-lab">Farm income since 1929</span></div><p class="np-text" style="margin-top:10px;">Dust storms have buried 100 million acres across Oklahoma, Kansas, and Texas. Franklin Roosevelt has won the presidency. His Agriculture Secretary will be an Iowa farmer named Henry Wallace.</p></div></div>';
     slide.style.flexDirection = 'column';
   }
   else if(s.type==='portrait') {
@@ -875,18 +875,18 @@ function renderPrologueSlide() {
     slide.className = 'era-slide on dec-slide';
     var done = G.decisionMade['d1'];
     slide.innerHTML = '<div class="dec-era">Micro-decision · 1932 · Kansas</div><div class="dec-q">You are a Kansas wheat farmer.<br>Prices have collapsed. Your bank loan is due.</div><div class="dec-ctx">What do you do?</div>' +
-      (done ? '<div style="opacity:0.5;"><button class="dec-choice" disabled><span class="dec-letter">A</span> Plant every acre — maximize bushels to make ends meet</button><button class="dec-choice" disabled><span class="dec-letter">B</span> Fallow half your fields — rest the soil, produce less</button></div>' :
-      '<button class="dec-choice" onclick="makeDecision(\'d1\',this)"><span class="dec-letter">A</span> Plant every acre — maximize bushels to make ends meet</button><button class="dec-choice" onclick="makeDecision(\'d1\',this)"><span class="dec-letter">B</span> Fallow half your fields — rest the soil, produce less</button>') +
+      (done ? '<div style="opacity:0.5;"><button class="dec-choice" disabled><span class="dec-letter">A</span> Plant every acre: maximize bushels to make ends meet</button><button class="dec-choice" disabled><span class="dec-letter">B</span> Fallow half your fields, rest the soil, produce less</button></div>' :
+      '<button class="dec-choice" onclick="makeDecision(\'d1\',this)"><span class="dec-letter">A</span> Plant every acre: maximize bushels to make ends meet</button><button class="dec-choice" onclick="makeDecision(\'d1\',this)"><span class="dec-letter">B</span> Fallow half your fields, rest the soil, produce less</button>') +
       '<div class="dec-result' + (done?' show':'') + '" id="dec-result-d1"><div class="dec-res-title">What happened</div><div class="dec-res-body">Most farmers kept producing even as prices fell. In the short run, land, debt, equipment, and planting decisions made it hard to cut output quickly. Because aggregate supply did not fall enough, prices stayed low and farm incomes collapsed. That is why Wallace argued the market alone could not solve the farm income problem.</div><div class="mseed">→ Mechanic unlocked: Title I commodity programs · parity pricing · supply management</div></div>';
   }
   else if(s.type==='portrait2') {
     slide.className = 'era-slide on portrait-slide';
-    slide.innerHTML = '<div class="port-era">The Coalition · 1964</div><div style="display:flex;justify-content:center;margin-bottom:16px;"><div style="text-align:center;"><div class="port-frame" style="width:72px;height:72px;margin:0 auto 8px;"><div class="port-ini" style="font-size:20px;">LKS</div></div><div style="font-family:Oswald,sans-serif;font-size:14px;font-weight:600;color:#1a1208;">Leonor K. Sullivan</div><div style="font-family:Special Elite,monospace;font-size:9px;color:#7a5c1a;letter-spacing:1px;margin:2px 0;">D · MISSOURI</div><div style="font-family:Libre Baskerville,serif;font-style:italic;font-size:12px;color:#2a2018;max-width:220px;margin-top:4px;">Championed food stamps from 1954; introduced the 1964 bill that made the program permanent.</div></div></div><p class="port-bio" style="max-width:500px;">The deal that binds the farm bill was struck in 1964 through classic logrolling: <strong>urban Democrats agreed to vote for the wheat-and-cotton bill only if rural Democrats would vote for food stamps.</strong> Neither bloc could pass its bill alone. Rep. Leonor Sullivan, who had fought for food stamps for a decade, introduced the bill. A young Rep. Bob Dole voted against it that year — yet he would become one of its fiercest defenders in the 1970s, alongside George McGovern.</p><div class="port-legacy" style="max-width:500px;"><div class="port-leg-l">Living legacy in this game</div><div class="port-leg-t">This vote-trade is load-bearing. When you set Title IV, you are deciding whether the 1964 bargain still holds.</div></div>';
+    slide.innerHTML = '<div class="port-era">The Coalition · 1964</div><div style="display:flex;justify-content:center;margin-bottom:16px;"><div style="text-align:center;"><div class="port-frame" style="width:72px;height:72px;margin:0 auto 8px;"><div class="port-ini" style="font-size:20px;">LKS</div></div><div style="font-family:Oswald,sans-serif;font-size:14px;font-weight:600;color:#1a1208;">Leonor K. Sullivan</div><div style="font-family:Special Elite,monospace;font-size:9px;color:#7a5c1a;letter-spacing:1px;margin:2px 0;">D · MISSOURI</div><div style="font-family:Libre Baskerville,serif;font-style:italic;font-size:12px;color:#2a2018;max-width:220px;margin-top:4px;">Championed food stamps from 1954; introduced the 1964 bill that made the program permanent.</div></div></div><p class="port-bio" style="max-width:500px;">The deal that binds the farm bill was struck in 1964 through classic logrolling: <strong>urban Democrats agreed to vote for the wheat-and-cotton bill only if rural Democrats would vote for food stamps.</strong> Neither bloc could pass its bill alone. Rep. Leonor Sullivan, who had fought for food stamps for a decade, introduced the bill. A young Rep. Bob Dole voted against it that year, yet he would become one of its fiercest defenders in the 1970s, alongside George McGovern.</p><div class="port-legacy" style="max-width:500px;"><div class="port-leg-l">Living legacy in this game</div><div class="port-leg-t">This vote-trade is load-bearing. When you set Title IV, you are deciding whether the 1964 bargain still holds.</div></div>';
   }
   else if(s.type==='portrait3') {
     slide.className = 'era-slide on';
     slide.style.cssText = 'background:#2d2000;flex-direction:column;';
-    slide.innerHTML = '<div style="background:#c8a010;padding:12px 24px;display:flex;align-items:baseline;gap:12px;"><div style="font-family:Oswald,sans-serif;font-size:44px;font-weight:600;color:#1a1000;line-height:1;">1971</div><div style="font-family:Oswald,sans-serif;font-size:11px;color:rgba(26,16,0,0.6);text-transform:uppercase;letter-spacing:3px;">Get big or get out</div></div><div style="padding:20px 24px;flex:1;"><div style="font-family:Playfair Display,serif;font-size:20px;font-weight:700;color:var(--text);">Earl Butz</div><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#c8a010;text-transform:uppercase;margin-bottom:12px;opacity:0.8;">Secretary of Agriculture · Nixon & Ford · 1971–1976</div><div style="font-family:Playfair Display,serif;font-style:italic;font-size:28px;line-height:1.3;color:#c8a010;margin-bottom:6px;">"Plant fencerow to fencerow."</div><div style="font-family:Special Elite,monospace;font-size:8px;color:rgba(200,160,16,0.5);letter-spacing:1px;margin-bottom:14px;"><span class="atag atag-doc">Documented</span> Multiple historical sources · Iowa PBS · National Family Farm Coalition</div><p style="font-family:Libre Baskerville,serif;font-size:13px;line-height:1.8;color:rgba(240,216,112,0.75);">Butz believed American agriculture\'s future was exports, scale, and efficiency. He struck the 1972 Soviet grain deal — selling 30% of U.S. wheat to the USSR in one transaction. Prices exploded. Land values soared. Farmers borrowed heavily. He resigned in 1976 over a racist remark. His policies outlasted him by decades.</p><div style="margin-top:12px;padding:9px 12px;border-left:3px solid #c8a010;"><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#c8a010;text-transform:uppercase;margin-bottom:3px;">Living legacy in this game</div><div style="font-family:Source Sans 3,sans-serif;font-size:12px;color:rgba(240,216,112,0.65);">The moral hazard in crop insurance. Export dependence as vulnerability. The production treadmill.</div></div></div>';
+    slide.innerHTML = '<div style="background:#c8a010;padding:12px 24px;display:flex;align-items:baseline;gap:12px;"><div style="font-family:Oswald,sans-serif;font-size:44px;font-weight:600;color:#1a1000;line-height:1;">1971</div><div style="font-family:Oswald,sans-serif;font-size:11px;color:rgba(26,16,0,0.6);text-transform:uppercase;letter-spacing:3px;">Get big or get out</div></div><div style="padding:20px 24px;flex:1;"><div style="font-family:Playfair Display,serif;font-size:20px;font-weight:700;color:var(--text);">Earl Butz</div><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#c8a010;text-transform:uppercase;margin-bottom:12px;opacity:0.8;">Secretary of Agriculture · Nixon & Ford · 1971–1976</div><div style="font-family:Playfair Display,serif;font-style:italic;font-size:28px;line-height:1.3;color:#c8a010;margin-bottom:6px;">"Plant fencerow to fencerow."</div><div style="font-family:Special Elite,monospace;font-size:8px;color:rgba(200,160,16,0.5);letter-spacing:1px;margin-bottom:14px;"><span class="atag atag-doc">Documented</span> Multiple historical sources · Iowa PBS · National Family Farm Coalition</div><p style="font-family:Libre Baskerville,serif;font-size:13px;line-height:1.8;color:rgba(240,216,112,0.75);">Butz believed American agriculture\'s future was exports, scale, and efficiency. He struck the 1972 Soviet grain deal, selling 30% of U.S. wheat to the USSR in one transaction. Prices exploded. Land values soared. Farmers borrowed heavily. He resigned in 1976 over a racist remark. His policies outlasted him by decades.</p><div style="margin-top:12px;padding:9px 12px;border-left:3px solid #c8a010;"><div style="font-family:Special Elite,monospace;font-size:8px;letter-spacing:2px;color:#c8a010;text-transform:uppercase;margin-bottom:3px;">Living legacy in this game</div><div style="font-family:Source Sans 3,sans-serif;font-size:12px;color:rgba(240,216,112,0.65);">The moral hazard in crop insurance. Export dependence as vulnerability. The production treadmill.</div></div></div>';
   }
   else if(s.type==='decision2') {
     slide.className = 'era-slide on dec-slide';
@@ -894,30 +894,30 @@ function renderPrologueSlide() {
     slide.innerHTML = '<div class="dec-era">Micro-decision · Kansas · 1974</div><div class="dec-q">You still farm the same Kansas ground.<br>The Butz boom is real. Land is $2,000/acre.</div><div class="dec-ctx">Your banker calls with an offer.</div>' +
       (done2 ? '<div style="opacity:0.5;"><button class="dec-choice" disabled><span class="dec-letter">A</span> Take the loan at 8%. Buy the neighbor\'s 200 acres. Wheat is $4/bushel.</button><button class="dec-choice" disabled><span class="dec-letter">B</span> Decline. Your land is paid off. Prices never stay high forever.</button></div>' :
       '<button class="dec-choice" onclick="makeDecision(\'d2\',this)"><span class="dec-letter">A</span> Take the loan at 8%. Buy the neighbor\'s 200 acres. Wheat is $4/bushel.</button><button class="dec-choice" onclick="makeDecision(\'d2\',this)"><span class="dec-letter">B</span> Decline. Your land is paid off. Prices never stay high forever.</button>') +
-      '<div class="dec-result' + (done2?' show':'') + '" id="dec-result-d2"><div class="dec-res-title">Seven years later — 1981</div><div class="dec-res-body">The Federal Reserve pushed interest rates to 20 percent. Land values fell to $800 an acre, and highly leveraged farms suddenly looked far riskier to lenders. If you borrowed heavily against rising land values, your bank may now call the loan. Some 300,000 farmers declared bankruptcy between 1980 and 1986; across the Corn Belt, Iowa alone lost roughly one farm an hour in 1985.</div><div class="mseed">→ Mechanic unlocked: leverage trap · collateral collapse · Chapter 12 bankruptcy · why risk-management policy exists</div></div>';
+      '<div class="dec-result' + (done2?' show':'') + '" id="dec-result-d2"><div class="dec-res-title">Seven years later: 1981</div><div class="dec-res-body">The Federal Reserve pushed interest rates to 20 percent. Land values fell to $800 an acre, and highly leveraged farms suddenly looked far riskier to lenders. If you borrowed heavily against rising land values, your bank may now call the loan. Some 300,000 farmers declared bankruptcy between 1980 and 1986; across the Corn Belt, Iowa alone lost roughly one farm an hour in 1985.</div><div class="mseed">→ Mechanic unlocked: leverage trap · collateral collapse · Chapter 12 bankruptcy · why risk-management policy exists</div></div>';
   }
   else if(s.type==='stark') {
     slide.className = 'era-slide on';
     slide.style.cssText = 'background:#f8f8f8;flex-direction:column;';
-    slide.innerHTML = '<div style="background:#0a0a0a;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;"><div style="font-family:Oswald,sans-serif;font-size:56px;font-weight:600;color:#f8f8f8;line-height:1;">1981</div><div style="font-family:Playfair Display,serif;font-size:14px;color:rgba(248,248,248,0.6);font-style:italic;max-width:260px;text-align:right;line-height:1.4;">Volcker raises rates to 20% to break inflation. He will break something else too.</div></div><div style="padding:20px 24px;flex:1;background:#f8f8f8;"><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px;"><div style="border:2px solid #0a0a0a;padding:12px;"><span style="font-family:Oswald,sans-serif;font-size:36px;font-weight:600;color:#8b1a1a;display:block;line-height:1;">20%</span><div style="font-family:Source Sans 3,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#444;margin-top:3px;">Federal funds rate</div></div><div style="border:2px solid #0a0a0a;padding:12px;"><span style="font-family:Oswald,sans-serif;font-size:36px;font-weight:600;color:#8b1a1a;display:block;line-height:1;">300K</span><div style="font-family:Source Sans 3,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#444;margin-top:3px;">Farm bankruptcies 1980–86</div></div></div><div style="border-top:3px solid #0a0a0a;border-bottom:3px solid #0a0a0a;padding:10px 0;margin-bottom:12px;font-family:Oswald,sans-serif;font-size:16px;color:#8b1a1a;text-transform:uppercase;letter-spacing:2px;">Iowa loses one farm every hour in 1985</div><p style="font-family:Libre Baskerville,serif;font-size:13px;line-height:1.8;color:#1a1a1a;">Congress responds with the 1985 Farm Bill — conservation compliance, the Conservation Reserve Program, and marketing loans. The crisis discredits ad hoc disaster payments and sets up crop insurance\'s rise through the 1994 and 2000 reforms. Willie Nelson plays Farm Aid on September 22 for 80,000 people.<br><br><em style="color:#8b1a1a;">Every crop insurance vote you make in this game exists because of what happened in these fields.</em></p></div>';
+    slide.innerHTML = '<div style="background:#0a0a0a;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;"><div style="font-family:Oswald,sans-serif;font-size:56px;font-weight:600;color:#f8f8f8;line-height:1;">1981</div><div style="font-family:Playfair Display,serif;font-size:14px;color:rgba(248,248,248,0.6);font-style:italic;max-width:260px;text-align:right;line-height:1.4;">Volcker raises rates to 20% to break inflation. He will break something else too.</div></div><div style="padding:20px 24px;flex:1;background:#f8f8f8;"><div style="display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:14px;"><div style="border:2px solid #0a0a0a;padding:12px;"><span style="font-family:Oswald,sans-serif;font-size:36px;font-weight:600;color:#8b1a1a;display:block;line-height:1;">20%</span><div style="font-family:Source Sans 3,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#444;margin-top:3px;">Federal funds rate</div></div><div style="border:2px solid #0a0a0a;padding:12px;"><span style="font-family:Oswald,sans-serif;font-size:36px;font-weight:600;color:#8b1a1a;display:block;line-height:1;">300K</span><div style="font-family:Source Sans 3,sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:1px;color:#444;margin-top:3px;">Farm bankruptcies 1980–86</div></div></div><div style="border-top:3px solid #0a0a0a;border-bottom:3px solid #0a0a0a;padding:10px 0;margin-bottom:12px;font-family:Oswald,sans-serif;font-size:16px;color:#8b1a1a;text-transform:uppercase;letter-spacing:2px;">Iowa loses one farm every hour in 1985</div><p style="font-family:Libre Baskerville,serif;font-size:13px;line-height:1.8;color:#1a1a1a;">Congress responds with the 1985 Farm Bill, conservation compliance, the Conservation Reserve Program, and marketing loans. The crisis discredits ad hoc disaster payments and sets up crop insurance\'s rise through the 1994 and 2000 reforms. Willie Nelson plays Farm Aid on September 22 for 80,000 people.<br><br><em style="color:#8b1a1a;">Every crop insurance vote you make in this game exists because of what happened in these fields.</em></p></div>';
   }
   else if(s.type==='bridge') {
     slide.className = 'era-slide on bridge-slide';
-    slide.innerHTML = '<div style="font-family:Special Elite,monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">Era V · 1996–2002</div><div class="bridge-line"></div><div class="bridge-txt">1996. Congress passes <em>Freedom to Farm.</em><br>Phase out price supports. Let markets work.<br><br>1998: commodity prices collapse.<br>Congress passes $6 billion in emergency aid.<br>Then $8 billion. Then $7 billion more.<br><br><em>The experiment lasted six years.</em><br><br>2002: price supports reinstated.<br>The lesson wasn\'t that markets can\'t work —<br>it\'s that Congress was never willing to tolerate the adjustment.</div><div class="bridge-mech">→ Why reference prices are sticky · why status quo persists</div>';
+    slide.innerHTML = '<div style="font-family:Special Elite,monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">Era V · 1996–2002</div><div class="bridge-line"></div><div class="bridge-txt">1996. Congress passes <em>Freedom to Farm.</em><br>Phase out price supports. Let markets work.<br><br>1998: commodity prices collapse.<br>Congress passes $6 billion in emergency aid.<br>Then $8 billion. Then $7 billion more.<br><br><em>The experiment lasted six years.</em><br><br>2002: price supports reinstated.<br>The lesson wasn\'t that markets can\'t work: <br>it\'s that Congress was never willing to tolerate the adjustment.</div><div class="bridge-mech">→ Why reference prices are sticky · why status quo persists</div>';
   }
   else if(s.type==='era9') {
     slide.className = 'era-slide on bridge-slide';
     slide.style.background = '#1a0f08';
     slide.innerHTML = '<div style="font-family:Special Elite,monospace;font-size:9px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:14px;">Era IX · 2025–2026</div><div class="bridge-line"></div><div class="bridge-txt" style="font-size:17px;line-height:2.2;">'+
       '<strong style="color:#f0e8d0;font-family:Playfair Display,serif;font-style:normal;font-size:26px;">2026.</strong><br><br>'+
-      'Last July, it finally happened —<br>but not the way anyone drew it up.<br>One party. One reconciliation bill.<br>Reference prices <em>up.</em> SNAP <em>cut</em> —<br>the deepest in the program\'s history,<br>its costs shifted onto the states.<br><br>'+
+      'Last July, it finally happened, <br>but not the way anyone drew it up.<br>One party. One reconciliation bill.<br>Reference prices <em>up.</em> SNAP <em>cut</em>–<br>the deepest in the program\'s history,<br>its costs shifted onto the states.<br><br>'+
       'Both halves of the 1964 bargain,<br>moved in the same vehicle,<br>with only one side of the coalition voting.<br>Four million people have left SNAP since.<br><br>'+
       'The House passed its full farm bill in April, two-twenty-four to two hundred.<br>The Senate released its own version in June.<br>Neither one delays the SNAP cost-shift.<br>Sixty votes are needed, and the votes aren\'t there.<br>The other party is asking<br>a sixty-two-year-old question:<br><em>if the logroll is broken,<br>why should we vote for your farm bill at all?</em>'+
       '</div><div class="bridge-mech">The 1964 bargain wasn\'t repealed. It was tested. You\'re about to find out if it held.</div>';
   }
   else if(s.type==='handoff') {
     slide.className = 'era-slide on handoff-slide';
-    slide.innerHTML = '<div class="handoff-year">2026.</div><div class="handoff-txt">A new Farm Bill is overdue — again.<br>The last one expired mid-standoff.<br>Commodity prices have come off their highs.<br>SNAP enrollment remains far below its peak.<br><br>And somewhere in the <em>Strait of Hormuz,</em><br>a tension is building that will reach<br>a wheat farmer in Kansas before the year is out.</div><div class="handoff-warn">Don\'t forget what you just saw.</div><p style="font-family:Libre Baskerville,serif;font-style:italic;font-size:13px;color:var(--text-muted);max-width:400px;text-align:center;margin:0 auto;line-height:1.8;">You have been assigned to the Senate Agriculture Committee.<br>Your state. Your constituents. Your career.</p>';
+    slide.innerHTML = '<div class="handoff-year">2026.</div><div class="handoff-txt">A new Farm Bill is overdue, again.<br>The last one expired mid-standoff.<br>Commodity prices have come off their highs.<br>SNAP enrollment remains far below its peak.<br><br>And somewhere in the <em>Strait of Hormuz,</em><br>a tension is building that will reach<br>a wheat farmer in Kansas before the year is out.</div><div class="handoff-warn">Don\'t forget what you just saw.</div><p style="font-family:Libre Baskerville,serif;font-style:italic;font-size:13px;color:var(--text-muted);max-width:400px;text-align:center;margin:0 auto;line-height:1.8;">You have been assigned to the Senate Agriculture Committee.<br>Your state. Your constituents. Your career.</p>';
   }
 
   container.appendChild(slide);
@@ -982,10 +982,10 @@ function initAct1() {
 
 function buildTitlesPanel() {
   var titles = [
-    {id:'t1',name:'Title I — Commodity Programs',share:'~10% spending',desc:'ARC-CO, PLC reference prices, marketing loans. Sets the income safety net for corn, wheat, soybeans, cotton, rice, peanuts.',sliderLabel:'Support level'},
-    {id:'t4',name:'Title IV — Nutrition (SNAP)',share:'~80% spending',desc:'SNAP benefit levels, eligibility, work requirements. The coalition glue — urban members will not vote for commodity programs without this title.',sliderLabel:'Benefit level'},
-    {id:'t11',name:'Title XI — Crop Insurance',share:'~8% spending',desc:'Premium subsidy rate, coverage expansion. Bipartisan, industry-organized, historically hard to cut.',sliderLabel:'Premium subsidy'},
-    {id:'t2',name:'Title II — Conservation',share:'~8% spending',desc:'CRP acreage cap, EQIP funding, climate-smart agriculture. Competes with Title I for the same land.',sliderLabel:'Funding level'}
+    {id:'t1',name:'Title I: Commodity Programs',share:'~10% spending',desc:'ARC-CO, PLC reference prices, marketing loans. Sets the income safety net for corn, wheat, soybeans, cotton, rice, peanuts.',sliderLabel:'Support level'},
+    {id:'t4',name:'Title IV: Nutrition (SNAP)',share:'~80% spending',desc:'SNAP benefit levels, eligibility, work requirements. The coalition glue: urban members will not vote for commodity programs without this title.',sliderLabel:'Benefit level'},
+    {id:'t11',name:'Title XI: Crop Insurance',share:'~8% spending',desc:'Premium subsidy rate, coverage expansion. Bipartisan, industry-organized, historically hard to cut.',sliderLabel:'Premium subsidy'},
+    {id:'t2',name:'Title II: Conservation',share:'~8% spending',desc:'CRP acreage cap, EQIP funding, climate-smart agriculture. Competes with Title I for the same land.',sliderLabel:'Funding level'}
   ];
   var html = '<div class="panel-heading">Set your positions on each title</div>';
   titles.forEach(function(t){
@@ -1124,8 +1124,8 @@ function updateAct1Resources() {
   } else {
     msg = 'Set your positions, then advance to the committee vote.';
   }
-  if(act1State.t4<40) msg='Warning: SNAP cuts below threshold — urban coalition at risk.';
-  else if(act1State.t1>75) msg='Note: High commodity support — CBO cost rising, WTO exposure.';
+  if(act1State.t4<40) msg='Warning: SNAP cuts below threshold, urban coalition at risk.';
+  else if(act1State.t1>75) msg='Note: High commodity support: CBO cost rising, WTO exposure.';
   document.getElementById('act1-status').textContent=msg;
   updateInterestGroups();
   updateHeader();
@@ -1212,7 +1212,7 @@ var SHOCKS = {
     body:'Iranian exercises have closed the Strait of Hormuz for 72 hours. Natural gas futures +18%. Nitrogen fertilizer spot prices rising.<br><br><em>A Kansas wheat farmer calls your office:</em> Senator, my input costs are through the roof. What are you going to do?',
     options:[
       {key:'A', label:'Call for higher PLC reference prices to offset input cost volatility (+8 PC, Farm Bureau pleased)', pc:8,
-        msg:'Farm Bureau pleased (+8 PC). You call for higher PLC reference prices. Politically strong. PLC pays on low prices, not high input costs — check the debrief for whether it actually helps. Town Hall question queued on the Hormuz → gas → fertilizer chain.'},
+        msg:'Farm Bureau pleased (+8 PC). You call for higher PLC reference prices. Politically strong. PLC pays on low prices, not high input costs, check the debrief for whether it actually helps. Town Hall question queued on the Hormuz → gas → fertilizer chain.'},
       {key:'B', label:'Propose emergency crop insurance coverage expansion (+2 PC, measured response)', pc:2,
         msg:'Measured response (+2 PC). Crop insurance expansion proposed. Industry satisfied. Moderate political cost.'},
       {key:'C', label:'Issue diplomatic statement only (−4 PC, Farm Bureau frustrated)', pc:-4,
@@ -1225,15 +1225,15 @@ var SHOCKS = {
       C:'You gave farmers a press release. Give them a program.'
     },
     debriefFarm:{
-      A:{pct:52, val:'No payout', color:'var(--gold)', desc:'PLC payments triggered: $0 — wheat prices held above the reference price. Input-cost margins still squeezed. Farm Bureau satisfied by the effort anyway.'},
+      A:{pct:52, val:'No payout', color:'var(--gold)', desc:'PLC payments triggered: $0: wheat prices held above the reference price. Input-cost margins still squeezed. Farm Bureau satisfied by the effort anyway.'},
       B:{pct:64, val:'Some relief', color:'var(--gold)', desc:'Crop insurance expansion helps margins at the edges, but standard price/revenue policies don\u2019t pay on an input-cost spike alone.'},
-      C:{pct:48, val:'Unaddressed', color:'var(--red)', desc:'No program response to the input-cost shock. Diplomatically prudent, fiscally clean — but margins stay squeezed.'}
+      C:{pct:48, val:'Unaddressed', color:'var(--red)', desc:'No program response to the input-cost shock. Diplomatically prudent, fiscally clean, but margins stay squeezed.'}
     },
     optionLabels:{A:'Higher PLC reference prices', B:'Crop insurance expansion', C:'Diplomatic statement only'},
     headline:{
-      A:'"Sen. Holloway calls for higher wheat price supports as fertilizer costs bite Kansas farms — cites Strait of Hormuz directly"',
+      A:'"Sen. Holloway calls for higher wheat price supports as fertilizer costs bite Kansas farms, cites Strait of Hormuz directly"',
       B:'"Sen. Holloway proposes crop insurance expansion in response to Hormuz fertilizer shock"',
-      C:'"Sen. Holloway calls for diplomacy over direct farm aid — Kansas Farm Bureau issues pointed statement"'
+      C:'"Sen. Holloway calls for diplomacy over direct farm aid, Kansas Farm Bureau issues pointed statement"'
     },
     aidCost:{A:0,B:0,C:0},
     thQuestion:{
@@ -1246,7 +1246,7 @@ var SHOCKS = {
         'Iran supplies most of the world\u2019s finished fertilizer, so any Gulf conflict cuts global supply and spikes the price.'],
       correct:0,
       correctFB:'Exactly right. Hormuz threatens Qatari LNG → European/Asian gas prices spike → European ammonia plants curtail → global urea/UAN trade prices rise → US fertilizer prices follow (the US imports much of its nitrogen). This is the same mechanism as the 2021–22 gas shock.',
-      wrongFB:'The chain runs through natural gas, not oil or general uncertainty. Ammonia (the base for nitrogen fertilizer) is synthesized from gas. Note: Iran IS a significant urea exporter — but sanctions already limit its tonnage in Western markets, so the price signal travels through the global gas-and-ammonia market, not an Iranian supply cut.',
+      wrongFB:'The chain runs through natural gas, not oil or general uncertainty. Ammonia (the base for nitrogen fertilizer) is synthesized from gas. Note: Iran IS a significant urea exporter, but sanctions already limit its tonnage in Western markets, so the price signal travels through the global gas-and-ammonia market, not an Iranian supply cut.',
       chain:'Hormuz → Qatari LNG risk → European/Asian gas price → ammonia curtailment → global nitrogen price → US fertilizer costs', knowledge:'price',
       deflect:'Bob, I\u2019ve walked those fields with you. Washington created this mess, and I\u2019m going to be the loudest voice in that committee room fighting for Kansas inputs. You have my word.'
     }
@@ -1255,10 +1255,10 @@ var SHOCKS = {
   rates: {
     id:'rates',
     modalSub:'Treasury Markets · Breaking',
-    body:'A string of weak Treasury auctions sends long yields up 180 basis points in six weeks. Banks reprice farm credit across the board — operating notes roll over at the new rates, farmland cap rates rise, and land values in western Kansas soften 8% in a single quarter.<br><br><em>Linda Torres calls from First National:</em> Senator, I have forty accounts that penciled at 7% and don\u2019t pencil at 9. These are operations that did nothing wrong except borrow at the wrong moment. What are you going to do?',
+    body:'A string of weak Treasury auctions sends long yields up 180 basis points in six weeks. Banks reprice farm credit across the board, operating notes roll over at the new rates, farmland cap rates rise, and land values in western Kansas soften 8% in a single quarter.<br><br><em>Linda Torres calls from First National:</em> Senator, I have forty accounts that penciled at 7% and don\u2019t pencil at 9. These are operations that did nothing wrong except borrow at the wrong moment. What are you going to do?',
     options:[
-      {key:'A', label:'Call for emergency FSA interest assistance — federal buy-downs on guaranteed operating loans for distressed borrowers (+8 PC, bankers and Farm Bureau pleased)', pc:8,
-        msg:'Bankers and Farm Bureau pleased (+8 PC). You call for interest buy-downs. Politically strong. Ask who a buy-down actually reaches — it rescues the leveraged, not the cautious. Watch who\u2019s grateful in the debrief. Town Hall question queued: someone remembers 1984.'},
+      {key:'A', label:'Call for emergency FSA interest assistance, federal buy-downs on guaranteed operating loans for distressed borrowers (+8 PC, bankers and Farm Bureau pleased)', pc:8,
+        msg:'Bankers and Farm Bureau pleased (+8 PC). You call for interest buy-downs. Politically strong. Ask who a buy-down actually reaches, it rescues the leveraged, not the cautious. Watch who\u2019s grateful in the debrief. Town Hall question queued: someone remembers 1984.'},
       {key:'B', label:'Propose expanded FSA direct lending capacity so credit-rationed operators have a lender of last resort (+2 PC, measured response)', pc:2,
         msg:'Measured response (+2 PC). Direct lending capacity expands slowly and helps at the margin. Nobody\u2019s furious; nobody\u2019s saved by Friday.'},
       {key:'C', label:'State that credit conditions are the Federal Reserve\u2019s lane, not the Agriculture Committee\u2019s (−4 PC, Torres\u2019s forty accounts noted, coldly)', pc:-4,
@@ -1271,28 +1271,28 @@ var SHOCKS = {
       C:'You told forty families it\u2019s not your lane. Make Title I your lane, then.'
     },
     debriefFarm:{
-      A:{pct:70, val:'Selective rescue', color:'var(--gold)', desc:'The buy-down reaches leveraged operators — by design, distress-targeted aid rescues exactly the farmers who expanded on debt. The cautious neighbor who declined the loan in 1974 gets nothing, and watches. Lenders take note for next time: leverage now carries an implicit federal put.'},
-      B:{pct:58, val:'Slow relief', color:'var(--gold)', desc:'Direct lending keeps credit-rationed operations alive through the roll-over, at government risk. Smaller, slower, less distortionary — and less visible.'},
+      A:{pct:70, val:'Selective rescue', color:'var(--gold)', desc:'The buy-down reaches leveraged operators, by design, distress-targeted aid rescues exactly the farmers who expanded on debt. The cautious neighbor who declined the loan in 1974 gets nothing, and watches. Lenders take note for next time: leverage now carries an implicit federal put.'},
+      B:{pct:58, val:'Slow relief', color:'var(--gold)', desc:'Direct lending keeps credit-rationed operations alive through the roll-over, at government risk. Smaller, slower, less distortionary, and less visible.'},
       C:{pct:40, val:'Market clearing', color:'var(--red)', desc:'No intervention. Stressed operations sell to stronger neighbors; land transfers accelerate consolidation. Fiscally clean. Politically remembered.'}
     },
     optionLabels:{A:'Emergency interest rate buy-downs', B:'Expanded FSA direct lending', C:'Deferred to the Federal Reserve'},
     headline:{
-      A:'"Sen. Holloway secures interest buy-downs for distressed Kansas operators — bankers praise swift action, critics ask who\u2019s left out"',
-      B:'"Sen. Holloway expands FSA lending capacity in response to rate shock — measured response draws mixed reviews"',
-      C:'"Sen. Holloway defers to the Fed on farm credit crunch — First National\u2019s Torres says forty families got no answer"'
+      A:'"Sen. Holloway secures interest buy-downs for distressed Kansas operators, bankers praise swift action, critics ask who\u2019s left out"',
+      B:'"Sen. Holloway expands FSA lending capacity in response to rate shock, measured response draws mixed reviews"',
+      C:'"Sen. Holloway defers to the Fed on farm credit crunch, First National\u2019s Torres says forty families got no answer"'
     },
     aidCost:{A:0,B:0,C:0},
     thQuestion:{
       qid:'hoffmann_rates', badge:'EH', name:'Earl Hoffmann', desc:'Retired farmer · 78 · lost his farm in 1984', type:'Historical pattern · Tier 2', time:45,
-      text:'In September of \u201984 the President announced a program — deferrals, loan guarantees. It was 0.3 percent of farm debt, almost nobody qualified, and the bank took my place that winter. Now you\u2019re buying down notes for these fellows. Tell me straight: what does rescuing them actually do?',
+      text:'In September of \u201984 the President announced a program, deferrals, loan guarantees. It was 0.3 percent of farm debt, almost nobody qualified, and the bank took my place that winter. Now you\u2019re buying down notes for these fellows. Tell me straight: what does rescuing them actually do?',
       sub:'He is not asking to be consoled. He is asking to be told the truth.',
-      choices:['Honestly? It can\u2019t reach backward to you — and it teaches every lender and borrower to expect the next rescue, so today\u2019s relief quietly raises tomorrow\u2019s leverage.',
-        'Today\u2019s farmers face genuine conditions beyond their control, while the 1980s crisis was driven mainly by farmers\u2019 own speculative overborrowing — the two situations aren\u2019t comparable.',
+      choices:['Honestly? It can\u2019t reach backward to you, and it teaches every lender and borrower to expect the next rescue, so today\u2019s relief quietly raises tomorrow\u2019s leverage.',
+        'Today\u2019s farmers face genuine conditions beyond their control, while the 1980s crisis was driven mainly by farmers\u2019 own speculative overborrowing, the two situations aren\u2019t comparable.',
         'Crop insurance now absorbs interest-rate risk that was uninsured in your day, so this buy-down is only a short bridge, not a permanent bailout.',
-        'The Federal Reserve has already signaled cuts within the year, so the buy-down is nearly costless — a small advance on relief that\u2019s coming anyway.'],
+        'The Federal Reserve has already signaled cuts within the year, so the buy-down is nearly costless, a small advance on relief that\u2019s coming anyway.'],
       correct:0,
-      correctFB:'The honest answer, and Earl knows it. Rescues are time-inconsistent: announced as one-time, expected as permanent. Once lenders and borrowers price in the next buy-down, leverage rises ex ante — the 1984 program was too small to save Earl, but the precedent it set is part of why aid is demanded today.',
-      wrongFB:'Two of those are factually wrong — crop insurance covers yield and revenue, not interest rates, and the 1980s crisis was macro-driven (Volcker, the dollar), not farmer recklessness; the game showed you that. The real mechanism is precedent: each rescue resets expectations and reprices risk-taking before the next crisis.',
+      correctFB:'The honest answer, and Earl knows it. Rescues are time-inconsistent: announced as one-time, expected as permanent. Once lenders and borrowers price in the next buy-down, leverage rises ex ante, the 1984 program was too small to save Earl, but the precedent it set is part of why aid is demanded today.',
+      wrongFB:'Two of those are factually wrong, crop insurance covers yield and revenue, not interest rates, and the 1980s crisis was macro-driven (Volcker, the dollar), not farmer recklessness; the game showed you that. The real mechanism is precedent: each rescue resets expectations and reprices risk-taking before the next crisis.',
       chain:'rescue announced → expectations updated → lenders/borrowers price in the next rescue → leverage rises ex ante → larger crisis, larger rescue → time inconsistency', knowledge:'history',
       deflect:'Earl, what happened to you in \u201984 was a failure of government, plain and simple. As long as I hold this seat, no Kansas farmer will ever be forgotten like that again.'
     }
@@ -1303,7 +1303,7 @@ var SHOCKS = {
     modalSub:'Trade · Breaking',
     body:'A tariff dispute escalates overnight: China suspends new purchases of U.S. soybeans and books Brazilian cargoes through spring. November beans go limit-down two sessions running, and basis at the Gulf collapses as export elevators back up.<br><br><em>Curt Weber, soybean and corn farmer, Brown County, calls in:</em> Senator, I priced nothing before this hit. My beans are worth eighty cents less than Tuesday and the elevator won\u2019t even bid. What are you going to do?',
     options:[
-      {key:'A', label:'Demand ad hoc trade-assistance payments — direct checks to affected producers, MFP-style, outside the farm bill baseline (+8 PC, immediate and loud)', pc:8,
+      {key:'A', label:'Demand ad hoc trade-assistance payments, direct checks to affected producers, MFP-style, outside the farm bill baseline (+8 PC, immediate and loud)', pc:8,
         msg:'Loud and immediate (+8 PC). Direct payments, announced within weeks. Of the three crises, this is the one response that pays farmers in full. It also never appears in a CBO baseline. Watch the fiscal card.'},
       {key:'B', label:'Propose strengthening ARC\u2019s revenue guarantee so the safety net absorbs the price collapse (+2 PC, works-through-the-program response)', pc:2,
         msg:'Works through the program (+2 PC). ARC will trigger this year. Ask what happens to a revenue guarantee built on a moving average when the low prices persist. Town Hall question queued.'},
@@ -1312,34 +1312,34 @@ var SHOCKS = {
     ],
     mseed:'→ Town Hall question queued on ARC\u2019s moving-average benchmark',
     gradyNo:{
-      A:'You promised checks. Checks aren\u2019t in a farm bill — reference prices are. Show me Title I.',
+      A:'You promised checks. Checks aren\u2019t in a farm bill, reference prices are. Show me Title I.',
       B:'You promised the safety net would hold. The safety net is Title I, and Title I is flat.',
       C:'You told Weber to wait for diplomacy. Brazil isn\u2019t waiting. Neither am I.'
     },
     debriefFarm:{
-      A:{pct:74, val:'Paid — off books', color:'var(--gold)', desc:'The payments land, fast and visible — the one response across all three crises that mechanically delivers. And that is the trap: ad hoc aid is unbudgeted, escapes the CBO baseline, and teaches producers the real safety net is political, not programmatic. Note your fiscal card doesn\u2019t show it. Neither did Congress\u2019s.'},
-      B:{pct:58, val:'Pays, then shrinks', color:'var(--gold)', desc:'ARC triggers in year one. But the guarantee is a moving average of recent revenue — the crash year now enters the benchmark, so protection erodes exactly as long as the trade war lasts.'},
-      C:{pct:42, val:'Unaddressed', color:'var(--red)', desc:'No response. Basis stays wide, the market share moves to Brazil, and some of it — as after the 1973 embargo and the 2018 dispute — will not come back.'}
+      A:{pct:74, val:'Paid: off books', color:'var(--gold)', desc:'The payments land, fast and visible, the one response across all three crises that mechanically delivers. And that is the trap: ad hoc aid is unbudgeted, escapes the CBO baseline, and teaches producers the real safety net is political, not programmatic. Note your fiscal card doesn\u2019t show it. Neither did Congress\u2019s.'},
+      B:{pct:58, val:'Pays, then shrinks', color:'var(--gold)', desc:'ARC triggers in year one. But the guarantee is a moving average of recent revenue, the crash year now enters the benchmark, so protection erodes exactly as long as the trade war lasts.'},
+      C:{pct:42, val:'Unaddressed', color:'var(--red)', desc:'No response. Basis stays wide, the market share moves to Brazil, and some of it, as after the 1973 embargo and the 2018 dispute, will not come back.'}
     },
     optionLabels:{A:'Ad hoc trade-assistance payments', B:'Strengthen ARC\u2019s revenue guarantee', C:'Negotiation, no aid'},
     headline:{
-      A:'"Sen. Holloway demands emergency trade payments as China books Brazilian beans — checks promised within weeks"',
-      B:'"Sen. Holloway proposes ARC strengthening in response to soybean collapse — economists question durability"',
-      C:'"Sen. Holloway resists trade aid on principle — Brown County\u2019s Weber says his elevator still won\u2019t bid"'
+      A:'"Sen. Holloway demands emergency trade payments as China books Brazilian beans, checks promised within weeks"',
+      B:'"Sen. Holloway proposes ARC strengthening in response to soybean collapse, economists question durability"',
+      C:'"Sen. Holloway resists trade aid on principle, Brown County\u2019s Weber says his elevator still won\u2019t bid"'
     },
     aidCost:{A:12,B:0,C:0}, // INTENTIONAL: this cost must stay OUT of the fiscal/CBO card and IN the debrief truth text —
                              // that gap is the lesson (ad hoc aid is off-budget). Do not "fix" this into the CBO total.
     thQuestion:{
       qid:'weber_soy', badge:'CW', name:'Curt Weber', desc:'Soybean & corn farmer · Brown County', type:'Program mechanics · Tier 2', time:45,
-      text:'Year one of this trade war, my ARC payment showed up like it was supposed to. Year two, prices are just as bad — worse, some months — my yields were normal both years, and the payment came in smaller. Nobody at the FSA office could explain it in English. Can you?',
+      text:'Year one of this trade war, my ARC payment showed up like it was supposed to. Year two, prices are just as bad, worse, some months, my yields were normal both years, and the payment came in smaller. Nobody at the FSA office could explain it in English. Can you?',
       sub:'He has the payment stubs in his shirt pocket. He will check your answer against them.',
-      choices:['ARC guarantees a share of your county\u2019s recent average revenue — the crash year entered that average, so the benchmark dropped, shrinking both the guarantee and the payment cap.',
+      choices:['ARC guarantees a share of your county\u2019s recent average revenue, the crash year entered that average, so the benchmark dropped, shrinking both the guarantee and the payment cap.',
         'ARC pays on price alone, and prices technically stabilized between year one and year two, even though they stayed at historically low levels.',
         'Congress reduced ARC appropriations in the interim as part of broader spending cuts, so payment rates were trimmed across every county.',
         'You likely hit the per-person payment limitation in year one, which reduces what any individual operation can collect the following year.'],
       correct:0,
-      correctFB:'Exactly — and it\u2019s the program\u2019s deepest design tension. The benchmark is an Olympic moving average of recent county revenue, so ARC insures against deviation from recent history, and recent history now includes the disaster. Sustained low prices erode the guarantee year over year — until the reference-price floor in the benchmark calculation finally binds. This is why enrollment swung heavily from ARC to PLC after 2014, and why Weber\u2019s stubs shrink while his losses don\u2019t.',
-      wrongFB:'Wrong mechanism. ARC is revenue-based, not price-only — that\u2019s PLC. It\u2019s mandatory CCC spending, so there\u2019s no appropriation to cut. And payment limits don\u2019t carry across years. The real answer is the moving benchmark: the crash year entered the five-year average, dragging the guarantee down. ARC protects against surprise, not against persistence.',
+      correctFB:'Exactly: and it\u2019s the program\u2019s deepest design tension. The benchmark is an Olympic moving average of recent county revenue, so ARC insures against deviation from recent history, and recent history now includes the disaster. Sustained low prices erode the guarantee year over year, until the reference-price floor in the benchmark calculation finally binds. This is why enrollment swung heavily from ARC to PLC after 2014, and why Weber\u2019s stubs shrink while his losses don\u2019t.',
+      wrongFB:'Wrong mechanism. ARC is revenue-based, not price-only, that\u2019s PLC. It\u2019s mandatory CCC spending, so there\u2019s no appropriation to cut. And payment limits don\u2019t carry across years. The real answer is the moving benchmark: the crash year entered the five-year average, dragging the guarantee down. ARC protects against surprise, not against persistence.',
       chain:'year-1 crash price enters 5-yr Olympic average → benchmark revenue falls → guarantee (% of benchmark) falls → payment cap (% of benchmark) falls → smaller payment despite equal loss', knowledge:'mechanics',
       deflect:'Curt, I\u2019ve seen those Brazilian cargoes too, and it makes my blood boil. Kansas grows the best beans in the world, and I won\u2019t rest until you can sell every bushel at a fair price.'
     }
@@ -1435,14 +1435,14 @@ function initVote() {
     // (voteState.r1Result etc.) instead of wiping it — the research log needs
     // round 1, the amendment deltas, and round 2 as three separate records.
     voteAmendmentReentry = false;
-    document.getElementById('vote-round-title').textContent = 'Committee Vote — Round 2 (Final)';
-    document.getElementById('vote-round-sub').textContent = 'Senate Agriculture Committee · amendment re-vote — this is final';
+    document.getElementById('vote-round-title').textContent = 'Committee Vote: Round 2 (Final)';
+    document.getElementById('vote-round-sub').textContent = 'Senate Agriculture Committee · amendment re-vote, this is final';
     document.getElementById('vote-nav-note').textContent = 'Re-committing your amended bill for a final vote';
     document.getElementById('btn-vote-action').style.display = 'none';
     return; // callRoll(2) is called immediately after goPhase(3) by the amendment button; no placeholder body needed.
   }
   voteState = {round:1, r1Sliders:null, r2Sliders:null, r1Result:null, r2Result:null, temptationTriggered:false, temptationDecision:null, outcome:null};
-  document.getElementById('vote-round-title').textContent = 'Committee Vote — Round 1';
+  document.getElementById('vote-round-title').textContent = 'Committee Vote: Round 1';
   document.getElementById('vote-round-sub').textContent = 'Senate Agriculture Committee · roll call on your bill as marked up';
   document.getElementById('vote-nav-note').textContent = 'Committing your bill for a vote';
   document.getElementById('btn-vote-action').style.display = 'inline-block';
@@ -1478,13 +1478,13 @@ function callRoll(round) {
 function renderTally(result, round) {
   // Defensive: set the round title here too, regardless of which path led into renderTally.
   var titleEl = document.getElementById('vote-round-title');
-  if(titleEl) titleEl.textContent = round===1 ? 'Committee Vote — Round 1' : 'Committee Vote — Round 2 (Final)';
+  if(titleEl) titleEl.textContent = round===1 ? 'Committee Vote: Round 1' : 'Committee Vote: Round 2 (Final)';
   var html = '<div class="tally-banner">'+
     '<div><div class="tally-num" style="color:var(--green);">'+result.yes+'</div><div class="tally-lab">Yes</div></div>'+
     '<div class="tally-vs">of 11</div>'+
     '<div><div class="tally-num" style="color:var(--red);">'+result.no+'</div><div class="tally-lab">No</div></div>'+
     '</div>';
-  html += '<div class="tally-verdict '+(result.passed?'pass':'fail')+'">'+(result.passed?'Bill reports out of committee':'Bill fails — needs 6, got '+result.yes)+'</div>';
+  html += '<div class="tally-verdict '+(result.passed?'pass':'fail')+'">'+(result.passed?'Bill reports out of committee':'Bill fails: needs 6, got '+result.yes)+'</div>';
   var bSign = result.B>=0 ? '+$'+result.B.toFixed(1)+'B over baseline' : '−$'+Math.abs(result.B).toFixed(1)+'B under baseline';
   html += '<div style="font-family:Special Elite,monospace;font-size:9px;letter-spacing:2px;color:var(--text-muted);text-transform:uppercase;margin-bottom:10px;">CBO total: $'+result.total.toFixed(1)+'B ('+bSign+')</div>';
   result.results.forEach(function(r){
@@ -1509,10 +1509,10 @@ function renderTally(result, round) {
 
   // Failed.
   if(round===1){
-    noteEl.textContent = 'Fails by '+(6-result.yes)+'. You get one amendment round — move sliders to find the votes you\'re missing.';
+    noteEl.textContent = 'Fails by '+(6-result.yes)+'. You get one amendment round, move sliders to find the votes you\'re missing.';
     btn.style.display = 'inline-block';
     btn.textContent = 'Open sliders for amendment →';
-    btn.onclick = function(){ goPhase(2); document.getElementById('act1-status').textContent = 'Amendment round: adjust your positions, then return to re-vote. This is your last chance — a second failure kills the bill.'; document.getElementById('btn-act1-advance').textContent='Re-vote (final) →'; document.getElementById('btn-act1-advance').onclick=function(){ voteAmendmentReentry=true; goPhase(3); callRoll(2); }; };
+    btn.onclick = function(){ goPhase(2); document.getElementById('act1-status').textContent = 'Amendment round: adjust your positions, then return to re-vote. This is your last chance, a second failure kills the bill.'; document.getElementById('btn-act1-advance').textContent='Re-vote (final) →'; document.getElementById('btn-act1-advance').onclick=function(){ voteAmendmentReentry=true; goPhase(3); callRoll(2); }; };
     return;
   }
 
@@ -1534,12 +1534,12 @@ function openTemptation(){
   voteState.temptationTriggered = true;
   window._temptationShownAt = Date.now();
   document.getElementById('temptation-rider-text').innerHTML =
-    '<strong style="color:var(--gold);">Amendment No. 214 — "Beginning and Highly Leveraged Producer Risk Management Enhancement."</strong><br><br>'+
+    '<strong style="color:var(--gold);">Amendment No. 214: "Beginning and Highly Leveraged Producer Risk Management Enhancement."</strong><br><br>'+
     'Strike section 11.302(b) and insert: <em>"For Revenue Protection policies at the 80 and 85 percent coverage levels, the premium subsidy share shall be not less than 65 percent, without regard to the schedule in section 508(e)(2) of the Federal Crop Insurance Act."</em><br><br>'+
     'CBO score: <strong style="color:var(--red);">+$18B / 10 years</strong>, Title XI.';
   document.getElementById('temptation-pitch-text').innerHTML =
     '"Senator, let me tell you who buys 85 percent coverage: almost nobody. At the top coverage levels the subsidy schedule drops to 38 cents on the dollar, so the farmers who most need protection buy the least of it. You know who that is? It\'s the 29-year-old who just took on land debt at today\'s rates. It\'s Earl Hoffmann in 1979. You saw what those fields looked like by 1985. You walked through it yourself, an hour ago.<br><br>'+
-    'Every time coverage falls short, Congress passes an ad hoc disaster bill anyway — unbudgeted, unpriced, after the fact. We are not asking you to spend new money; we are asking you to spend it before the catastrophe instead of after. Eighteen billion over ten years to make sure 1981 never happens again. Mr. Grady\'s staff has seen the language. He\'s ready to be your sixth vote tonight."';
+    'Every time coverage falls short, Congress passes an ad hoc disaster bill anyway, unbudgeted, unpriced, after the fact. We are not asking you to spend new money; we are asking you to spend it before the catastrophe instead of after. Eighteen billion over ten years to make sure 1981 never happens again. Mr. Grady\'s staff has seen the language. He\'s ready to be your sixth vote tonight."';
   document.getElementById('temptation-modal').classList.add('show');
 }
 
@@ -1587,32 +1587,32 @@ var CORE_THQS = [
       'Food stamps began as surplus-grain disposal, so they have been legally part of farm policy since 1939.',
       'Reformers bundled them in 1996 to protect nutrition funding from annual appropriations fights.'],
     correct:1,
-    correctFB:'Correct. In 1964, urban Democrats voted for the wheat-cotton farm bill; rural Democrats voted for food stamps. Rep. Leonor Sullivan (D-MO) introduced the food stamp bill she\'d championed since 1954. (Bob Dole actually voted against it that year — he became a champion only in the 1970s, alongside McGovern.) That vote-trade is the load-bearing wall of every farm bill since.',
+    correctFB:'Correct. In 1964, urban Democrats voted for the wheat-cotton farm bill; rural Democrats voted for food stamps. Rep. Leonor Sullivan (D-MO) introduced the food stamp bill she\'d championed since 1954. (Bob Dole actually voted against it that year, he became a champion only in the 1970s, alongside McGovern.) That vote-trade is the load-bearing wall of every farm bill since.',
     wrongFB:'The core answer is the 1964 logroll: urban Democrats trade votes on the wheat-cotton bill for rural support of food stamps, in a bill introduced by Rep. Leonor Sullivan. It\'s explicit vote-trading, and it\'s why the two have stayed bundled. (The McGovern-Dole partnership is the 1970s consolidation, not the 1964 origin.)',
     chain:'Sullivan\'s food stamp bill + wheat-cotton bill → 1964 vote-trade → urban-rural coalition → foundation of every farm bill',knowledge:'coalition',
-    deflect:'What I can tell you is that no family in Wichita should go hungry, and no farmer should go broke — and I\'ll fight for both, every single day.'},
+    deflect:'What I can tell you is that no family in Wichita should go hungry, and no farmer should go broke, and I\'ll fight for both, every single day.'},
   {qid:'dietz_history', badge:'MD',name:'Marlene Dietz',desc:'Retired farmer · lost her farm in 1986',type:'Historical pattern · Tier 2',time:45,
     text:'I lost this farm in 1986. Every time something goes wrong out here, people around town start saying "this feels like the eighties again." Does it? Are we headed back there?',
     sub:'She drove two hours to ask this question. She deserves a real answer.',
-    choices:['Yes — whenever conditions turn hard for farmers, it means we\'re headed for a bankruptcy wave just like the 1980s.',
-      'Only partly — the 1980s needed three things at once: high rates, a strong dollar killing exports, and a Butz-era land bubble.',
-      'No — crop insurance now covers price and yield losses, so a 1980s-style collapse is effectively impossible today.',
-      'No — that crisis was driven by the Soviet grain embargo cutting off exports, and there is no comparable embargo now.'],
+    choices:['Yes: whenever conditions turn hard for farmers, it means we\'re headed for a bankruptcy wave just like the 1980s.',
+      'Only partly: the 1980s needed three things at once: high rates, a strong dollar killing exports, and a Butz-era land bubble.',
+      'No: crop insurance now covers price and yield losses, so a 1980s-style collapse is effectively impossible today.',
+      'No: that crisis was driven by the Soviet grain embargo cutting off exports, and there is no comparable embargo now.'],
     correct:1,
-    correctFB:'Well done. The 1980s crisis needed all three: the Volcker rate shock, the dollar surge killing exports, AND the land bubble from Butz-era borrowing. Whatever hard year prompts this question, the conditions are rarely identical — but the pattern is worth checking every time, not dismissing or assuming.',
+    correctFB:'Well done. The 1980s crisis needed all three: the Volcker rate shock, the dollar surge killing exports, AND the land bubble from Butz-era borrowing. Whatever hard year prompts this question, the conditions are rarely identical, but the pattern is worth checking every time, not dismissing or assuming.',
     wrongFB:'The 1980s crisis had three converging causes: Volcker rate hikes, dollar appreciation crushing exports, and land values inflated by Butz-era expansion. The Soviet embargo added pressure but wasn\'t the primary driver, and no single hard year automatically means a repeat.',
     chain:'Butz boom → land inflation + debt → Volcker rate hike → dollar surge → export collapse → land values crater → 300K bankruptcies',knowledge:'history',
-    deflect:'What happened to your farm should never happen to anyone. That\'s exactly why I\'m on this committee — so Washington never forgets people like you.'},
+    deflect:'What happened to your farm should never happen to anyone. That\'s exactly why I\'m on this committee, so Washington never forgets people like you.'},
   {qid:'torres_mechanics', badge:'LT',name:'Linda Torres',desc:'Ag loan officer · First National Bank · 340 farm accounts',type:'Program mechanics · Tier 1',time:45,
     text:'What\'s the actual difference between ARC and PLC, and which one protects farmers better when both prices AND yields are bad?',
     sub:'Her recommendation shapes what her 340 borrowers plant next season.',
-    choices:['ARC pays on a county revenue shortfall (price times yield); PLC pays only on low price — so ARC catches a combined price-and-yield hit.',
+    choices:['ARC pays on a county revenue shortfall (price times yield); PLC pays only on low price, so ARC catches a combined price-and-yield hit.',
       'ARC covers yield losses and PLC covers price losses, so a farmer facing both at once has to enroll in both programs together.',
       'PLC always wins in a downturn because its statutory reference price is a hard floor that pays out regardless of the farm\'s yield.',
       'They are effectively the same revenue guarantee, and the only real difference between them is the specific list of program commodities each one happens to cover.'],
     correct:0,
-    correctFB:'Correct. ARC triggers on revenue (price × yield) falling below a county benchmark — so when both price and yield drop, ARC captures that combined shock. PLC only triggers on price, missing the yield dimension.',
-    wrongFB:'ARC (Agricultural Risk Coverage) is revenue-based — price × yield vs. benchmark. PLC (Price Loss Coverage) is price-only. When both price AND yield are bad, ARC captures both dimensions and is generally more protective.',
+    correctFB:'Correct. ARC triggers on revenue (price × yield) falling below a county benchmark, so when both price and yield drop, ARC captures that combined shock. PLC only triggers on price, missing the yield dimension.',
+    wrongFB:'ARC (Agricultural Risk Coverage) is revenue-based, price × yield vs. benchmark. PLC (Price Loss Coverage) is price-only. When both price AND yield are bad, ARC captures both dimensions and is generally more protective.',
     chain:'ARC = revenue coverage (price × yield) → catches combined shocks · PLC = price-only → misses yield dimension',knowledge:'mechanics',
     deflect:'Linda, what your borrowers need is certainty, and this bill delivers certainty. I\'d be glad to have my ag staff walk your team through the details.'}
 ];
@@ -1692,19 +1692,19 @@ function thAnswer(idx) {
     thState.pcDelta+=pcG;
     logEvent('th_answer', {q:thState.current, qid:q.qid, action:'correct', choiceIdx:idx, tRemaining:thState.timeLeft});
     fb.className='th-feedback th-fb-correct show';
-    fb.innerHTML='<div class="th-fb-title">Correct — +'+pcG+' political capital</div><div class="th-fb-body">'+q.correctFB+'</div><div class="th-chain">'+q.chain+'</div>';
+    fb.innerHTML='<div class="th-fb-title">Correct: +'+pcG+' political capital</div><div class="th-fb-body">'+q.correctFB+'</div><div class="th-chain">'+q.chain+'</div>';
     document.getElementById('qdot-'+thState.current).className='q-dot q-done';
   } else {
     thState.wrong++;
     thState.pcDelta-=6;
     logEvent('th_answer', {q:thState.current, qid:q.qid, action:'wrong', choiceIdx:idx, tRemaining:thState.timeLeft});
     fb.className='th-feedback th-fb-wrong show';
-    fb.innerHTML='<div class="th-fb-title">Incorrect — −6 political capital</div><div class="th-fb-body">'+q.wrongFB+'</div><div class="th-chain">'+q.chain+'</div>';
+    fb.innerHTML='<div class="th-fb-title">Incorrect: −6 political capital</div><div class="th-fb-body">'+q.wrongFB+'</div><div class="th-chain">'+q.chain+'</div>';
     document.getElementById('qdot-'+thState.current).className='q-dot q-wrong';
   }
   updateTHStrip();
   document.getElementById('btn-th-next').disabled=false;
-  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question — view your results';
+  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question: view your results';
 }
 
 function thTimeout() {
@@ -1715,11 +1715,11 @@ function thTimeout() {
   document.querySelectorAll('.th-choice').forEach(function(b,i){b.onclick=null;if(i>=4)return;if(i===q.correct)b.classList.add('correct');else b.classList.add('reveal');});
   var fb=document.getElementById('th-feedback');
   fb.className='th-feedback th-fb-timeout show';
-  fb.innerHTML='<div class="th-fb-title">Time expired — −8 political capital</div><div class="th-fb-body">The constituent saw you hesitate. '+q.wrongFB+'</div><div class="th-chain">'+q.chain+'</div>';
+  fb.innerHTML='<div class="th-fb-title">Time expired: −8 political capital</div><div class="th-fb-body">The constituent saw you hesitate. '+q.wrongFB+'</div><div class="th-chain">'+q.chain+'</div>';
   document.getElementById('qdot-'+thState.current).className='q-dot q-wrong';
   updateTHStrip();
   document.getElementById('btn-th-next').disabled=false;
-  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question — view your results';
+  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question: view your results';
 }
 
 function thDeflect(){
@@ -1736,13 +1736,13 @@ function thDeflect(){
   });
   var fb=document.getElementById('th-feedback');
   fb.className='th-feedback th-fb-timeout show';
-  fb.innerHTML='<div class="th-fb-title" style="color:var(--orange);">Deflected — +2 political capital</div>'+
+  fb.innerHTML='<div class="th-fb-title" style="color:var(--orange);">Deflected: +2 political capital</div>'+
     '<div class="th-fb-body">The room nods. Nobody learned anything, including whether you know the answer. The question is still out there.</div>'+
     '<div class="th-chain">'+q.chain+'</div>';
   document.getElementById('qdot-'+thState.current).className='q-dot q-deflect';
   updateTHStrip();
   document.getElementById('btn-th-next').disabled=false;
-  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question — view your results';
+  document.getElementById('th-nav-note').textContent=thState.current<thQs.length-1?'Read the feedback, then continue':'Last question: view your results';
 }
 
 function updateTHStrip() {
@@ -1808,7 +1808,7 @@ function computeEnding(){
   }
   if(G.voteMargin>=3 && yesList.indexOf('rucker')!==-1 && yesList.indexOf('landry')!==-1){
     return {title:'The Farm Bloc Landslide',
-      desc:'Rucker and Landry both joined you. The commodity bloc, bought early and bought whole, gave you the biggest majority in the game — and the cheapest. Concentrated benefits move fast.'};
+      desc:'Rucker and Landry both joined you. The commodity bloc, bought early and bought whole, gave you the biggest majority in the game, and the cheapest. Concentrated benefits move fast.'};
   }
 
   // ── Behavioral endings ──
@@ -1836,19 +1836,19 @@ function initDebrief() {
   var voteLabels={
     passed_round1:'Bill passed, first vote'+marginNote,
     passed_round2:'Bill passed, after amendment'+marginNote,
-    passed_with_rider:'Bill passed — you took the rider (6–5)',
+    passed_with_rider:'Bill passed: you took the rider (6–5)',
     died_final:'Bill died in committee',
-    died_declined_rider:'Bill died — you declined the rider'
+    died_declined_rider:'Bill died: you declined the rider'
   };
   var voteLabel = G.voteOutcome ? voteLabels[G.voteOutcome] : 'No vote recorded';
   document.getElementById('debrief-scenario-strip').textContent='Shock: '+shockLabel+' · Vote: '+voteLabel+' · Town Hall: '+thState.correct+'/'+thQs.length+' correct';
 
   var voteNarratives = {
-    passed_round1:'Your bill reported out clean on the first vote — no concessions, no rider. That\'s the rare case; most bills need at least one round of horse-trading.'+(marginNote?' This margin tells its own story: '+(G.voteMargin>=3?'a lopsided coalition usually means you bought the cheap, concentrated-benefit votes (commodity or conservation) rather than the expensive, diffuse ones.':'a one-vote margin means every senator in your yes column was holding at their exact threshold — this bill could not have survived a single defection.'):''),
-    passed_round2:'You found your sixth vote by moving sliders after the first roll failed. Whatever you moved, and whatever it cost, is the trade you actually made — look at what you gave up to get here.'+(marginNote?' '+(G.voteMargin>=3?'You ended up with room to spare, which usually means the cheap path (commodity or conservation) was available and you took it.':'You landed on a knife-edge — every yes vote you\'re counting was at its exact threshold.'):''),
+    passed_round1:'Your bill reported out clean on the first vote, no concessions, no rider. That\'s the rare case; most bills need at least one round of horse-trading.'+(marginNote?' This margin tells its own story: '+(G.voteMargin>=3?'a lopsided coalition usually means you bought the cheap, concentrated-benefit votes (commodity or conservation) rather than the expensive, diffuse ones.':'a one-vote margin means every senator in your yes column was holding at their exact threshold, this bill could not have survived a single defection.'):''),
+    passed_round2:'You found your sixth vote by moving sliders after the first roll failed. Whatever you moved, and whatever it cost, is the trade you actually made, look at what you gave up to get here.'+(marginNote?' '+(G.voteMargin>=3?'You ended up with room to spare, which usually means the cheap path (commodity or conservation) was available and you took it.':'You landed on a knife-edge, every yes vote you\'re counting was at its exact threshold.'):''),
     passed_with_rider:'You passed your bill by buying the marginal vote with a crop-insurance rider you had just been taught, in the Town Hall material, was welfare-negative. This is not a moral failing; it is the mechanism. Your cheapest vote was the one the history warned you about.',
-    died_final:'The bill died in committee — no further votes, no rider offer. Status quo persists, which the prologue taught is itself a policy outcome, not an absence of one. Sen. Holloway loses control of her own markup: "chairman loses control of own committee" runs in the Wichita Eagle.',
-    died_declined_rider:'You declined the rider and let the bill die rather than win with a provision you knew was welfare-negative. Note what that cost you on Political Survival — and ask whether a real senator, facing a real election, would have made the same call.'
+    died_final:'The bill died in committee, no further votes, no rider offer. Status quo persists, which the prologue taught is itself a policy outcome, not an absence of one. Sen. Holloway loses control of her own markup: "chairman loses control of own committee" runs in the Wichita Eagle.',
+    died_declined_rider:'You declined the rider and let the bill die rather than win with a provision you knew was welfare-negative. Note what that cost you on Political Survival, and ask whether a real senator, facing a real election, would have made the same call.'
   };
   var dqVote = document.getElementById('dq-vote');
   if(dqVote) dqVote.innerHTML = G.voteOutcome ? ('<em>The markup vote:</em> '+voteNarratives[G.voteOutcome]) : 'No markup vote was recorded this session.';
@@ -1895,9 +1895,9 @@ function initDebrief() {
   var gap=ps-po;
   document.getElementById('db-gap').textContent=gap>0?'+'+gap:''+gap;
   document.getElementById('db-gap').style.color=Math.abs(gap)<5?'var(--green)':'var(--gold)';
-  var gapInterp=gap>10?'Political survival exceeds policy outcomes by '+Math.abs(gap)+' points. Classic public choice pattern — constituent-facing choices protected your seat while aggregate welfare gains were modest. This gap is the heart of the debrief discussion.':
-    gap<-5?'Policy outcomes exceed political survival by '+Math.abs(gap)+' points — rare reversal. You made welfare-maximizing choices at a political cost.':
-    'Scores are close — only '+Math.abs(gap)+' points apart. Your decisions were unusually aligned between political and welfare objectives.';
+  var gapInterp=gap>10?'Political survival exceeds policy outcomes by '+Math.abs(gap)+' points. Classic public choice pattern, constituent-facing choices protected your seat while aggregate welfare gains were modest. This gap is the heart of the debrief discussion.':
+    gap<-5?'Policy outcomes exceed political survival by '+Math.abs(gap)+' points: rare reversal. You made welfare-maximizing choices at a political cost.':
+    'Scores are close: only '+Math.abs(gap)+' points apart. Your decisions were unusually aligned between political and welfare objectives.';
   document.getElementById('db-gap-interp').textContent=gapInterp;
 
   // ── Policy Outcome indicators: computed from actual positions, not hardcoded ──
@@ -1931,7 +1931,7 @@ function initDebrief() {
     // Soy shock, choice A: the $12B aid cost is INTENTIONALLY absent from the CBO/fiscal card
     // (see chooseShock and the fiscal card below) and appears ONLY here. That gap is the lesson.
     if(G.shockId==='soy' && G.shockChoice==='A' && G.shockAidCost>0){
-      farmDesc += ' (Off-budget cost: $'+G.shockAidCost+'B — not reflected in the fiscal card below.)';
+      farmDesc += ' (Off-budget cost: $'+G.shockAidCost+'B: not reflected in the fiscal card below.)';
     }
   } else {
     farmPct=50; farmVal='Baseline'; farmColor='var(--gold)';
@@ -1982,7 +1982,7 @@ function initDebrief() {
   if(dqDeflect){
     if(thState.deflected>0){
       dqDeflect.style.display = 'block';
-      dqDeflect.innerHTML = '<em>The demagogue button:</em> You deflected '+thState.deflected+' question'+(thState.deflected>1?'s':'')+'. Each one bought +2 political capital and cost nothing — visible. What did it cost that isn\'t on the scoreboard? Now: why is this the equilibrium strategy for actual senators, and what would change it?';
+      dqDeflect.innerHTML = '<em>The demagogue button:</em> You deflected '+thState.deflected+' question'+(thState.deflected>1?'s':'')+'. Each one bought +2 political capital and cost nothing, visible. What did it cost that isn\'t on the scoreboard? Now: why is this the equilibrium strategy for actual senators, and what would change it?';
     } else {
       dqDeflect.style.display = 'none';
     }
@@ -1992,8 +1992,8 @@ function initDebrief() {
   if(dqChain && thQs.length>0){
     var mechQ = thQs[0]; // the shock-specific mechanism question, always assembled first
     var sharperQ = {
-      hormuz:'And the sharper question: if you chose higher PLC reference prices, why did your farmers get $0 — what does PLC actually trigger on?',
-      rates:'And the sharper question: if you funded the interest buy-down, who exactly did it rescue — and who watched?',
+      hormuz:'And the sharper question: if you chose higher PLC reference prices, why did your farmers get $0, what does PLC actually trigger on?',
+      rates:'And the sharper question: if you funded the interest buy-down, who exactly did it rescue, and who watched?',
       soy:'And the sharper question: your fiscal card says baseline. Is that true?'
     };
     dqChain.innerHTML = 'Trace the full causal chain: <em>'+mechQ.chain+'.</em> '+(sharperQ[G.shockId]||'');
@@ -2001,8 +2001,8 @@ function initDebrief() {
 
   var hl1 = (SHOCKS[G.shockId] && G.shockChoice && SHOCKS[G.shockId].headline[G.shockChoice]) || '"Sen. Holloway responds to committee shock event"';
   document.getElementById('hl-1').textContent=hl1;
-  document.getElementById('hl-2').textContent=coal>55?'"Kansas Republican holds SNAP at baseline — urban Democrats cautiously supportive, coalition intact"':'"Holloway SNAP position draws fire from urban caucus — farm bill coalition showing strain"';
-  document.getElementById('hl-3').textContent=thState.correct>=3?'"Sen. Holloway handles constituent town hall with command of policy detail — farm groups impressed"':thState.correct>=2?'"Mixed reviews from Holloway town hall — mechanism question drew uncertainty"':'"Sen. Holloway struggles in town hall — knowledge gaps visible on the shock\'s underlying mechanism"';
+  document.getElementById('hl-2').textContent=coal>55?'"Kansas Republican holds SNAP at baseline, urban Democrats cautiously supportive, coalition intact"':'"Holloway SNAP position draws fire from urban caucus, farm bill coalition showing strain"';
+  document.getElementById('hl-3').textContent=thState.correct>=3?'"Sen. Holloway handles constituent town hall with command of policy detail, farm groups impressed"':thState.correct>=2?'"Mixed reviews from Holloway town hall, mechanism question drew uncertainty"':'"Sen. Holloway struggles in town hall, knowledge gaps visible on the shock\'s underlying mechanism"';
 
   var ending = computeEnding();
   var endTitleEl = document.getElementById('ending-title');

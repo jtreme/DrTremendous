@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="color-scheme" content="dark">
-<title>The Drowning Skyline — Firm Selection & Productivity</title>
+<title>The Drowning Skyline · Firm Selection &amp; Productivity</title>
+<meta name="theme-color" content="#101b2b">
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -138,7 +138,7 @@
     bottom: 1.2rem;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(247,243,234,0.72);
+    background: rgba(247,243,234,0.82);
     border: 1px solid var(--cream-dark);
     border-radius: 8px;
     padding: 1rem 1.4rem 0.9rem;
@@ -321,10 +321,8 @@
     border: 1px solid rgba(216,162,73,0.35);
     background: rgba(20,27,52,0.5);
     color: rgba(216,162,73,0.75);
-    font-size: 0.9rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 0.85rem;
+    line-height: 1;
     cursor: pointer;
     backdrop-filter: blur(6px);
     box-shadow: 0 2px 12px rgba(20,27,52,0.4);
@@ -336,33 +334,6 @@
     color: var(--gold);
     transform: rotate(45deg);
   }
-
-  /* ── Dr. Tremendous wordmark link (bottom-right, ghost, matches gear) ── */
-  #home-link {
-    position: fixed;
-    bottom: 1.2rem;
-    right: 1.2rem;
-    font-family: 'Playfair Display', serif;
-    font-size: 0.62rem;
-    font-weight: 600;
-    letter-spacing: 0.03em;
-    color: rgba(216,162,73,0.6);
-    text-decoration: none;
-    padding: 0.35rem 0.7rem;
-    border-radius: 5px;
-    border: 1px solid rgba(216,162,73,0.25);
-    background: rgba(20,27,52,0.4);
-    backdrop-filter: blur(6px);
-    box-shadow: 0 2px 10px rgba(20,27,52,0.35);
-    transition: color 0.18s, background 0.18s, border-color 0.18s;
-    z-index: 10;
-  }
-  #home-link:hover {
-    color: var(--gold);
-    background: rgba(20,27,52,0.7);
-    border-color: rgba(216,162,73,0.5);
-  }
-  #home-link span { font-weight: 700; }
   #gear-panel {
     display: none;
     position: fixed;
@@ -435,40 +406,18 @@
   #ped-arrow { transition: transform 0.2s; font-style: normal; font-size: 0.7em; }
   #ped-arrow.open { transform: rotate(180deg); }
 
-  /* when immersed, fade panels + the other two buttons, but KEEP the
-     immersive toggle visible so the user can always get back out */
+  /* when immersed, fade the whole stack + panels out */
   body.immersed #hud,
   body.immersed #lesson,
-  body.immersed #lesson-launch,
-  body.immersed #ped-toggle,
+  body.immersed #button-stack,
   body.immersed #pedagogy,
   body.immersed #gear-toggle,
-  body.immersed #gear-panel,
-  body.immersed #home-link {
+  body.immersed #gear-panel {
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s;
   }
-  /* collapse the hidden stack buttons so the toggle doesn't hover over empty space */
-  body.immersed #lesson-launch,
-  body.immersed #ped-toggle {
-    max-height: 0;
-    padding-top: 0;
-    padding-bottom: 0;
-    border-width: 0;
-    margin: 0;
-    overflow: hidden;
-  }
-  #lesson-launch, #ped-toggle { max-height: 3rem; transition: opacity 0.35s, max-height 0.3s, padding 0.3s; }
-  body.immersed #button-stack {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  body.immersed #immersive-toggle {
-    opacity: 1;
-    pointer-events: auto;
-  }
-  #hud, #lesson, #lesson-launch, #ped-toggle, #pedagogy, #home-link { transition: opacity 0.35s; }
+  #hud, #lesson, #button-stack, #pedagogy { transition: opacity 0.35s; }
 
   #lesson-close {
     position: absolute;
@@ -563,45 +512,62 @@
     #lesson, #pedagogy { width: auto; left: 0.6rem; right: 0.6rem; top: 9.6rem; }
     #gear-toggle { bottom: 0.7rem; left: 0.7rem; }
     #gear-panel { left: 0.7rem; right: 0.7rem; width: auto; bottom: 3.0rem; }
-    #home-link { bottom: 0.7rem; right: 0.7rem; font-size: 0.56rem; padding: 0.3rem 0.55rem; }
   }
+
+/* Exhibition treatment: preserve the original WebGL scene beneath the interface. */
+:root{--navy:#0e1928;--navy-light:#253a4b;--gold:#d8a249;--gold-light:#f3d49a;--cream:#f4f0e7;--cream-dark:#344555;--text:#f4f0e7;--text-muted:#bbc6cf;--panel:rgba(10,20,31,.94);--edge:rgba(185,207,224,.23)}
+html,body{height:100%;height:100dvh;overflow:hidden;color:var(--cream)}
+#canvas{z-index:0}
+#masthead{position:fixed;z-index:15;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 25px 23px;background:linear-gradient(180deg,rgba(7,15,25,.96),rgba(7,15,25,.65) 65%,transparent);pointer-events:none}
+#masthead a,#masthead button{pointer-events:auto}
+.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:18px;color:var(--cream);text-decoration:none;white-space:nowrap}.brand span{color:var(--gold)}
+.mast-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.17em;color:#d8c4a2;font-weight:700;text-align:right}
+#hud{top:74px;left:24px;width:316px;padding:19px 19px 16px;border:1px solid var(--edge);border-radius:12px;background:var(--panel);box-shadow:0 12px 36px #06101c66;backdrop-filter:blur(10px);z-index:5}
+.eyebrow{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-light)}
+#hud h1{font:700 30px/1.03 'Playfair Display',Georgia,serif;margin:8px 0 8px;letter-spacing:-.025em}
+.subtitle{font-size:12px;color:var(--text-muted);line-height:1.45;margin-bottom:14px}
+#hud-headline{font:600 14px/1.4 system-ui,sans-serif;color:var(--cream);min-height:0;margin:12px 0 8px}
+.exit-block{border-top:1px solid var(--edge);padding-top:13px;display:flex;gap:10px;align-items:baseline;justify-content:space-between}
+#stat-exited{font:700 42px/1 system-ui,sans-serif;color:#9dd6ed;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.exit-label{font-size:11px;font-weight:700;color:#bddbe7;text-transform:uppercase;letter-spacing:.08em}
+#surv-count{font-size:11px;color:var(--text-muted);margin:5px 0 8px}
+.exit-track{height:6px;border-radius:4px;background:#40505d;overflow:hidden}.exit-track span{display:block;height:100%;width:0%;background:#79c2e0;transition:width .18s linear}
+.hud-stats{margin:15px 0 9px;gap:12px;border-top:1px solid var(--edge);padding-top:12px;display:grid;grid-template-columns:1fr 1fr}.hud-stat{text-align:left}.hud-stat+.hud-stat{border-left:1px solid var(--edge);padding-left:12px}.hud-stat-val{font-size:27px;letter-spacing:-.035em;color:#dce4e8;font-variant-numeric:tabular-nums}.hud-stat-val.gold{color:var(--gold-light)}.hud-stat-label{font-size:11px;color:var(--text-muted);line-height:1.35;margin-top:4px}
+.compare-track{height:4px;margin-top:6px;background:#40505d;border-radius:3px;overflow:hidden}.compare-track i{display:block;width:0;height:100%;background:#c5d1da;transition:width .15s}.compare-track.gold i{background:var(--gold)}
+#histogram-wrap{margin-top:12px;border-top:1px solid var(--edge);padding-top:12px}#histogram-svg{height:54px}#hist-caption{font-size:11px;line-height:1.45;color:var(--text-muted);font-style:normal;margin-top:6px}.hist-title{display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:700;gap:6px;margin-bottom:8px}.hist-legend{display:flex;gap:9px;font-size:10px;color:var(--text-muted)}.hist-legend span:before{content:'';display:inline-block;width:7px;height:7px;border-radius:1px;margin-right:4px;background:#79c2e0}.hist-legend span+span:before{background:var(--gold)}
+.takeaway{font:600 15px/1.38 'Playfair Display',Georgia,serif;color:var(--gold-light);border-left:2px solid var(--gold);padding-left:10px;margin-top:13px}
+#button-stack{top:74px;right:24px;gap:7px;align-items:stretch}#button-stack button{font:600 12px/1.2 system-ui,sans-serif;padding:11px 15px;border-radius:7px;background:var(--panel);color:var(--cream);border:1px solid var(--edge)}#button-stack #lesson-launch{background:var(--gold);border-color:var(--gold);color:#172233}#button-stack button:hover{border-color:var(--gold);background:#263949}#button-stack #lesson-launch:hover{background:#f3d49a}
+#lesson,#pedagogy{top:217px;right:24px;width:300px;border-radius:10px;background:var(--panel);border:1px solid var(--edge);border-left:3px solid var(--gold);padding:17px;max-height:calc(100dvh - 345px);overflow:auto}#lesson h3{font:800 11px/1.3 system-ui,sans-serif;letter-spacing:.1em;color:var(--gold-light);margin:0 20px 9px 0}#lesson p,#ped-body{font-size:13px;line-height:1.55;color:var(--cream)}#ped-body{padding:0}#ped-body em{color:var(--gold-light)}.lesson-btn{font-size:12px;padding:9px 12px;color:var(--cream);border-color:var(--edge);border-radius:5px}.lesson-btn:hover{background:var(--gold);color:var(--navy)}.lesson-note{font-size:12px;color:var(--text-muted)}#lesson-close{color:var(--cream)}
+#controls{bottom:20px;left:50%;width:min(740px,calc(100vw - 145px));max-width:none;border:1px solid var(--edge);border-radius:12px;background:var(--panel);padding:15px 18px 13px;z-index:9;box-shadow:0 8px 30px #07111e77}.econ-row{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;width:100%;gap:22px}.ctrl-group{min-width:0;gap:7px}.ctrl-label{font:700 13px/1.2 system-ui,sans-serif;color:var(--cream);gap:8px}.ctrl-val{color:var(--gold-light);font-size:13px;font-variant-numeric:tabular-nums}.ctrl-sub{font-size:11px;color:var(--text-muted);line-height:1.35}.ctrl-label .ctrl-val{white-space:nowrap}input[type=range]{height:6px;background:linear-gradient(to right,var(--gold) 0%,var(--gold) var(--fill,30%),#425667 var(--fill,30%),#425667 100%);margin:4px 0}input[type=range]::-webkit-slider-thumb{width:20px;height:20px;background:var(--cream);border:3px solid var(--gold)}input[type=range]::-moz-range-thumb{width:17px;height:17px;background:var(--cream);border:3px solid var(--gold)}#btn-reset{width:42px;height:42px;color:var(--cream);border-color:var(--edge);font-size:22px}#btn-reset:hover{background:var(--navy-light)}
+#gear-toggle{bottom:23px;left:24px;width:42px;height:42px;font-size:20px;background:var(--panel);border-color:var(--edge);color:var(--cream)}#gear-panel{bottom:76px;left:24px;width:250px;background:var(--panel);border:1px solid var(--edge);border-radius:10px;padding:15px}.gear-label{color:var(--gold-light);font:800 11px system-ui,sans-serif}.gear-storm-name,.gear-hint,.quality-label{color:var(--text-muted);font-size:12px}.gear-hint{max-width:none}.gear-btn,.q-btn{color:var(--cream);border-color:var(--edge);font-size:12px;padding:7px}.q-btn.active{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+body.immersed #masthead,body.immersed #hud,body.immersed #lesson,body.immersed #pedagogy,body.immersed #gear-toggle,body.immersed #gear-panel,body.immersed #lesson-launch,body.immersed #ped-toggle{opacity:0;pointer-events:none}body.immersed #button-stack{opacity:1;pointer-events:auto;top:16px}body.immersed #immersive-toggle{opacity:1;pointer-events:auto}body.immersed #button-stack button:not(#immersive-toggle){display:none}
+#fallback{z-index:1;background:linear-gradient(180deg,#101b2c,#203b50);pointer-events:none}#fallback .fallback-note{font:13px/1.4 system-ui;color:var(--cream);position:absolute;bottom:140px;text-align:center;left:0;right:0}#fallback svg{position:absolute;width:100%;height:100%;inset:0}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+@media(max-width:760px){#masthead{padding:10px 12px 16px}.brand{font-size:15px}.mast-kicker{font-size:9px;letter-spacing:.08em}#hud{top:46px;left:10px;right:10px;width:auto;max-width:none;padding:11px 13px 10px;display:grid;grid-template-columns:1fr 1fr;column-gap:12px;row-gap:0}#hud .eyebrow,#hud h1,#hud .subtitle,#hud-headline,#histogram-wrap,.takeaway{grid-column:1/-1}#hud h1{font-size:25px;margin:4px 0 3px}#hud h1 br{display:none}#hud h1 br:after{content:" "}.subtitle{font-size:11px;margin-bottom:8px}#hud .eyebrow{font-size:9px}.exit-block{padding-top:8px;align-items:baseline;gap:5px;justify-content:flex-start;grid-column:1;grid-row:4}#stat-exited{font-size:30px}.exit-label{font-size:9px}#surv-count{font-size:10px;grid-column:1;grid-row:5;margin:2px 0 3px}.exit-track{grid-column:1;grid-row:6;height:4px}.hud-stats{grid-column:2;grid-row:4/7;margin:0;padding-top:8px;gap:6px;align-items:start}.hud-stat+.hud-stat{padding-left:7px}.hud-stat-val{font-size:21px}.hud-stat-label{font-size:9px}.compare-track{margin-top:4px}#hud-headline{font-size:11px;margin:7px 0 0}#histogram-wrap{display:none}.takeaway{font-size:12px;margin-top:6px;padding-left:7px}#button-stack{top:auto;bottom:143px;right:10px;left:10px;flex-direction:row;gap:5px;justify-content:flex-end}#button-stack button{font-size:10px;padding:9px 7px;flex:1;white-space:normal}#lesson,#pedagogy{top:auto;bottom:185px;left:10px;right:10px;width:auto;max-height:38dvh;padding:12px;z-index:12}#lesson p,#ped-body{font-size:12px}#controls{bottom:10px;left:10px;right:10px;transform:none;width:auto;padding:11px 12px;max-width:none}.econ-row{grid-template-columns:1fr 1fr auto;gap:12px}.ctrl-group{gap:6px}.ctrl-label{font-size:11px;flex-wrap:wrap;gap:3px}.ctrl-val{font-size:11px}.ctrl-sub{display:block;font-size:10px;line-height:1.2}#btn-reset{width:32px;height:32px;font-size:18px}#gear-toggle{bottom:190px;left:10px;width:35px;height:35px;font-size:17px}#gear-panel{bottom:232px;left:10px;right:auto;width:245px}body.immersed #button-stack{top:10px;bottom:auto;left:auto;right:10px}body.immersed #button-stack button:not(#immersive-toggle){display:none}#fallback .fallback-note{bottom:185px;font-size:11px}}
+@media(max-height:650px) and (min-width:761px){#hud{top:61px;padding:12px 15px;width:285px}#hud h1{font-size:25px}#histogram-wrap{margin-top:8px;padding-top:8px}.takeaway{font-size:13px;margin-top:8px}.hud-stats{margin-top:9px;padding-top:9px}#stat-exited{font-size:32px}#histogram-svg{height:38px}#button-stack{top:61px}#lesson,#pedagogy{top:203px}#controls{bottom:10px}}
+@media(max-height:640px) and (max-width:760px){#hud .subtitle,.takeaway{display:none}#hud{padding:8px 11px}#hud h1{font-size:22px}#button-stack{bottom:125px}#gear-toggle{bottom:165px}#gear-panel{bottom:205px}#lesson,#pedagogy{bottom:165px}}
+
 </style>
 </head>
 <body>
 
-<canvas id="canvas"></canvas>
+<canvas id="canvas" aria-label="Animated skyline of firms of different productivity"></canvas>
+<div id="masthead"><a class="brand" href="https://drtremendous.netlify.app/">Dr.Treme<span>ndous</span></a><div class="mast-kicker">ARE 201 &nbsp; / &nbsp; Firm selection</div></div>
 
-<div id="fallback">
-  <div style="font-size:2rem;">🏛️</div>
-  <div>WebGL2 is not available in this browser.</div>
-  <div style="font-size:0.9rem; color: #aaa; max-width: 400px;">
-    Try Chrome or Firefox. Some Safari versions require enabling WebGL in Develop settings.
-  </div>
-</div>
-
-<!-- HUD -->
+<div id="fallback"><svg id="fallback-city" viewBox="0 0 800 480" preserveAspectRatio="xMidYMid slice" aria-label="Simplified skyline"></svg><div class="fallback-note">Simplified skyline · interactive model is still available</div></div>
 <div id="hud">
-  <div style="font-family:'Playfair Display',serif;font-size:0.6rem;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:#9a6e1a;margin-bottom:0.4rem;">Readout</div>
-  <div id="hud-headline">Adjust "Cost of survival" to see selection at work.</div>
+  <div class="eyebrow">An interactive economics exhibit</div>
+  <h1>The Drowning <br>Skyline</h1>
+  <div class="subtitle">Raise the survival cutoff. Watch who remains.</div>
+  <div class="exit-block"><span id="stat-exited">0%</span><span class="exit-label">Firms exited</span></div>
+  <div id="surv-count">400 of 400 firms remain</div>
+  <div class="exit-track" aria-hidden="true"><span id="exit-fill"></span></div>
   <div class="hud-stats">
-    <div class="hud-stat">
-      <span class="hud-stat-val" id="stat-exited">0%</span>
-      <span class="hud-stat-label">firms<br>exited</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-stat-val gold" id="stat-surv-mean">—</span>
-      <span class="hud-stat-label">mean φ<br>survivors</span>
-    </div>
-    <div class="hud-stat">
-      <span class="hud-stat-val" id="stat-all-mean">—</span>
-      <span class="hud-stat-label">mean φ<br>all firms</span>
-    </div>
+    <div class="hud-stat"><span class="hud-stat-val" id="stat-all-mean">…</span><span class="hud-stat-label">All firms<br>Mean productivity</span><div class="compare-track"><i id="all-bar"></i></div></div>
+    <div class="hud-stat"><span class="hud-stat-val gold" id="stat-surv-mean">…</span><span class="hud-stat-label">Surviving firms<br>Mean productivity</span><div class="compare-track gold"><i id="surv-bar"></i></div></div>
   </div>
-  <div style="font-size:0.6rem;color:var(--text-muted);margin-bottom:0.3rem;">φ = firm productivity (tower height). Heights never change.</div>
-  <div id="histogram-wrap">
-    <svg id="histogram-svg" viewBox="0 0 258 44" preserveAspectRatio="none"></svg>
-    <div id="hist-caption">Survivors were always the tall towers &mdash; raising the water hid the short ones, it didn&rsquo;t improve anyone.</div>
-  </div>
+  <div id="hud-headline">Adjust the cost of survival.</div>
+  <div id="histogram-wrap"><div class="hist-title">Productivity distribution <span class="hist-legend"><span>Exited</span><span>Surviving</span></span></div><svg id="histogram-svg" viewBox="0 0 258 44" preserveAspectRatio="none" aria-label="Productivity distribution with survival cutoff"></svg><div id="hist-caption">Low to high productivity (log scale). The bright line is the survival cutoff.</div></div>
+  <div class="takeaway">Selection, not improvement. Raising the water never makes a tower taller.</div>
 </div>
 
 <!-- Controls: just the two economic sliders + Reset -->
@@ -612,7 +578,7 @@
         Cost of survival
         <span class="ctrl-val" id="val-water">30%</span>
       </div>
-      <input type="range" id="sl-water" min="0" max="100" value="30" step="1">
+      <input type="range" id="sl-water" aria-label="Cost of survival" min="0" max="100" value="30" step="1">
       <div class="ctrl-sub">The survival cutoff: firms below the waterline exit.</div>
     </div>
 
@@ -621,26 +587,24 @@
         Firm heterogeneity (σ)
         <span class="ctrl-val" id="val-sigma">0.60</span>
       </div>
-      <input type="range" id="sl-sigma" min="1" max="20" value="6" step="1">
-      <div class="ctrl-sub">How unequal firms are: low = everyone similar, high = a few giants among many small firms.</div>
+      <input type="range" id="sl-sigma" aria-label="Firm heterogeneity" min="1" max="20" value="6" step="1">
+      <div class="ctrl-sub">Changes the productivity distribution, not the cutoff.</div>
     </div>
 
-    <button class="secondary" id="btn-reset" title="Reset all controls">&#8635;</button>
+    <button class="secondary" id="btn-reset" title="Reset all controls" aria-label="Reset all controls">&#8635;</button>
   </div>
 </div>
 
 <!-- Settings gear: storm, redraw, and quality live here -->
 <button id="gear-toggle" title="Settings" aria-label="Settings">&#9881;</button>
-<!-- Dr. Tremendous wordmark — links back to the portfolio site -->
-<a id="home-link" href="https://drtremendous.netlify.app/">Dr.Treme<span>ndous</span></a>
 <div id="gear-panel">
   <span class="gear-label">Atmosphere</span>
   <div class="gear-storm">
     <span class="gear-storm-name">Storm intensity</span>
-    <input type="range" id="sl-wave" min="0" max="100" value="50" step="1">
+    <input type="range" id="sl-wave" aria-label="Storm intensity" min="0" max="100" value="50" step="1">
     <span class="ctrl-val" id="val-wave">50%</span>
   </div>
-  <span class="gear-hint" style="margin-bottom:0.7rem;">Visual only — does not change which firms survive.</span>
+  <span class="gear-hint" style="margin-bottom:0.7rem;">Visual only. Does not change which firms survive.</span>
 
   <span class="gear-label">Firms</span>
   <button id="btn-redraw" class="gear-btn">Redraw firms (new sample)</button>
@@ -675,10 +639,10 @@
 <!-- Pedagogy body (button lives in the stack above) -->
 <div id="pedagogy">
   <div id="ped-body">
-    <p>Each <em>tower</em> is a firm. Its height represents <em>productivity (φ)</em> — drawn once from a lognormal distribution and never changed. The <em>waterline</em> is the zero-profit survival cutoff: firms whose productivity falls below it cannot cover their fixed costs and <em>exit</em>.</p>
-    <p>As "Cost of survival" rises, the cutoff rises with it and shorter towers go under. Notice that <em>no tower grows</em> — but the average height above water increases. This is <em>selection</em>, not improvement.</p>
+    <p>Each <em>tower</em> is a firm. Its height represents <em>productivity (φ)</em>, drawn from a lognormal distribution. Holding firm heterogeneity fixed, the heights never change when the water rises. The <em>waterline</em> is the zero-profit survival cutoff: firms whose productivity falls below it cannot cover their fixed costs and <em>exit</em>.</p>
+    <p>As "Cost of survival" rises, the cutoff rises with it and shorter towers go under. Notice that <em>no tower grows</em>, but the average height above water increases. This is <em>selection</em>, not improvement.</p>
     <p>This survivorship effect is the engine of <em>Hopenhayn (1992)</em> and <em>Melitz (2003)</em>: tighter competition raises aggregate productivity by culling low-φ firms, even though no individual firm improves.</p>
-    <p style="color:#9a6e1a; font-style:italic;">"If you only measure the buildings above water, you'll conclude the flood made firms better. It didn't — it made the <em>sample</em> better."</p>
+    <p style="color:#9a6e1a; font-style:italic;">"If you only measure the buildings above water, you'll conclude the flood made firms better. It didn't. It made the <em>sample</em> better."</p>
   </div>
 </div>
 
@@ -775,7 +739,13 @@ function updateHUD() {
   if (allMeanBaseline === null) allMeanBaseline = s.meanAll;
 
   document.getElementById('stat-exited').textContent = s.pctExit.toFixed(0) + '%';
-  document.getElementById('stat-surv-mean').textContent = s.nSurv > 0 ? s.meanSurv.toFixed(2) : '—';
+  document.getElementById('surv-count').textContent = s.nSurv + ' of ' + N_FIRMS + ' firms remain';
+  document.getElementById('exit-fill').style.width = s.pctExit + '%';
+  const compareMax = Math.max(s.meanAll, s.meanSurv, .01);
+  document.getElementById('all-bar').style.width = (100*s.meanAll/compareMax)+'%';
+  document.getElementById('surv-bar').style.width = (s.nSurv ? 100*s.meanSurv/compareMax : 0)+'%';
+  if (!gl || !program) drawFallback(s.wLevel);
+  document.getElementById('stat-surv-mean').textContent = s.nSurv > 0 ? s.meanSurv.toFixed(2) : '–';
   document.getElementById('stat-all-mean').textContent  = s.meanAll.toFixed(2);
 
   // headline
@@ -783,13 +753,13 @@ function updateHUD() {
   const survGain = allMeanBaseline > 0 ? ((s.meanSurv / allMeanBaseline - 1) * 100) : 0;
   let headline;
   if (s.pctExit < 1) {
-    headline = 'Adjust "Cost of survival" to see selection at work.';
+    headline = 'Almost every firm survives at this cutoff.';
   } else if (s.nSurv === 0) {
-    headline = 'All firms have exited — the cutoff exceeds every firm\'s productivity.';
+    headline = 'All firms have exited. The cutoff exceeds every firm\'s productivity.';
   } else if (s.pctExit > 95) {
     headline = 'Almost all firms have exited. Only the highest-productivity firms remain.';
   } else {
-    headline = `${pctExit}% of firms exited — survivor productivity is ${survGain >= 0 ? '+' : ''}${survGain.toFixed(0)}% above the industry mean.`;
+    headline = `Survivor mean is ${survGain.toFixed(0)}% above the original all-firm mean.`;
   }
   document.getElementById('hud-headline').textContent = headline;
 
@@ -831,18 +801,18 @@ function drawHistogram(wLevel) {
     const y = H - barH;
     const binCenterPhi = Math.exp(logMin + (b + 0.5) / N_BINS * (logMax - logMin));
     const underwater = cutoffX !== null && (x + bw / 2) < cutoffX;
-    const col = underwater ? '#141b34' : '#c8b99a';
+    const col = underwater ? '#79c2e0' : '#d8a249';
     svgContent += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(bw - 0.8).toFixed(1)}" height="${barH.toFixed(1)}" fill="${col}" rx="0.5"/>`;
   }
 
   // cutoff line
   if (cutoffX !== null && cutoffX > 0 && cutoffX < W) {
-    svgContent += `<line x1="${cutoffX.toFixed(1)}" y1="0" x2="${cutoffX.toFixed(1)}" y2="${H}" stroke="#d8a249" stroke-width="1.5"/>`;
+    svgContent += `<line x1="${cutoffX.toFixed(1)}" y1="0" x2="${cutoffX.toFixed(1)}" y2="${H}" stroke="#f4f0e7" stroke-width="1.5"/>`;
   }
 
   // end labels
-  svgContent += `<text x="1" y="${H-1}" font-size="7" fill="#888" font-family="system-ui">low φ</text>`;
-  svgContent += `<text x="${W-22}" y="${H-1}" font-size="7" fill="#888" font-family="system-ui">high φ</text>`;
+  svgContent += `<text x="1" y="${H-1}" font-size="7" fill="#c1ced7" font-family="system-ui">low φ</text>`;
+  svgContent += `<text x="${W-22}" y="${H-1}" font-size="7" fill="#c1ced7" font-family="system-ui">high φ</text>`;
 
   svg.innerHTML = svgContent;
 }
@@ -1401,6 +1371,14 @@ function createProgram(gl, vs, fs) {
 }
 
 let program, uniforms, heightTex;
+function drawFallback(wLevel) {
+ const svg=document.getElementById('fallback-city');
+ const w=800,h=480,ground=415,scale=35;
+ let out='<defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#101a2b"/><stop offset="1" stop-color="#385266"/></linearGradient><linearGradient id="sea" x2="0" y2="1"><stop stop-color="#52839a" stop-opacity=".88"/><stop offset="1" stop-color="#102b40" stop-opacity=".97"/></linearGradient></defs><rect width="800" height="480" fill="url(#sky)"/>';
+ for(let j=0;j<26;j++){const x=j*32-12;const th=Math.min(390,phiArr[j]*HEIGHT_SCALE*scale);const y=ground-th;out+=`<path d="M${x},${ground} V${y+13} L${x+13},${y} L${x+26},${y+13} V${ground} Z" fill="#253746" stroke="#8b9aa4" stroke-width=".8"/>`;for(let k=y+23;k<ground-8;k+=15)out+=`<rect x="${x+10}" y="${k}" width="6" height="8" rx="2" fill="#d8a249" opacity=".65"/>`;}
+ const wy=Math.min(h,ground-wLevel*scale);out+=`<rect x="0" y="${wy}" width="800" height="${h-wy}" fill="url(#sea)"/><path d="M0 ${wy} H800" stroke="#b4dcea" stroke-width="2"/>`;
+ svg.innerHTML=out;
+}
 
 function initGL() {
   if (!gl) return;
@@ -1445,7 +1423,6 @@ let accumulatedTime = 0;
 
 // ── Render loop ──
 function render(ts) {
-  if (!gl || !program) { requestAnimationFrame(render); return; }
 
   if (startTime === null) startTime = ts;
   const elapsed = (ts - startTime) / 1000;
@@ -1458,6 +1435,8 @@ function render(ts) {
     waterCurrent += (waterTarget - waterCurrent) * (1 - Math.exp(-dt * 1.8));
     updateHUD();
   }
+
+  if (!gl || !program) { requestAnimationFrame(render); return; }
 
   // camera time (pause when dragging)
   const camTime = cameraPaused ? accumulatedTime : elapsed;
@@ -1613,6 +1592,7 @@ function resetLessonCard() {
 
 launchBtn.addEventListener('click', () => {
   resetLessonCard();
+  slWater.value=30; waterTarget=waterCurrent=.30; document.getElementById('val-water').textContent='30%'; setFill(slWater); updateHUD();
   lessonEl.style.display = 'block';
   launchBtn.style.display = 'none';
   // close pedagogy if it was open (shares the same slot)
@@ -1640,20 +1620,20 @@ document.getElementById('lesson-btns').addEventListener('click', (e) => {
   lessonStep = 2;
   document.querySelector('#lesson h3').textContent = 'Round 1 · Test it';
   document.getElementById('lesson-q').innerHTML =
-    'You predicted: <strong>' + ANSWER_LABEL[ans] + '</strong>. Now raise <strong>Cost of survival</strong> and watch the readout panel (top-left).';
+    'You predicted: <strong>' + ANSWER_LABEL[ans] + '</strong>. Now raise <strong>Cost of survival</strong> to at least 50% and watch the readout.';
   document.getElementById('lesson-btns').innerHTML = '<span class="lesson-note">Waiting for you to move the slider…</span>';
 });
 
 function lessonOnWaterMove() {
   if (lessonStep !== 2) return;
-  if (Math.abs(waterTarget - 0.30) < 0.08) return;
+  if (waterTarget < 0.50) return;
   lessonStep = 3;
   setTimeout(() => {
     const wasRight = predicted === 'rises';
     document.querySelector('#lesson h3').textContent = 'Round 1 · Explain';
     document.getElementById('lesson-q').innerHTML =
-      (wasRight ? '<strong>Your prediction was right</strong> — survivor mean φ rose. ' :
-                  '<strong>Look at the readout</strong> — survivor mean φ rose. ') +
+      (wasRight ? '<strong>Your prediction was right.</strong> Survivor mean φ rose. ' :
+                  '<strong>Look at the readout.</strong> Survivor mean φ rose. ') +
       'Did surviving firms <em>become</em> more productive, or did less-productive firms exit?';
     document.getElementById('lesson-btns').innerHTML =
       '<button class="lesson-btn" id="lesson-reveal">Show answer</button>';
@@ -1661,7 +1641,7 @@ function lessonOnWaterMove() {
       // ── End of Round 1: the selection punchline, then hand off to Round 2 ──
       document.querySelector('#lesson h3').textContent = 'Round 1 · Selection';
       document.getElementById('lesson-q').innerHTML =
-        'No firm changed — heights are fixed. Low-φ firms exited, so the <em>sample</em> improved. This is <strong>selection, not improvement</strong>.';
+        'No firm changed. Heights are fixed. Low-φ firms exited, so the <em>sample</em> improved. This is <strong>selection, not improvement</strong>.';
       document.getElementById('lesson-btns').innerHTML =
         '<button class="lesson-btn" id="lesson-r2">Next: try the storm →</button>';
       document.getElementById('lesson-r2').addEventListener('click', startRound2);
@@ -1672,9 +1652,10 @@ function lessonOnWaterMove() {
 // ── Round 2: volatility vs. a sustained cutoff ──
 function startRound2() {
   lessonStep = 4;
+  waveAmp=.5; slWave.value=50; document.getElementById('val-wave').textContent='50%'; setFill(slWave);
   document.querySelector('#lesson h3').textContent = 'Round 2 · Predict';
   document.getElementById('lesson-q').innerHTML =
-    'The storm is dramatic — but is it economics? <strong>Raise Storm intensity to 100%</strong> (bottom panel). Will the <strong>exit rate</strong> change?';
+    'The storm is dramatic, but is it economics? <strong>Raise Storm intensity to 100%</strong> (open the settings gear). Will the <strong>exit rate</strong> change?';
   document.getElementById('lesson-btns').innerHTML =
     '<button class="lesson-btn" data-r2="yes">It will change</button>' +
     '<button class="lesson-btn" data-r2="no">No change</button>';
@@ -1685,7 +1666,7 @@ function startRound2() {
       document.querySelector('#lesson h3').textContent = 'Round 2 · Test it';
       document.getElementById('lesson-q').innerHTML =
         'You predicted: <strong>' + (r2Predicted === 'yes' ? 'It will change' : 'No change') +
-        '</strong>. Now push <strong>Storm intensity</strong> all the way up and watch the exit rate.';
+        '</strong>. Open the settings gear, push <strong>Storm intensity</strong> all the way up, and watch the exit rate.';
       document.getElementById('lesson-btns').innerHTML =
         '<span class="lesson-note">Waiting for you to raise the storm…</span>';
     })
@@ -1702,7 +1683,7 @@ function lessonOnStormMove() {
   const wasRight = r2Predicted === 'no';
   document.querySelector('#lesson h3').textContent = 'Round 2 · Explain';
   document.getElementById('lesson-q').innerHTML =
-    (wasRight ? '<strong>Right — nothing moved.</strong> ' : '<strong>Check the exit rate — it didn&rsquo;t budge.</strong> ') +
+    (wasRight ? '<strong>Right. Nothing moved.</strong> ' : '<strong>Check the exit rate: it didn&rsquo;t budge.</strong> ') +
     'Storm intensity is transitory noise. It batters the surface but never moves the waterline. ' +
     '<strong>Volatility is not the same as a sustained increase in the survival cutoff.</strong>';
   document.getElementById('lesson-btns').innerHTML =
@@ -1710,14 +1691,14 @@ function lessonOnStormMove() {
   document.getElementById('lesson-transfer').addEventListener('click', () => {
     document.querySelector('#lesson h3').textContent = 'Transfer';
     document.getElementById('lesson-q').innerHTML =
-      'Two lessons, one screen: a <em>sustained</em> rise in costs culls firms and lifts measured productivity through selection; <em>transitory</em> volatility does neither.<br><br>' +
-      '<strong>Transfer question:</strong> Why might an industry look more productive after trade liberalization, deregulation, or a permanent cost shock — but not after a bad year?';
+      'Two lessons, one screen: a <em>sustained</em> rise in costs culls firms and lifts measured productivity through selection; <em>transitory</em> volatility leaves the cutoff unchanged in this model.<br><br>' +
+      '<strong>Transfer question:</strong> Why might an industry look more productive after trade liberalization, deregulation, or a permanent cost shock, but not after a bad year?';
     document.getElementById('lesson-btns').innerHTML =
       '<button class="lesson-btn" id="lesson-done">Show answer</button>';
     document.getElementById('lesson-done').addEventListener('click', () => {
       document.getElementById('lesson-q').innerHTML =
-        'Permanent changes raise the survival cutoff: low-productivity firms <em>exit</em> and aggregate productivity rises through reallocation — Melitz (2003) — not because any firm improved (measuring only survivors overstates the gain: <strong>survivorship bias</strong>). A single bad year is volatility around the mean; it doesn&rsquo;t move the cutoff, so it doesn&rsquo;t drive structural exit.';
-      document.getElementById('lesson-btns').innerHTML = '<span class="lesson-note">Lesson complete. Explore freely — try firm heterogeneity (σ) next.</span>';
+        'Permanent changes raise the survival cutoff: low-productivity firms <em>exit</em> and aggregate productivity rises through reallocation (Melitz, 2003), not because any firm improved (measuring only survivors overstates the gain: <strong>survivorship bias</strong>). In this simplified model, a storm leaves the survival cutoff unchanged; in reality, temporary shocks can still force firms to exit.';
+      document.getElementById('lesson-btns').innerHTML = '<span class="lesson-note">Lesson complete. Explore freely. Try firm heterogeneity (σ) next.</span>';
     });
   });
 }
@@ -1727,6 +1708,7 @@ window.addEventListener('resize', resize);
 resize();
 generateFirms();
 initGL();
+if (!gl || !program) { document.getElementById('canvas').style.display='none'; document.getElementById('fallback').style.display='flex'; updateHUD(); }
 requestAnimationFrame(render);
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>

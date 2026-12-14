@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>NC Crop Budget Scenario Builder — Dr. Tremendous</title>
+<title>NC Crop Budget Scenario Builder · Dr. Tremendous</title>
 <script crossorigin src="https://cdn.jsdelivr.net/npm/react@18.3.1/umd/react.production.min.js"></script>
 <script crossorigin src="https://cdn.jsdelivr.net/npm/react-dom@18.3.1/umd/react-dom.production.min.js"></script>
 <script crossorigin src="https://cdn.jsdelivr.net/npm/prop-types@15.8.1/prop-types.min.js"></script>
@@ -225,8 +225,8 @@ function breakEvenAnalysis(crop, yieldVal, co, po) {
   return { maxRent, costReduction, priceSens, comboTable, priceSteps, warnings, coversOp: b.incAboveOp >= 0, coversTotal: b.netReturn >= 0 };
 }
 
-const fmtD = v => { if (v == null) return "—"; const neg = v < 0; const s = Math.abs(v).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); return neg ? `($${s})` : `$${s}`; };
-const fmtDec = v => { if (v == null) return "—"; const neg = v < 0; return neg ? `($${Math.abs(v).toFixed(2)})` : `$${v.toFixed(2)}`; };
+const fmtD = v => { if (v == null) return "–"; const neg = v < 0; const s = Math.abs(v).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, ","); return neg ? `($${s})` : `$${s}`; };
+const fmtDec = v => { if (v == null) return "–"; const neg = v < 0; return neg ? `($${Math.abs(v).toFixed(2)})` : `$${v.toFixed(2)}`; };
 
 const FONT = "'IBM Plex Sans','Segoe UI',sans-serif";
 const MONO = "'IBM Plex Mono',monospace";
@@ -502,7 +502,7 @@ function FarmBudgetTool() {
             Want a more personalized result? <strong>Add your yield history</strong> in the Personalize tab to replace the default NC State yields with your own farm record.
           </div>
           <div style={{ fontSize: 11, color: "#6b6457", marginTop: 6 }}>
-            Need to adjust costs? <strong>Every cost line is editable</strong> — scroll to the per-crop budget tables below to override fertilizer, seed, chemicals, and other inputs individually. The "Fertilizer +15%" and "Fuel/Hauling +15%" toggles above apply a quick stress test across all crops at once.
+            Need to adjust costs? <strong>Every cost line is editable</strong>, scroll to the per-crop budget tables below to override fertilizer, seed, chemicals, and other inputs individually. The "Fertilizer +15%" and "Fuel/Hauling +15%" toggles above apply a quick stress test across all crops at once.
           </div>
         </div>
 
@@ -541,7 +541,7 @@ function FarmBudgetTool() {
                   {activeCrops.map(c => (
                     <td key={c} style={{ ...tdSt, textAlign: "center" }}>
                       <input type="number" min="0" value={acres[c]} onChange={e => setAcres(p => ({ ...p, [c]: e.target.value }))}
-                        placeholder="—" style={{ ...numIn, width: 90, borderColor: acres[c] ? CROPS[c].color : "#dcd6ca" }} />
+                        placeholder="–" style={{ ...numIn, width: 90, borderColor: acres[c] ? CROPS[c].color : "#dcd6ca" }} />
                     </td>
                   ))}
                 </tr>
@@ -867,7 +867,7 @@ function FarmBudgetTool() {
             <div style={card}>
               <h2 style={{ fontSize: 17, fontWeight: 700, marginBottom: 3 }}>What Would Have to Change?</h2>
               <p style={{ color: "#8a8175", fontSize: 12, marginBottom: 16 }}>
-                For each crop, what conditions are needed to break even — and how do price and yield interact?
+                For each crop, what conditions are needed to break even, and how do price and yield interact?
               </p>
               {activeCrops.map(crop => {
                 const b = budgets[crop]; const be = beData[crop]; if (!be) return null;
@@ -1054,7 +1054,7 @@ function FarmBudgetTool() {
                               if (a > 0) { farmTot += a * b.netReturn; hasFarmAcres = true; }
                               return <td key={c} style={{ ...tdSt, fontWeight: isCurrent ? 700 : 400 }}>{y} → <span style={{ color: b.netReturn >= 0 ? "#2d7a3a" : "#e5484d", fontWeight: 600 }}>{fmtD(b.netReturn)}</span></td>;
                             })}
-                            {activeCrops.some(c => parseFloat(acres[c]) > 0) && <td style={{ ...tdSt, fontWeight: 600, color: hasFarmAcres ? (farmTot >= 0 ? "#2d7a3a" : "#e5484d") : "#aaa" }}>{hasFarmAcres ? fmtD(farmTot) : "—"}</td>}
+                            {activeCrops.some(c => parseFloat(acres[c]) > 0) && <td style={{ ...tdSt, fontWeight: 600, color: hasFarmAcres ? (farmTot >= 0 ? "#2d7a3a" : "#e5484d") : "#aaa" }}>{hasFarmAcres ? fmtD(farmTot) : "–"}</td>}
                           </tr>
                         );
                       })}
@@ -1074,7 +1074,7 @@ function FarmBudgetTool() {
               Enter years that represent your current operation. More years improve the risk estimates, but the tool works with as few as three.
             </p>
             <p style={{ color: "#a89e8c", fontSize: 11, marginBottom: 18 }}>
-              Leave blanks for crops you didn't grow that year. This step is optional — the tool uses budget defaults without it.
+              Leave blanks for crops you didn't grow that year. This step is optional, the tool uses budget defaults without it.
             </p>
 
             {/* Data quality indicator */}
@@ -1125,7 +1125,7 @@ function FarmBudgetTool() {
                         <td key={crop} style={tdSt}>
                           <input type="number" step="1" min="0" value={yields[crop][year] ?? ""}
                             onChange={e => setYields(p => ({ ...p, [crop]: { ...p[crop], [year]: e.target.value } }))}
-                            placeholder="—" style={{ ...numIn, width: "100%", borderColor: (yields[crop][year] ?? "") !== "" ? CROPS[crop].color : "#dcd6ca" }} />
+                            placeholder="–" style={{ ...numIn, width: "100%", borderColor: (yields[crop][year] ?? "") !== "" ? CROPS[crop].color : "#dcd6ca" }} />
                         </td>
                       ))}
                       <td style={{ ...tdSt, textAlign: "center" }}>
@@ -1176,7 +1176,7 @@ function FarmBudgetTool() {
                         {activeCrops.map(c => {
                           const t = trends[c]; if (!t) return <td key={c} style={tdSt}></td>;
                           const r = m.get(t);
-                          if (!r) return <td key={c} style={{ ...tdSt, textAlign: "center", color: "#aaa" }}>—</td>;
+                          if (!r) return <td key={c} style={{ ...tdSt, textAlign: "center", color: "#aaa" }}>–</td>;
                           const shortOfTarget = r.target && r.n < r.target;
                           return (
                             <td key={c} style={{ ...tdSt, textAlign: "center", fontFamily: MONO, fontWeight: projMethod === m.key ? 700 : 400, color: projMethod === m.key ? CROPS[c].accent : "#6b6457" }}>
@@ -1261,7 +1261,7 @@ function FarmBudgetTool() {
               <p>The NC Crop Budget Scenario Builder turns NC State's published enterprise budgets into an interactive, personalized planning aid. Rather than asking a farmer to download an Excel workbook and locate the right cells across multiple tabs, the tool lets a user enter a small number of inputs about their own operation and immediately see projected returns, break-even thresholds, risk scenarios, and sensitivity to key assumptions.</p>
               <p>This page explains exactly which source spreadsheets were used, what numbers were extracted, how the budget math was reproduced, and what was added on top. The goal is full transparency so reviewers can verify the tool faithfully represents the underlying budgets before it goes in front of farmers or Extension agents.</p>
               <DocCallout>
-                The budget numbers in the tool come from one of three sources: (1) values extracted from the four NC State enterprise budget spreadsheets, (2) standard budget math applied to those numbers, or (3) calculations the user controls. On top of that, the tool adds a layer of <strong>decision aids</strong> — quick scenario steps, warning thresholds, data-quality tiers, and the ±15% tornado swing — that are heuristic conventions, not extracted from the budgets. They are flagged in Section 7 so reviewers can adjust or reject them.
+                The budget numbers in the tool come from one of three sources: (1) values extracted from the four NC State enterprise budget spreadsheets, (2) standard budget math applied to those numbers, or (3) calculations the user controls. On top of that, the tool adds a layer of <strong>decision aids</strong>, quick scenario steps, warning thresholds, data-quality tiers, and the ±15% tornado swing, that are heuristic conventions, not extracted from the budgets. They are flagged in Section 7 so reviewers can adjust or reject them.
               </DocCallout>
 
               <DocH2 n="2" title="Source Materials" />
@@ -1272,12 +1272,12 @@ function FarmBudgetTool() {
                 ["Sweetpotato-Interactive-2026.xlsx", "Sweetpotato Budget", "ARE Extension", "Reviewed for structure. Not in v1."],
                 ["crop-comparison-tool_2026_with_nep-updates.xlsx", "Crop Comparison, Yield Predictor, NASS Data", "N. Piggott (prices), D. Washburn (costs)", "Soybean & wheat cost categories, prices, yield-trend methodology, NASS county yields"],
               ]} />
-              <p style={{ marginTop: 10 }}>The v1 tool includes corn, soybeans, and wheat — chosen first because they share a consistent budget structure, prices tie to publicly traded futures plus a basis adjustment, and the Crop Comparison yield predictor was already designed for them.</p>
+              <p style={{ marginTop: 10 }}>The v1 tool includes corn, soybeans, and wheat, chosen first because they share a consistent budget structure, prices tie to publicly traded futures plus a basis adjustment, and the Crop Comparison yield predictor was already designed for them.</p>
 
               <DocH2 n="3" title="Numbers Extracted from the Budgets" />
               <p>For each crop, the tool stores default cost line items, a default yield, and a price (futures + basis). All values are editable; the defaults serve as the starting point when no farm-specific information has been entered.</p>
               <DocH3 title="3.1 Corn (Corn Mod sheet)" />
-              <p>The Moderate Yield History budget (140 bu/ac) was chosen as the default tier. Cost items are taken from the Corn Mod sheet; the price ($5.30/bu = $4.50 futures + $0.80 basis) is taken from the Crop Comparison workbook for cross-crop consistency. (Corn Mod itself uses $5.23/bu — the small difference is discussed in Section 9.1.)</p>
+              <p>The Moderate Yield History budget (140 bu/ac) was chosen as the default tier. Cost items are taken from the Corn Mod sheet; the price ($5.30/bu = $4.50 futures + $0.80 basis) is taken from the Crop Comparison workbook for cross-crop consistency. (Corn Mod itself uses $5.23/bu: the small difference is discussed in Section 9.1.)</p>
               <DocTable headers={["Category", "Item", "Default ($/ac)"]} rows={[
                 ["Operating", "Corn Seed", "$110.49"], ["Operating", "Nitrogen (32%)", "$70.40"],
                 ["Operating", "DAP (18-46-0)", "$58.96"], ["Operating", "Potash (0-0-60)", "$14.64"],
@@ -1302,7 +1302,7 @@ function FarmBudgetTool() {
                 ["Price", "Futures + Basis ($10.64 + $0.30)", "$10.94/bu"], ["Yield", "Default", "50 bu/ac"],
               ]} />
               <DocH3 title="3.3 Wheat (Crop Comparison sheet)" />
-              <p>Defaults from the Crop Comparison column "Wheat" — Union County, 75% coverage, 62 bu approved yield, $4.87 projected price, winter wheat, non-irrigated.</p>
+              <p>Defaults from the Crop Comparison column "Wheat", Union County, 75% coverage, 62 bu approved yield, $4.87 projected price, winter wheat, non-irrigated.</p>
               <DocTable headers={["Category", "Item", "Default ($/ac)"]} rows={[
                 ["Operating", "Wheat Seed", "$52.94"], ["Operating", "Nitrogen (30%)", "$43.95"],
                 ["Operating", "Phosphate (0-46-0)", "$29.52"], ["Operating", "Potash (0-0-60)", "$11.04"],
@@ -1319,7 +1319,7 @@ function FarmBudgetTool() {
               <DocH3 title="4.1 The Seven Lines of an Enterprise Budget" />
               <ol>
                 <li>Gross Receipts = Yield × Price</li>
-                <li>Total Operating Costs = Sum of operating line items + interest (on selected items — see 4.3)</li>
+                <li>Total Operating Costs = Sum of operating line items + interest (on selected items: see 4.3)</li>
                 <li>Income Above Operating Costs = Gross Receipts − Total Operating Costs</li>
                 <li>Ownership Costs = Land rent + machinery fixed cost</li>
                 <li>General Overhead = 7% × Total Operating Costs (post-interest)</li>
@@ -1338,9 +1338,9 @@ function FarmBudgetTool() {
               <DocCode>Break-even yield (variable)  = Operating Costs ÷ Price{"\n"}Break-even yield (total)     = Total Costs ÷ Price{"\n"}Break-even price  (variable) = Operating Costs ÷ Yield{"\n"}Break-even price  (total)    = Total Costs ÷ Yield</DocCode>
               <DocH3 title="4.5 Departures from the Published Budgets in Wording" />
               <DocCallout>
-                Three small organizational/wording choices depart from the published budgets — flagged so reviewers can confirm or override. None change the underlying math.
+                Three small organizational/wording choices depart from the published budgets, flagged so reviewers can confirm or override. None change the underlying math.
                 <ol style={{ marginTop: 10, paddingLeft: 20 }}>
-                  <li><strong>Land rent default.</strong> Derek's individual crop budgets do not include land rent as a line item — only the Crop Comparison workbook does. The tool defaults rent to $100/ac (matching Crop Comparison), editable to $0.</li>
+                  <li><strong>Land rent default.</strong> Derek's individual crop budgets do not include land rent as a line item, only the Crop Comparison workbook does. The tool defaults rent to $100/ac (matching Crop Comparison), editable to $0.</li>
                   <li><strong>Net Return label.</strong> Published: "Net Returns to Land, Risk, and Management." Tool: "Net Return to Risk &amp; Management" (because land rent is already an explicit cost line). Same number.</li>
                   <li><strong>Cost category labels.</strong> Tool uses "Income Above Operating Costs" vs. published "Income Above Variable Costs." Same number.</li>
                 </ol>
@@ -1360,7 +1360,7 @@ function FarmBudgetTool() {
               <DocH3 title="6.1 Historical Percentile Scenarios" />
               <p>With 3+ years of yield history, the tool calculates the 25th and 75th percentiles of actual yields and runs the full budget at each, labeled <em>Historical Lower-Yield (25%)</em>, <em>Selected Expected</em>, and <em>Historical Higher-Yield (75%)</em>. A warning fires if the selected expected yield falls outside the 25–75 range.</p>
               <DocH3 title="6.2 Years Negative" />
-              <p>For each crop, the tool reports how many entered yield years would have produced a negative return at current prices and costs — phrased as a historical count, not a probability: <em>"Using the 6 yield years entered, 2 would have produced a negative return at current prices and costs."</em> With only 3–6 observations, this is not reliable as a probability estimate, and the tool does not claim it is.</p>
+              <p>For each crop, the tool reports how many entered yield years would have produced a negative return at current prices and costs, phrased as a historical count, not a probability: <em>"Using the 6 yield years entered, 2 would have produced a negative return at current prices and costs."</em> With only 3–6 observations, this is not reliable as a probability estimate, and the tool does not claim it is.</p>
               <DocH3 title="6.3 Tornado Sensitivity Chart" />
               <p>For each crop, the tool computes how much net return changes when each input is varied by ±15%. The eight largest swings are displayed as horizontal bars, sorted widest to narrowest.</p>
               <DocH3 title="6.4 'What Would Have to Change?' Panel" />
@@ -1427,7 +1427,7 @@ function FarmBudgetTool() {
               </ul>
 
               <DocH2 n="11" title="Closing Note" />
-              <p>The intent is not to replace the published NC State enterprise budgets — those remain the authoritative source. The intent is to make them easier to use as a decision tool, in the same way the Crop Comparison workbook is a step beyond the individual crop budgets.</p>
+              <p>The intent is not to replace the published NC State enterprise budgets, those remain the authoritative source. The intent is to make them easier to use as a decision tool, in the same way the Crop Comparison workbook is a step beyond the individual crop budgets.</p>
               <p>Every number can be traced back to one of the four source spreadsheets plus the user's own inputs. The calculation logic matches the source budget formulas. The departures from the source files are organizational and naming choices flagged in Section 4.5. The risk and sensitivity features are descriptive summaries of the farmer's own data, not forecasts.</p>
               <p style={{ marginTop: 16, paddingTop: 12, borderTop: "1px solid #e8e4db", fontSize: 12, color: "#8a8175", fontStyle: "italic" }}>
                 Contact for questions or corrections: Julianne Treme, Director of Undergraduate Programs, ARE, NC State.

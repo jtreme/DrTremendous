@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light">
-<title>Economic Profit Lab — Dr. Tremendous</title>
+<title>Economic Profit Lab · Dr. Tremendous</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,500&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -252,7 +252,7 @@
 
   <div class="hook">
     <div class="hook-copy">
-      <div class="hook-line">On the books, a venture can look profitable — and still be quietly losing money. You'll compute the profit, classify each cost, then <b>reveal the hidden cost that flips the verdict.</b></div>
+      <div class="hook-line">On the books, a venture can look profitable, and still be quietly losing money. You'll compute the profit, classify each cost, then <b>reveal the hidden cost that flips the verdict.</b></div>
       <div class="hook-steps"><span>Compute</span><span>Classify</span><span>Visualize</span><span>Explain</span></div>
     </div>
     <div class="hook-vis">
@@ -266,11 +266,11 @@
         <rect id="tResult" x="170" y="58" width="38" height="26" rx="2" fill="var(--loss)"/>
         <text x="189" y="16" class="tlbl" text-anchor="middle">true result</text>
       </svg>
-      <div class="hook-cap">Profitable on the books — until you count the cost that isn't there.</div>
+      <div class="hook-cap">Profitable on the books, until you count the cost that isn't there.</div>
     </div>
   </div>
 
-  <p class="explainer"><b>Accounting profit</b> subtracts only the costs that leave your bank account — the <b>explicit</b> costs. <b>Economic profit</b> also subtracts the <b>implicit</b> costs: everything you <b>gave up</b> to do this — the salary you'd earn elsewhere, the rent your own building could fetch, the return your money could make.</p>
+  <p class="explainer"><b>Accounting profit</b> subtracts only the costs that leave your bank account, the <b>explicit</b> costs. <b>Economic profit</b> also subtracts the <b>implicit</b> costs: everything you <b>gave up</b> to do this: the salary you'd earn elsewhere, the rent your own building could fetch, the return your money could make.</p>
 
   <div id="scenariosView">
   <div class="panel work">
@@ -278,20 +278,20 @@
     <div class="story" id="story"></div>
     <div class="facts" id="facts"></div>
 
-    <div class="steph">Step 1 — Calculate the revenue</div>
+    <div class="steph">Step 1: Calculate the revenue</div>
     <div class="revcalc">
       <div class="formula"><span id="revFormula"></span><span class="sub">Quantity sold × price</span></div>
       <input id="inRev" inputmode="numeric" placeholder="Revenue $">
     </div>
 
-    <div class="steph">Step 2 — Sort each cost: paid out, or given up?</div>
+    <div class="steph">Step 2: Sort each cost: paid out, or given up?</div>
     <div id="items"></div>
     <div class="totals">
-      <div class="tot"><div class="k">Explicit total (paid out)</div><div class="v" id="totE" style="color:var(--explicit)">—</div></div>
-      <div class="tot"><div class="k">Implicit total (given up)</div><div class="v" id="totI" style="color:var(--implicit)">—</div></div>
+      <div class="tot"><div class="k">Explicit total (paid out)</div><div class="v" id="totE" style="color:var(--explicit)">–</div></div>
+      <div class="tot"><div class="k">Implicit total (given up)</div><div class="v" id="totI" style="color:var(--implicit)">–</div></div>
     </div>
 
-    <div class="steph">Step 3 — Compute the two profits</div>
+    <div class="steph">Step 3: Compute the two profits</div>
     <div class="calc-row">
       <label>Accounting profit<span class="sub">Revenue − explicit costs</span></label>
       <input id="inAcct" inputmode="numeric" placeholder="$">
@@ -308,7 +308,7 @@
     <div class="panel chart-panel">
       <button class="replay" id="replayBtn">↻ Replay</button>
       <div class="finding" id="finding"></div>
-      <div class="chart-caption">Reads left to right: revenue, then each cost steps the running total down. The three <b>solid</b> bars are the levels that matter — revenue, accounting profit, and the bottom line, <b>economic profit</b>. The muted bars are explicit costs paid out; the <b>ghosted</b> bars are the implicit costs you gave up. Hover any bar for the math.</div>
+      <div class="chart-caption">Reads left to right: revenue, then each cost steps the running total down. The three <b>solid</b> bars are the levels that matter, revenue, accounting profit, and the bottom line, <b>economic profit</b>. The muted bars are explicit costs paid out; the <b>ghosted</b> bars are the implicit costs you gave up. Hover any bar for the math.</div>
       <div class="chart-scroll">
         <svg class="chart" id="chart" viewBox="0 0 760 450" role="img" aria-label="Profit waterfall chart"></svg>
       </div>
@@ -316,11 +316,11 @@
     </div>
 
     <div class="panel scale-panel">
-      <div class="scale-h">The verdict — was it worth it?</div>
+      <div class="scale-h">The verdict: was it worth it?</div>
       <div class="scale-sub">The waterfall showed <i>where the money went</i>. The scale asks the real question: is the venture worth more than your next-best life?</div>
       <svg id="scale" viewBox="0 0 640 400" role="img" aria-label="A balance scale weighing the venture against the outside option"></svg>
       <div class="scale-verdict" id="scaleVerdict"></div>
-      <div class="chart-caption"><b>Left pan:</b> what the venture nets you, after the bills you pay (accounting profit). <b>Right pan:</b> everything you gave up to do it (implicit costs). The heavier side wins — and the gap between them <i>is</i> economic profit. Level means it's a wash: normal profit.</div>
+      <div class="chart-caption"><b>Left pan:</b> what the venture nets you, after the bills you pay (accounting profit). <b>Right pan:</b> everything you gave up to do it (implicit costs). The heavier side wins, and the gap between them <i>is</i> economic profit. Level means it's a wash: normal profit.</div>
     </div>
     <div class="panel interp" style="margin-top:16px">
       <div class="badge" id="badge"><span class="d"></span><span id="badgeText"></span></div>
@@ -360,22 +360,22 @@
        {nm:"Ingredients & supplies", short:"Ingredients", amt:51000, type:"e"},
        {nm:"Fuel, permits, insurance", short:"Fuel/permits", amt:18000, type:"e"},
        {nm:"Part-time help (wages)", short:"Hired help", amt:14000, type:"e"},
-       {nm:"Maya's own labor — she'd earn $52,000 elsewhere", short:"Own labor", amt:52000, type:"i"},
+       {nm:"Maya's own labor: she'd earn $52,000 elsewhere", short:"Own labor", amt:52000, type:"i"},
        {nm:"Interest the $40,000 in savings could earn (5%)", short:"Savings return", amt:2000, type:"i"}],
-     take:"Maya's truck clears <b>$45,000</b> on the books — but she gave up a $52,000 salary to run it. Counting that, she's about <b>$9,000 worse off</b> than if she'd kept her job."},
+     take:"Maya's truck clears <b>$45,000</b> on the books: but she gave up a $52,000 salary to run it. Counting that, she's about <b>$9,000 worse off</b> than if she'd kept her job."},
 
     {who:"The Family Farm",
      rev:{qty:29000, unit:"bushels", price:5.00},
-     story:"Sam farms 150 acres he inherited — instead of leasing the land (a solar developer is offering more than any neighbor), renting out his equipment, or taking an off-farm job.",
-     facts:"A solar developer offers <b>$40,000</b>/yr for the land — a neighbor would pay ~$27,000 to crop it · he turned down a <b>$48,000</b> extension job · his idle equipment could rent for <b>$9,000</b> · his <b>$30,000</b> could earn <b>6%</b>.",
+     story:"Sam farms 150 acres he inherited, instead of leasing the land (a solar developer is offering more than any neighbor), renting out his equipment, or taking an off-farm job.",
+     facts:"A solar developer offers <b>$40,000</b>/yr for the land, a neighbor would pay ~$27,000 to crop it · he turned down a <b>$48,000</b> extension job · his idle equipment could rent for <b>$9,000</b> · his <b>$30,000</b> could earn <b>6%</b>.",
      items:[
        {nm:"Seed, fertilizer, chemicals", short:"Inputs", amt:62000, type:"e"},
        {nm:"Fuel & equipment repair", short:"Fuel/repair", amt:24000, type:"e"},
-       {nm:"Your land — a solar developer offers $40,000/yr (more than cropland rent)", short:"Land \u2192 solar", amt:40000, type:"i"},
-       {nm:"Your time & skill — the $48,000 county extension job", short:"Own labor", amt:48000, type:"i"},
-       {nm:"Your idle equipment — neighbors would rent it for $9,000", short:"Equipment rental", amt:9000, type:"i"},
+       {nm:"Your land: a solar developer offers $40,000/yr (more than cropland rent)", short:"Land \u2192 solar", amt:40000, type:"i"},
+       {nm:"Your time & skill, the $48,000 county extension job", short:"Own labor", amt:48000, type:"i"},
+       {nm:"Your idle equipment: neighbors would rent it for $9,000", short:"Equipment rental", amt:9000, type:"i"},
        {nm:"Interest your $30,000 could earn (6%)", short:"Savings return", amt:1800, type:"i"}],
-     take:"Sam's <b>$59,000</b> accounting profit vanishes once you count what those same resources could earn. The land alone could lease for solar at <b>$40,000</b> — more than a neighbor would pay to crop it, so that's the real opportunity cost. Add his labor and idle equipment and farming costs him about <b>$39,800</b> in economic terms."},
+     take:"Sam's <b>$59,000</b> accounting profit vanishes once you count what those same resources could earn. The land alone could lease for solar at <b>$40,000</b>, more than a neighbor would pay to crop it, so that's the real opportunity cost. Add his labor and idle equipment and farming costs him about <b>$39,800</b> in economic terms."},
 
     {who:"The Solo Dentist",
      rev:{qty:2050, unit:"patient visits", price:200.00},
@@ -386,9 +386,9 @@
        {nm:"Supplies & lab fees", short:"Supplies", amt:70000, type:"e"},
        {nm:"Utilities & insurance", short:"Utilities", amt:22000, type:"e"},
        {nm:"Rent Dr. Lee's own building could earn", short:"Own rent", amt:36000, type:"i"},
-       {nm:"Dr. Lee's own labor — $140,000 at the group practice", short:"Own labor", amt:140000, type:"i"},
+       {nm:"Dr. Lee's own labor: $140,000 at the group practice", short:"Own labor", amt:140000, type:"i"},
        {nm:"Interest her $90,000 in equipment could earn (4%)", short:"Capital return", amt:3600, type:"i"}],
-     take:"A <b>$168,000</b> accounting profit still trails her old salary plus the rent her building could earn. Going solo costs her about <b>$11,600</b> a year — though she may happily pay that to be her own boss."},
+     take:"A <b>$168,000</b> accounting profit still trails her old salary plus the rent her building could earn. Going solo costs her about <b>$11,600</b> a year: though she may happily pay that to be her own boss."},
 
     {who:"The Coffee Shop",
      rev:{qty:52000, unit:"drinks", price:5.00},
@@ -399,9 +399,9 @@
        {nm:"Coffee, milk, pastries", short:"Goods", amt:78000, type:"e"},
        {nm:"Staff wages", short:"Staff", amt:66000, type:"e"},
        {nm:"Utilities", short:"Utilities", amt:12000, type:"e"},
-       {nm:"Jordan's own labor — $40,000 as a manager", short:"Own labor", amt:40000, type:"i"},
+       {nm:"Jordan's own labor: $40,000 as a manager", short:"Own labor", amt:40000, type:"i"},
        {nm:"Interest her $25,000 could earn (5%)", short:"Savings return", amt:1250, type:"i"}],
-     take:"Even after charging herself for the salary and capital she gave up, Jordan clears about <b>$20,750</b> in true economic profit — a signal to stay, and the kind of return that pulls new cafés into the market."},
+     take:"Even after charging herself for the salary and capital she gave up, Jordan clears about <b>$20,750</b> in true economic profit, a signal to stay, and the kind of return that pulls new cafés into the market."},
 
     {who:"The Candle Side-Business",
      rev:{qty:4500, unit:"candles", price:12.00},
@@ -411,9 +411,9 @@
        {nm:"Wax, wicks, jars, shipping", short:"Materials", amt:21000, type:"e"},
        {nm:"Etsy & advertising fees", short:"Fees", amt:6000, type:"e"},
        {nm:"Rent Priya's spare room could earn ($700/mo)", short:"Own-room rent", amt:8400, type:"i"},
-       {nm:"Priya's own time — $18,000 of freelance work she skips", short:"Own time", amt:18000, type:"i"},
+       {nm:"Priya's own time: $18,000 of freelance work she skips", short:"Own time", amt:18000, type:"i"},
        {nm:"Interest her $6,000 could earn (5%)", short:"Savings return", amt:300, type:"i"}],
-     take:"Priya's economic profit is essentially <b>zero</b> — what economists call <b>normal profit</b>. She's earning just about what her time, space, and money could get her elsewhere: break-even in the deepest sense."}
+     take:"Priya's economic profit is essentially <b>zero</b>, what economists call <b>normal profit</b>. She's earning just about what her time, space, and money could get her elsewhere: break-even in the deepest sense."}
   ];
 
   let idx=0, cls={}, checked=false, solved=new Set();
@@ -454,7 +454,7 @@
     }));
     ['inRev','inAcct','inEcon'].forEach(id=>{$(id).value=''; $(id).className=''; $(id).oninput=updateTotals;});
     $('reveal').classList.remove('show');
-    $('totE').textContent='—'; $('totI').textContent='—';
+    $('totE').textContent='–'; $('totI').textContent='–';
     renderDots(); updateTotals();
   }
 
@@ -463,8 +463,8 @@
   function updateTotals(){
     const s=SCEN[idx]; let E=0,I=0,allCls=true;
     s.items.forEach((item,i)=>{ if(cls[i]==='e')E+=item.amt; else if(cls[i]==='i')I+=item.amt; else allCls=false; });
-    $('totE').textContent=Object.values(cls).includes('e')?money(E):'—';
-    $('totI').textContent=Object.values(cls).includes('i')?money(I):'—';
+    $('totE').textContent=Object.values(cls).includes('e')?money(E):'–';
+    $('totI').textContent=Object.values(cls).includes('i')?money(I):'–';
     const ready = allCls && ['inRev','inAcct','inEcon'].every(id=>$(id).value.trim()!=='');
     $('checkBtn').disabled = !ready || checked;
   }
@@ -489,11 +489,11 @@
     return {bars,t};
   }
   function tipFor(b,t,s){
-    if(b.kind==='rev') return {title:'Revenue', desc:'Quantity sold × price — money in, before any costs.', calc:`${s.rev.qty.toLocaleString()} × ${price(s.rev.price)} = ${money(t.R)}`};
+    if(b.kind==='rev') return {title:'Revenue', desc:'Quantity sold × price, money in, before any costs.', calc:`${s.rev.qty.toLocaleString()} × ${price(s.rev.price)} = ${money(t.R)}`};
     if(b.kind==='acct') return {title:'Accounting profit', desc:'What the books show: revenue minus the costs that left the bank account.', calc:`${money(t.R)} \u2212 ${money(t.E)} = ${money(t.acct)}`};
-    if(b.kind==='econ') return {title:'Economic profit', desc:'The true bottom line — accounting profit minus the implicit costs too.', calc:`${money(t.acct)} \u2212 ${money(t.I)} = ${money(t.econ)}`};
-    if(b.kind==='e') return {title:b.name, desc:'Explicit cost — cash paid out of pocket.', calc:`${money(b.from)} \u2212 ${money(b.amt)} = ${money(b.to)} left`};
-    return {title:b.name, desc:'Implicit cost — given up, not on the books, but a real cost of choosing this.', calc:`${money(b.from)} \u2212 ${money(b.amt)} = ${money(b.to)} left`};
+    if(b.kind==='econ') return {title:'Economic profit', desc:'The true bottom line, accounting profit minus the implicit costs too.', calc:`${money(t.acct)} \u2212 ${money(t.I)} = ${money(t.econ)}`};
+    if(b.kind==='e') return {title:b.name, desc:'Explicit cost: cash paid out of pocket.', calc:`${money(b.from)} \u2212 ${money(b.amt)} = ${money(b.to)} left`};
+    return {title:b.name, desc:'Implicit cost: given up, not on the books, but a real cost of choosing this.', calc:`${money(b.from)} \u2212 ${money(b.amt)} = ${money(b.to)} left`};
   }
 
   function drawWaterfall(animate){
@@ -653,9 +653,9 @@
     }
 
     let vtxt,vcol;
-    if(econ>1000){ vtxt=`Economic profit ${money(econ)} — the venture wins. Lean: <b>stay.</b>`; vcol='var(--profit)'; }
-    else if(econ<-1000){ vtxt=`Economic profit ${money(econ)} — your outside option wins. Lean: <b>go.</b>`; vcol='var(--loss)'; }
-    else { vtxt=`Economic profit ${money(econ)} — it's a wash. This is <b>normal profit.</b>`; vcol='#a07a26'; }
+    if(econ>1000){ vtxt=`Economic profit ${money(econ)}: the venture wins. Lean: <b>stay.</b>`; vcol='var(--profit)'; }
+    else if(econ<-1000){ vtxt=`Economic profit ${money(econ)}: your outside option wins. Lean: <b>go.</b>`; vcol='var(--loss)'; }
+    else { vtxt=`Economic profit ${money(econ)}: it's a wash. This is <b>normal profit.</b>`; vcol='#a07a26'; }
     $('scaleVerdict').innerHTML=vtxt; $('scaleVerdict').style.color=vcol;
 
     if(animate && !reduce){
@@ -699,18 +699,18 @@
     drawScale(true);
 
     let kind,badgeText,badgeCol,findTxt;
-    if(t.econ>1000){ kind='profit'; badgeText='Economic profit'; badgeCol='var(--profit)'; findTxt='Economic profit — the venture beats every alternative.'; }
-    else if(t.econ<-1000){ kind='loss'; badgeText='Economic loss'; badgeCol='var(--loss)'; findTxt='Positive on the books — but an economic loss.'; }
-    else { kind='normal'; badgeText='Normal profit'; badgeCol='var(--gold)'; findTxt='Economic profit \u2248 0 — exactly normal profit.'; }
+    if(t.econ>1000){ kind='profit'; badgeText='Economic profit'; badgeCol='var(--profit)'; findTxt='Economic profit: the venture beats every alternative.'; }
+    else if(t.econ<-1000){ kind='loss'; badgeText='Economic loss'; badgeCol='var(--loss)'; findTxt='Positive on the books, but an economic loss.'; }
+    else { kind='normal'; badgeText='Normal profit'; badgeCol='var(--gold)'; findTxt='Economic profit \u2248 0, exactly normal profit.'; }
     $('finding').textContent=findTxt; $('finding').style.color=badgeCol;
     $('badge').style.background=kind==='profit'?'#eef6f2':kind==='loss'?'#fbeae5':'#fbf2e0';
     $('badge').style.color=badgeCol; $('badge').querySelector('.d').style.background=badgeCol;
     $('badgeText').textContent=badgeText;
     $('takeaway').innerHTML=s.take;
     const explain={
-      profit:["What an economic profit means","This beats every alternative use of the owner's resources — they're earning more here than they could anywhere else. Positive economic profit is a green light to stay and expand, and a magnet for new competitors, whose entry slowly competes the extra profit away."],
-      loss:["What an economic loss means","It does not mean the business is bleeding cash — on the books it can look quite profitable. It means the owner's time, money, and assets would earn more in their next-best use. The accounting profit is real, but it's smaller than what they gave up to get it. If nothing changes, the rational move is to exit and put those resources where they pay more — and in a competitive market, that exit is exactly what pulls economic profit back up toward zero."],
-      normal:["What normal profit means","Zero economic profit is the long-run resting point. The owner earns exactly their opportunity cost — no better, no worse than the next-best option. It isn't failure: it's the signal that resources are being used about as well here as anywhere, so there's no pull to enter or to leave."]
+      profit:["What an economic profit means","This beats every alternative use of the owner's resources: they're earning more here than they could anywhere else. Positive economic profit is a green light to stay and expand, and a magnet for new competitors, whose entry slowly competes the extra profit away."],
+      loss:["What an economic loss means","It does not mean the business is bleeding cash, on the books it can look quite profitable. It means the owner's time, money, and assets would earn more in their next-best use. The accounting profit is real, but it's smaller than what they gave up to get it. If nothing changes, the rational move is to exit and put those resources where they pay more, and in a competitive market, that exit is exactly what pulls economic profit back up toward zero."],
+      normal:["What normal profit means","Zero economic profit is the long-run resting point. The owner earns exactly their opportunity cost, no better, no worse than the next-best option. It isn't failure: it's the signal that resources are being used about as well here as anywhere, so there's no pull to enter or to leave."]
     }[kind];
     $('explainH').textContent=explain[0]; $('explainP').textContent=explain[1];
     renderResources(idx);
@@ -737,30 +737,30 @@
     { q:"Maya's truck shows a <b>$45,000 accounting profit</b> but a <b>\u2212$9,000 economic profit</b>. That means…",
       opts:["The bookkeeping is wrong.",
             "The truck is bleeding cash.",
-            "She makes money on paper, but she could earn more in her next-best option — her old job.",
+            "She makes money on paper, but she could earn more in her next-best option, her old job.",
             "That can't actually happen."],
-      a:2, exp:"Accounting profit ignores implicit costs. Once you count the salary she gave up, a paper profit is still an economic loss — a signal she'd do better elsewhere."},
+      a:2, exp:"Accounting profit ignores implicit costs. Once you count the salary she gave up, a paper profit is still an economic loss, a signal she'd do better elsewhere."},
     { q:"Across many small farms like Sam's, economic profit is negative. In a competitive market, what tends to happen over time?",
       opts:["More farmers pile in.",
             "Some exit or shift the land to better uses, nudging economic profit back toward zero.",
             "Nothing changes.",
             "Crop prices keep falling forever."],
-      a:1, exp:"Losses push resources toward better uses — renting the land out, taking the off-farm job. As some exit, the survivors' economic profit climbs back toward zero."},
+      a:1, exp:"Losses push resources toward better uses, renting the land out, taking the off-farm job. As some exit, the survivors' economic profit climbs back toward zero."},
     { q:"Dr. Lee's accounting profit is $168,000 and her economic profit is \u2212$11,600. In general, which is <b>always</b> at least as large?",
       opts:["Economic profit \u2265 accounting profit.",
             "Accounting profit \u2265 economic profit.",
             "They are always exactly equal.",
             "It depends on revenue."],
-      a:1, exp:"Economic profit subtracts everything accounting profit does, plus the implicit costs. So accounting profit \u2265 economic profit — equal only when implicit costs are zero."},
+      a:1, exp:"Economic profit subtracts everything accounting profit does, plus the implicit costs. So accounting profit \u2265 economic profit, equal only when implicit costs are zero."},
     { q:"Jordan's café earns a <b>positive</b> economic profit of $20,750. What does that tell us?",
-      opts:["She earns more than her resources could earn anywhere else — a signal to stay, and one that attracts new competitors.",
+      opts:["She earns more than her resources could earn anywhere else, a signal to stay, and one that attracts new competitors.",
             "She's losing money and should close.",
             "She earns exactly what her resources could earn elsewhere.",
             "Her accounting profit must be negative."],
       a:0, exp:"Positive economic profit means the café beats every alternative. In a competitive market it lures entry, which slowly competes the extra profit away."},
-    { q:"Priya's economic profit is about <b>$0</b> — \u201cnormal profit.\u201d That means she is…",
+    { q:"Priya's economic profit is about <b>$0</b>, \u201cnormal profit.\u201d That means she is…",
       opts:["Losing money.",
-            "Earning exactly what her time, space, and money could earn elsewhere — indifferent between continuing and stopping.",
+            "Earning exactly what her time, space, and money could earn elsewhere, indifferent between continuing and stopping.",
             "Earning more than any alternative.",
             "About to go under."],
       a:1, exp:"Zero economic profit is the long-run resting point: every cost is covered, including opportunity cost, with nothing extra and nothing missing."}
@@ -792,23 +792,23 @@
   const SRES=[
     { items:[ {res:"Your time & skill", use:"the $52,000 office job you left", amt:52000},
               {res:"Your $40,000 in savings", use:"a market index fund (5%)", amt:2000} ],
-      note:"Take the office job and park the $40,000 in a fund and you'd clear <b>$54,000</b> — no truck required. The truck nets <b>$45,000</b>. Maya's time and savings are worth about <b>$9,000 more</b> deployed that way, which is the quiet pull that sends people with her skills back to salaried work." },
-    { items:[ {res:"Your 150 acres", use:"a solar lease ($40,000) — beats the ~$27,000 a neighbor would pay", amt:40000},
+      note:"Take the office job and park the $40,000 in a fund and you'd clear <b>$54,000</b>, no truck required. The truck nets <b>$45,000</b>. Maya's time and savings are worth about <b>$9,000 more</b> deployed that way, which is the quiet pull that sends people with her skills back to salaried work." },
+    { items:[ {res:"Your 150 acres", use:"a solar lease ($40,000): beats the ~$27,000 a neighbor would pay", amt:40000},
               {res:"Your time & skill", use:"the county extension job", amt:48000},
               {res:"Your equipment", use:"rented out to neighbors in season", amt:9000},
               {res:"Your $30,000", use:"a bond fund (6%)", amt:1800} ],
-      note:"Here's the catch: the land has <b>more than one</b> next-best use. A neighbor would rent it for ~$27,000, but a solar developer offers <b>$40,000</b> — so <i>that's</i> the real opportunity cost, the best forgone option. Add the extension job, equipment rental, and bond interest and walking away is worth <b>$98,800</b>. Farming nets <b>$59,000</b> — an economic loss of about <b>$39,800</b>. The gap is why land near transmission lines quietly flips to solar, and labor heads off-farm." },
+      note:"Here's the catch: the land has <b>more than one</b> next-best use. A neighbor would rent it for ~$27,000, but a solar developer offers <b>$40,000</b>, so <i>that's</i> the real opportunity cost, the best forgone option. Add the extension job, equipment rental, and bond interest and walking away is worth <b>$98,800</b>. Farming nets <b>$59,000</b>, an economic loss of about <b>$39,800</b>. The gap is why land near transmission lines quietly flips to solar, and labor heads off-farm." },
     { items:[ {res:"Your building", use:"leased to another practice", amt:36000},
               {res:"Your time & skill", use:"the group-practice job", amt:140000},
               {res:"Your $90,000 in equipment", use:"the market (4%)", amt:3600} ],
-      note:"Lease the building and rejoin a group practice: <b>$179,600</b>. Solo, she nets <b>$168,000</b>. Her building and clinical hours are worth <b>$11,600 more</b> elsewhere — the steady pressure behind solo practices merging into groups." },
+      note:"Lease the building and rejoin a group practice: <b>$179,600</b>. Solo, she nets <b>$168,000</b>. Her building and clinical hours are worth <b>$11,600 more</b> elsewhere: the steady pressure behind solo practices merging into groups." },
     { items:[ {res:"Your time & skill", use:"a $40,000 manager job", amt:40000},
               {res:"Your $25,000", use:"an index fund (5%)", amt:1250} ],
-      note:"At their best alternative — a manager job plus an index fund — Jordan's time and money would earn <b>$41,250</b>. The café earns <b>$62,000</b>. This is genuinely the best place for her resources right now, which is exactly the signal that pulls new cafés into the neighborhood." },
+      note:"At their best alternative, a manager job plus an index fund, Jordan's time and money would earn <b>$41,250</b>. The café earns <b>$62,000</b>. This is genuinely the best place for her resources right now, which is exactly the signal that pulls new cafés into the neighborhood." },
     { items:[ {res:"Your spare room", use:"rented out ($700/mo)", amt:8400},
               {res:"Your evenings", use:"$18,000 of freelance work", amt:18000},
               {res:"Your $6,000", use:"the market (5%)", amt:300} ],
-      note:"Renting the room, freelancing in the evenings, and investing the $6,000 would earn <b>$26,700</b>. The candles earn <b>$27,000</b> — a near tie. Priya's room, evenings, and savings make about the same either way, so nothing pulls them elsewhere." }
+      note:"Renting the room, freelancing in the evenings, and investing the $6,000 would earn <b>$26,700</b>. The candles earn <b>$27,000</b>, a near tie. Priya's room, evenings, and savings make about the same either way, so nothing pulls them elsewhere." }
   ];
   function renderResources(i){
     const Q=SRES[i], t=truth(SCEN[i]), econ=t.econ;
