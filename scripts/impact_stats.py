@@ -1,21 +1,24 @@
 #!/usr/bin/env python3
 """Weekly impact stats for drtremendous.netlify.app/impact.
 
-Pulls daily counts per path from GoatCounter (jtreme.goatcounter.com), sorts them
+Pulls new pageviews from GoatCounter's CSV export (needs a token with the
+Export permission), counts them per day and path (jtreme.goatcounter.com), sorts them
 into groups (Dr. Tremendous tools, homepage card clicks, ABM Drop, job board),
 counts open job board listings, and writes impact/data.json.
 
 Needs the GOATCOUNTER_TOKEN environment variable (a read-only API token).
 Runs from .github/workflows/impact-stats.yml every Monday morning.
 """
+import csv
 import datetime as dt
+import gzip
+import io
 import html
 import json
 import os
 import re
 import sys
 import time
-import urllib.parse
 import urllib.request
 import http.client
 
@@ -28,70 +31,50 @@ JOBS_URL = "https://jtreme.github.io/abm-news/internships/"
 TABS = {"internships": "Internships", "jobs": "Full-time jobs", "scholarships": "Scholarships & programs", "clubs": "Clubs & teams"}
 
 
-class Dropped(Exception):
-    """GoatCounter closed the connection; the query was too heavy."""
-
-
-def api(path, params, tries=3):
+def api(method, path, body=None, raw=False):
     token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     if not token:
         sys.exit("GOATCOUNTER_TOKEN is not set")
-    q = urllib.parse.urlencode(params, doseq=True)
-    req = urllib.request.Request(f"{SITE}/api/v0/{path}?{q}", headers={
-        "Authorization": f"Bearer {token}", "Accept": "application/json"})
-    for attempt in range(tries):
+    data = json.dumps(body).encode() if body is not None else None
+    req = urllib.request.Request(f"{SITE}/api/v0/{path}", data=data, method=method, headers={
+        "Authorization": f"Bearer {token}", "Content-Type": "application/json", "Accept": "application/json"})
+    for attempt in range(5):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return json.load(r)
+            with urllib.request.urlopen(req, timeout=120) as r:
+                payload = r.read()
+                return r.status, (payload if raw else (json.loads(payload) if payload else {}))
         except urllib.error.HTTPError as e:
             if e.code == 429:
-                time.sleep(2 + attempt * 2)
+                time.sleep(5 + attempt * 5)
                 continue
-            body = e.read().decode("utf-8", "replace")[:500]
-            sys.exit(f"GoatCounter said {e.code} for {path}: {body}")
+            msg = e.read().decode("utf-8", "replace")[:500]
+            sys.exit(f"GoatCounter said {e.code} for {method} {path}: {msg}")
         except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as e:
-            print(f"  dropped ({e.__class__.__name__}), waiting and retrying")
-            time.sleep(4 + attempt * 4)
-            continue
-    raise Dropped(path)
+            print(f"  connection problem ({e.__class__.__name__}), retrying")
+            time.sleep(5 + attempt * 5)
+    sys.exit(f"GoatCounter did not answer {method} {path}")
 
 
-def fetch_window(start, end):
-    """Every path with daily counts from start through end (inclusive).
-    If GoatCounter drops a heavy query, split the range in half and try again."""
-    hits, seen = [], []
-    try:
-        while True:
-            params = {"start": start.isoformat() + "T00:00:00Z",
-                      "end": (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
-                      "limit": 25, "group": "day"}
-            if seen:
-                params["exclude_paths"] = seen
-            d = api("stats/hits", params, tries=2 if start < end else 4)
-            batch = d.get("hits") or []
-            hits += batch
-            seen += [str(h["path_id"]) for h in batch]
-            if not d.get("more") or not batch:
-                return hits
-            time.sleep(0.5)
-    except Dropped:
-        if start >= end:
-            raise RuntimeError(f"GoatCounter would not answer even for one day ({start})")
-        mid = start + dt.timedelta(days=(end - start).days // 2)
-        print(f"  splitting {start}..{end}")
-        return fetch_window(start, mid) + fetch_window(mid + dt.timedelta(days=1), end)
-
-
-def fetch_hits(start, end):
-    """Query a week at a time; long ranges are too heavy for GoatCounter."""
-    out, a = [], start
-    while a <= end:
-        b = min(end, a + dt.timedelta(days=6))
-        out += fetch_window(a, b)
-        print(f"fetched {a}..{b}: {len(out)} rows so far")
-        a = b + dt.timedelta(days=1)
-        time.sleep(0.5)
-    return out
+def export_hits(start_from_hit_id):
+    """Ask GoatCounter for a CSV export of every pageview after the given hit id.
+    One export per run; GoatCounter allows one an hour."""
+    _, ex = api("POST", "export", {"format": "csv", "start_from_hit_id": start_from_hit_id})
+    eid = ex["id"]
+    for _ in range(60):
+        time.sleep(10)
+        _, ex = api("GET", f"export/{eid}")
+        if ex.get("error"):
+            sys.exit(f"GoatCounter export failed: {ex['error']}")
+        if ex.get("finished_at"):
+            break
+    else:
+        sys.exit("GoatCounter export did not finish in 10 minutes")
+    status, blob = api("GET", f"export/{eid}/download", raw=True)
+    if blob[:2] == b"\x1f\x8b":
+        blob = gzip.decompress(blob)
+    rows = list(csv.DictReader(io.StringIO(blob.decode("utf-8", "replace"))))
+    print(f"export {eid}: {len(rows)} rows, last hit id {ex.get('last_hit_id')}")
+    return rows, ex.get("last_hit_id") or start_from_hit_id
 
 
 def card_titles():
@@ -180,19 +163,33 @@ def main():
         except Exception:
             old = {}
 
-    # Keep what earlier runs saved and refetch only the last four weeks.
+    # Carry forward everything earlier runs counted, then add the new pageviews.
     series = {}
-    fetch_from = START
-    if old.get("days") and old.get("series"):
-        fetch_from = max(START, end - dt.timedelta(days=27))
-        oi = {d: i for i, d in enumerate(old["days"])}
-        for sid, s0 in old["series"].items():
-            s = series.setdefault(sid, {"group": s0["group"], "key": s0["key"], "label": s0["label"], "daily": [0] * len(days)})
-            for d, i in index.items():
-                if d < fetch_from.isoformat() and d in oi:
-                    s["daily"][i] = s0["daily"][oi[d]]
-    fresh = set()
-    for h in fetch_hits(fetch_from, end):
+    oi = {d: i for i, d in enumerate(old.get("days", []))}
+    for sid, s0 in (old.get("series") or {}).items():
+        s = series.setdefault(sid, {"group": s0["group"], "key": s0["key"], "label": s0["label"], "daily": [0] * len(days)})
+        for d, i in index.items():
+            if d in oi:
+                s["daily"][i] = s0["daily"][oi[d]]
+
+    rows, last_id = export_hits(int(old.get("last_hit_id") or 0))
+    cols = list(rows[0].keys()) if rows else []
+    def col(name):  # header names vary a little between export versions ("2,Path", "2Path", "Path")
+        for c in cols:
+            if c.replace(" ", "").lower().endswith(name):
+                return c
+        return name
+    P, T, E, B, D = col("path"), col("title"), col("event"), col("bot"), col("date")
+    added = 0
+    for r in rows:
+        if str(r.get(B, "0")).strip() not in ("", "0"):
+            continue
+        day = (r.get(D) or "")[:10]
+        i = index.get(day)
+        if i is None:
+            continue
+        h = {"path": r.get(P) or "", "title": r.get(T) or "",
+             "event": str(r.get(E, "")).lower() in ("true", "1", "t")}
         c = classify(h, pages, clicks)
         if not c:
             continue
@@ -200,21 +197,8 @@ def main():
         sid = f"{group}:{key}"
         s = series.setdefault(sid, {"group": group, "key": key, "label": label, "daily": [0] * len(days)})
         s["label"] = label
-        if sid not in fresh:  # clear the refetched days once, then add every path that maps here
-            fresh.add(sid)
-            for d, i in index.items():
-                if d >= fetch_from.isoformat():
-                    s["daily"][i] = 0
-        for st in h.get("stats") or []:
-            i = index.get(st.get("day"))
-            if i is not None:
-                s["daily"][i] += int(st.get("daily") or 0)
-
-    for sid, s in series.items():
-        if sid not in fresh:
-            for d, i in index.items():
-                if d >= fetch_from.isoformat():
-                    s["daily"][i] = 0
+        s["daily"][i] += 1
+        added += 1
 
     listings = [x for x in old.get("listings", []) if x.get("date") != today.isoformat()]
     n = count_listings()
@@ -227,11 +211,12 @@ def main():
         "series": series,
         "listings": listings[-104:],
         "tools_on_site": ncards,
+        "last_hit_id": last_id,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
-    print(f"wrote {len(series)} series over {len(days)} days; listings={n}")
+    print(f"added {added} pageviews; {len(series)} series over {len(days)} days; listings={n}")
 
 
 if __name__ == "__main__":
