@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
 """Weekly impact stats for drtremendous.netlify.app/impact.
 
-Pulls new pageviews from GoatCounter's CSV export (needs a token with the
-Export permission), counts them per day and path (jtreme.goatcounter.com), sorts them
+Pulls hourly counts per path from GoatCounter's JSON export (needs a token
+with the Export permission), sums them per day and path (jtreme.goatcounter.com), sorts them
 into groups (Dr. Tremendous tools, homepage card clicks, ABM Drop, job board),
 counts open job board listings, and writes impact/data.json.
 
 Needs the GOATCOUNTER_TOKEN environment variable (a read-only API token).
 Runs from .github/workflows/impact-stats.yml every Monday morning.
 """
-import csv
 import datetime as dt
 import gzip
 import io
+import zipfile
 import html
 import json
 import os
@@ -55,13 +55,12 @@ def api(method, path, body=None, raw=False):
     sys.exit(f"GoatCounter did not answer {method} {path}")
 
 
-def export_hits(start_from_hit_id):
-    """Ask GoatCounter for a CSV export of every pageview after the given hit id.
-    One export per run; GoatCounter allows one an hour."""
-    body = {"format": "csv"}
-    if start_from_hit_id:  # a first export must leave this out; GoatCounter answers 404 for id 0
-        body["start_from_hit_id"] = start_from_hit_id
-    _, ex = api("POST", "export", body)
+def export_stats(start_day):
+    """Ask GoatCounter for a JSON export (hourly counts per path) from start_day on.
+    Raw pageview collection is off for this site, so the CSV export is empty;
+    the JSON export carries the same aggregate counts the dashboard uses.
+    GoatCounter allows one export an hour."""
+    _, ex = api("POST", "export", {"format": "json", "start_from_day": start_day.isoformat() + "T00:00:00Z"})
     eid = ex["id"]
     for _ in range(60):
         time.sleep(10)
@@ -72,12 +71,23 @@ def export_hits(start_from_hit_id):
             break
     else:
         sys.exit("GoatCounter export did not finish in 10 minutes")
-    status, blob = api("GET", f"export/{eid}/download", raw=True)
+    for _ in range(30):
+        status, blob = api("GET", f"export/{eid}/download", raw=True)
+        if status == 200 and blob:
+            break
+        time.sleep(10)
     if blob[:2] == b"\x1f\x8b":
         blob = gzip.decompress(blob)
-    rows = list(csv.DictReader(io.StringIO(blob.decode("utf-8", "replace"))))
-    print(f"export {eid}: {len(rows)} rows, last hit id {ex.get('last_hit_id')}")
-    return rows, ex.get("last_hit_id") or start_from_hit_id
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    names = {n.rsplit("/", 1)[-1]: n for n in z.namelist()}
+    def jsonl(name):
+        if name not in names:
+            return []
+        return [json.loads(l) for l in z.read(names[name]).decode("utf-8").splitlines() if l.strip()]
+    paths = {p["id"]: p for p in jsonl("paths.jsonl")}
+    stats = jsonl("hit_stats.jsonl")
+    print(f"export {eid}: {len(paths)} paths, {len(stats)} hourly rows")
+    return paths, stats
 
 
 def card_titles():
@@ -108,6 +118,8 @@ def norm_tool(path):
 
 def classify(h, pages, clicks):
     path, event = h["path"], h.get("event", False)
+    if path.startswith("/" + HOST):
+        path = path[1:]
     if path.startswith(HOST + "/click/"):
         slug = path.split("/click/", 1)[1]
         return "click", slug, clicks.get(slug, slug)
@@ -166,42 +178,38 @@ def main():
         except Exception:
             old = {}
 
-    # Carry forward everything earlier runs counted, then add the new pageviews.
+    # Keep what earlier runs saved; refetch the last four weeks so late counts settle.
+    fetch_from = START
+    if old.get("series"):
+        fetch_from = max(START, end - dt.timedelta(days=27))
+    cut = fetch_from.isoformat()
     series = {}
     oi = {d: i for i, d in enumerate(old.get("days", []))}
     for sid, s0 in (old.get("series") or {}).items():
         s = series.setdefault(sid, {"group": s0["group"], "key": s0["key"], "label": s0["label"], "daily": [0] * len(days)})
         for d, i in index.items():
-            if d in oi:
+            if d < cut and d in oi:
                 s["daily"][i] = s0["daily"][oi[d]]
 
-    rows, last_id = export_hits(int(old.get("last_hit_id") or 0))
-    cols = list(rows[0].keys()) if rows else []
-    def col(name):  # header names vary a little between export versions ("2,Path", "2Path", "Path")
-        for c in cols:
-            if c.replace(" ", "").lower().endswith(name):
-                return c
-        return name
-    P, T, E, B, D = col("path"), col("title"), col("event"), col("bot"), col("date")
+    paths, stats = export_stats(fetch_from)
     added = 0
-    for r in rows:
-        if str(r.get(B, "0")).strip() not in ("", "0"):
-            continue
-        day = (r.get(D) or "")[:10]
+    for row in stats:
+        day = (row.get("hour") or "")[:10]
         i = index.get(day)
-        if i is None:
+        if i is None or day < cut:
             continue
-        h = {"path": r.get(P) or "", "title": r.get(T) or "",
-             "event": str(r.get(E, "")).lower() in ("true", "1", "t")}
-        c = classify(h, pages, clicks)
+        p = paths.get(row.get("path_id"))
+        if not p:
+            continue
+        c = classify({"path": p.get("path", ""), "title": p.get("title", ""), "event": bool(p.get("event"))}, pages, clicks)
         if not c:
             continue
         group, key, label = c
         sid = f"{group}:{key}"
         s = series.setdefault(sid, {"group": group, "key": key, "label": label, "daily": [0] * len(days)})
         s["label"] = label
-        s["daily"][i] += 1
-        added += 1
+        s["daily"][i] += int(row.get("count") or 0)
+        added += int(row.get("count") or 0)
 
     listings = [x for x in old.get("listings", []) if x.get("date") != today.isoformat()]
     n = count_listings()
@@ -214,12 +222,11 @@ def main():
         "series": series,
         "listings": listings[-104:],
         "tools_on_site": ncards,
-        "last_hit_id": last_id,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, separators=(",", ":"))
-    print(f"added {added} pageviews; {len(series)} series over {len(days)} days; listings={n}")
+    print(f"counted {added} pageviews since {cut}; {len(series)} series over {len(days)} days; listings={n}")
 
 
 if __name__ == "__main__":
