@@ -58,7 +58,10 @@ def api(method, path, body=None, raw=False):
 def export_hits(start_from_hit_id):
     """Ask GoatCounter for a CSV export of every pageview after the given hit id.
     One export per run; GoatCounter allows one an hour."""
-    _, ex = api("POST", "export", {"format": "csv", "start_from_hit_id": start_from_hit_id})
+    body = {"format": "csv"}
+    if start_from_hit_id:  # a first export must leave this out; GoatCounter answers 404 for id 0
+        body["start_from_hit_id"] = start_from_hit_id
+    _, ex = api("POST", "export", body)
     eid = ex["id"]
     for _ in range(60):
         time.sleep(10)
