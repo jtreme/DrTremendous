@@ -486,6 +486,11 @@
   .footer-col a { font-size: 15px; }
   .footer-colophon { font-size: 14px; }
   @media (max-width: 900px) { .hero-byline { font-size: 14px; line-height: 1.5; padding: 0 8px; } }
+  /* --- byline as a signature --- */
+  .hero-byline { margin: 30px auto 34px; text-align: center; letter-spacing: 0; }
+  .byline-name { font-family: 'Fraunces', serif; font-weight: 600; font-size: 24px; line-height: 1.2; color: var(--navy); letter-spacing: -0.005em; font-variation-settings: "SOFT" 28; margin-bottom: 8px; }
+  .byline-title { font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; color: var(--navy-soft); font-weight: 400; }
+  @media (max-width: 900px) { .hero-byline { margin: 24px auto 26px; padding: 0 8px; } .byline-name { font-size: 21px; } .byline-title { font-size: 13.5px; } }
 </style>
 </head>
 <body>
@@ -512,7 +517,11 @@
       Interactive simulations, games, tutors, and tools<br>
       built for the way undergraduates <span class="gold-word">actually</span> learn.
     </p>
-    <p class="hero-byline"><b>Julianne Treme</b> · Teaching Professor &amp; Director of Undergraduate Programs<br>Agricultural and Resource Economics · NC State University</p>
+    <div class="hero-byline">
+      <div class="byline-name">Julianne Treme</div>
+      <div class="byline-title">Teaching Professor &amp; Director of Undergraduate Programs</div>
+      <div class="byline-title">Agricultural and Resource Economics · NC State University</div>
+    </div>
     <div class="hero-cta">
       <a href="#collection" class="btn-primary">Browse the Collection</a>
       <a href="about.html" class="btn-secondary">About Dr. Tremendous</a>
