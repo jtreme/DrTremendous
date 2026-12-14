@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Impact · Dr.Tremendous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,700;0,9..144,900;1,9..144,400&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#f9f2e2; --cream-warm:#f1e6cf; --paper:#fffaf0; --navy:#141b34; --navy-soft:#2a3354; --navy-mute:#4a5274;
+    --gold:#d8a249; --gold-deep:#855f13; --rule:rgba(20,27,52,.12); --up:#2f6b3a; --down:#9a3324;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:var(--cream); color:var(--navy); font-family:'Inter',system-ui,sans-serif; -webkit-font-smoothing:antialiased; }
+  .wrap { max-width:1200px; margin:0 auto; padding:0 40px; }
+  .mono { font-family:'Space Mono',ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+
+  header { padding:34px 0 26px; display:flex; align-items:flex-end; justify-content:space-between; gap:24px; flex-wrap:wrap; }
+  .brand { display:flex; align-items:center; gap:16px; }
+  .brand img { height:78px; }
+  .brand .eyebrow { font-size:13px; font-weight:700; color:var(--gold-deep); margin-bottom:6px; }
+  h1 { font-family:'Fraunces',serif; font-weight:900; font-size:52px; line-height:1; letter-spacing:-.02em; }
+  h1 em { font-style:italic; font-weight:400; color:var(--gold); }
+  .meta { font-size:14px; color:var(--navy-mute); margin-top:8px; }
+  .range { display:flex; gap:6px; background:var(--cream-warm); padding:5px; border-radius:999px; }
+  .range button { font:700 13px 'Space Mono',monospace; letter-spacing:.06em; text-transform:uppercase; border:0; background:none; color:var(--navy-mute); padding:10px 16px; border-radius:999px; cursor:pointer; }
+  .range button.on { background:var(--navy); color:var(--cream); }
+  .range button:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+
+  .band { background:var(--navy); color:var(--cream); border-radius:4px; padding:30px 30px 26px; position:relative; overflow:hidden; }
+  .band::after { content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(216,162,73,.18), transparent 70%); pointer-events:none; }
+  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; z-index:1; }
+  .kpi { padding:4px 22px 0; border-left:1px solid rgba(249,242,226,.14); }
+  .kpi:first-child { border-left:0; padding-left:0; }
+  .kpi .lbl { font-size:12.5px; font-weight:700; color:#e9cf9d; min-height:34px; }
+  .kpi .num { font-family:'Fraunces',serif; font-weight:700; font-size:50px; line-height:1; margin:8px 0 10px; letter-spacing:-.02em; }
+  .kpi .delta { font-size:13px; font-weight:600; color:rgba(249,242,226,.75); min-height:18px; }
+  .kpi .delta b { font-weight:700; }
+  .kpi .delta .up { color:#9fd5a6; } .kpi .delta .down { color:#f2a99a; }
+  .kpi svg { display:block; margin-top:12px; width:100%; height:38px; overflow:visible; }
+
+  section { margin-top:58px; }
+  .sh { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; border-bottom:2px solid var(--navy); padding-bottom:12px; margin-bottom:22px; flex-wrap:wrap; }
+  .sh .eyebrow { font-size:13px; font-weight:700; color:var(--gold-deep); margin-bottom:6px; }
+  h2 { font-family:'Fraunces',serif; font-weight:700; font-size:34px; letter-spacing:-.015em; line-height:1.05; }
+  h2 em { font-style:italic; font-weight:400; color:var(--gold-deep); }
+  .note { font-size:13.5px; color:var(--navy-mute); max-width:460px; line-height:1.5; }
+
+  .rank { display:grid; gap:13px; }
+  .row { display:grid; grid-template-columns:34px minmax(150px,280px) 1fr 70px; align-items:center; gap:14px; }
+  .row .pos { font-family:'Fraunces',serif; font-style:italic; font-size:22px; color:var(--gold-deep); text-align:right; }
+  .row .name { font-weight:600; font-size:15.5px; line-height:1.25; }
+  .row .name small { display:block; font:700 10.5px 'Space Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--navy-mute); margin-top:3px; }
+  .track { height:14px; background:var(--cream-warm); border-radius:4px; overflow:hidden; }
+  .fill { height:100%; background:var(--gold); border-radius:0 4px 4px 0; transition:width .6s cubic-bezier(.2,.7,.2,1); }
+  .fill.navy { background:var(--navy-soft); }
+  .row .val { font-family:'Fraunces',serif; font-weight:700; font-size:20px; text-align:right; }
+
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:28px; }
+  .grid4 { display:grid; grid-template-columns:repeat(2,1fr); gap:22px; }
+  .card { background:var(--paper); border-radius:4px; padding:22px 24px 20px; box-shadow:inset 0 0 0 1px var(--rule); }
+  .card h3 { font-family:'Fraunces',serif; font-size:21px; font-weight:700; }
+  .card .sub { font-size:13px; color:var(--navy-mute); margin:3px 0 14px; }
+  .bars { width:100%; height:170px; display:block; }
+  .bars text { font:600 11px 'Inter',sans-serif; fill:var(--navy-mute); }
+  .bars .grid line { stroke:var(--rule); }
+  .bars rect.b { fill:var(--navy-soft); }
+  .bars rect.b.last { fill:var(--gold); }
+  .bars rect.hit { fill:transparent; cursor:default; }
+  .bars rect.hit:hover + rect, .bars g.col:hover rect.b { opacity:.8; }
+
+  table { width:100%; border-collapse:collapse; font-size:15px; }
+  th { text-align:right; font:700 12px 'Space Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--gold-deep); padding:0 12px 10px; border-bottom:1px solid var(--rule); }
+  th:first-child, td:first-child { text-align:left; padding-left:0; }
+  td { text-align:right; padding:12px; border-bottom:1px solid var(--rule); font-variant-numeric:tabular-nums; }
+  td:first-child { font-family:'Fraunces',serif; font-weight:700; font-size:17px; }
+  tr.cur td { background:rgba(216,162,73,.10); }
+
+  .list { list-style:none; }
+  .list li { display:flex; justify-content:space-between; gap:14px; padding:10px 0; border-bottom:1px solid var(--rule); font-size:14.5px; }
+  .list li b { font-family:'Fraunces',serif; font-size:17px; }
+  .lede { font-family:'Fraunces',serif; font-size:23px; line-height:1.45; margin:26px 0 0; max-width:980px; }
+  .lede b { font-weight:700; } .lede em { color:var(--gold-deep); }
+  .empty { padding:60px 0; text-align:center; }
+  .empty p { font-size:17px; color:var(--navy-mute); max-width:560px; margin:14px auto 0; line-height:1.6; }
+  footer { margin:70px 0 50px; padding-top:18px; border-top:1px solid var(--rule); font-size:13px; color:var(--navy-mute); line-height:1.6; display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; }
+  footer a { color:var(--navy); }
+
+  #tip { position:fixed; pointer-events:none; background:var(--navy); color:var(--cream); font-size:13px; padding:8px 11px; border-radius:3px; box-shadow:0 6px 18px rgba(20,27,52,.25); opacity:0; transition:opacity .12s; z-index:10; white-space:nowrap; }
+  #tip b { font-family:'Fraunces',serif; font-size:16px; }
+
+  @media (max-width:980px) {
+    .kpis { grid-template-columns:repeat(2,1fr); row-gap:26px; }
+    .kpi { border-left:0; padding-left:0; }
+    .grid2, .grid4 { grid-template-columns:1fr; }
+  }
+  @media (max-width:600px) {
+    .wrap { padding:0 18px; }
+    h1 { font-size:38px; } .brand img { height:56px; }
+    .kpi .num { font-size:38px; }
+    .row { grid-template-columns:26px 1fr 54px; }
+    .row .track { grid-column:2 / 4; grid-row:2; }
+    td, th { padding-left:6px; padding-right:6px; font-size:13px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <img src="../trex.png" alt="">
+      <div>
+        <div class="eyebrow mono">Dr.Tremendous · ABM Drop · Job Board</div>
+        <h1>The weekly <em>impact</em> report.</h1>
+        <div class="meta" id="meta">Loading…</div>
+      </div>
+    </div>
+    <div class="range" role="group" aria-label="Time range">
+      <button data-r="7" class="on">This week</button>
+      <button data-r="30">30 days</button>
+      <button data-r="all">All time</button>
+    </div>
+  </header>
+
+  <div id="app"></div>
+
+  <footer>
+    <div>Counts come from GoatCounter: no cookies and no personal data. A view is one page load; a click is one tap on a homepage card or an Apply link.<br>Tools hosted on other sites are ranked by homepage clicks, since their own pages aren't counted here.</div>
+    <div>Refreshes every Monday morning.</div>
+  </footer>
+</div>
+<div id="tip"></div>
+
+<script>
+(function(){
+  var D, range = '7';
+  var fmt = function(n){ return (n||0).toLocaleString('en-US'); };
+  var sum = function(a){ var t=0; for (var i=0;i<a.length;i++) t+=a[i]; return t; };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); };
+  var MON = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  var dlabel = function(iso){ var p=iso.split('-'); return MON[+p[1]-1]+' '+(+p[2]); };
+
+  fetch('data.json', {cache:'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
+    .then(function(d){ D = d; draw(); }).catch(function(){ D = null; draw(); });
+
+  document.querySelectorAll('.range button').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.querySelectorAll('.range button').forEach(function(x){ x.classList.remove('on'); });
+      b.classList.add('on'); range = b.dataset.r; draw();
+    });
+  });
+
+  // ---- helpers over the data ----
+  function groupSeries(g){ return Object.keys(D.series).map(function(k){ return D.series[k]; }).filter(function(s){ return s.group === g; }); }
+  function total(daily, a, b){ var t=0; for (var i=Math.max(0,a); i<b; i++) t += daily[i]||0; return t; }
+  function groupDaily(g){ var n=D.days.length, out=new Array(n).fill(0); groupSeries(g).forEach(function(s){ for (var i=0;i<n;i++) out[i]+=s.daily[i]||0; }); return out; }
+  function windowIdx(){ var n=D.days.length; if (range==='all') return [0,n,null]; var w=+range; return [n-w, n, [n-2*w, n-w]]; }
+  function weekly(daily){ // 7-day buckets ending on the last day
+    var n=daily.length, out=[];
+    for (var end=n; end>0; end-=7){ var st=Math.max(0,end-7); out.unshift({v: total(daily, st, end), label: dlabel(D.days[st]) + '–' + dlabel(D.days[end-1]), end: D.days[end-1]}); }
+    return out;
+  }
+
+  function draw(){
+    var app = document.getElementById('app');
+    var has = D && D.series && Object.keys(D.series).length && D.days && D.days.length;
+    if (!has) {
+      document.getElementById('meta').textContent = 'Waiting for the first weekly update.';
+      app.innerHTML = '<div class="empty"><h2>First numbers arrive <em>Monday.</em></h2><p>The weekly update needs a read-only GoatCounter key saved in GitHub. Once it runs, this page fills in with tool views, homepage clicks, ABM Drop readers, and job board activity.</p></div>';
+      return;
+    }
+    var n = D.days.length, w = windowIdx(), a=w[0], b=w[1], prev=w[2];
+    var upd = new Date(D.updated+'T12:00:00');
+    document.getElementById('meta').textContent = 'Updated ' + upd.toLocaleDateString('en-US',{weekday:'long', month:'long', day:'numeric', year:'numeric'}) + ' · ' +
+      (range==='all' ? ('since ' + dlabel(D.days[0])) : (dlabel(D.days[Math.max(0,a)]) + '–' + dlabel(D.days[n-1])));
+
+    var M = {
+      tools: {label:'Tool views', d: groupDaily('tool')},
+      clicks:{label:'Homepage card clicks', d: groupDaily('click')},
+      drop:  {label:'ABM Drop reads', d: groupDaily('drop')},
+      apply: {label:'Job board apply clicks', d: groupDaily('jobs-apply')}
+    };
+    var L = D.listings || [];
+    var lastL = L.length ? L[L.length-1].count : null, prevL = L.length>1 ? L[L.length-2].count : null;
+
+    // ---- KPI band ----
+    var k = '<div class="band"><div class="kpis">';
+    Object.keys(M).forEach(function(key){
+      var m=M[key], cur=total(m.d,a,b), dl='';
+      if (prev){ var p=total(m.d,prev[0],prev[1]);
+        if (p>0){ var pc=Math.round((cur-p)/p*100); dl = '<span class="'+(pc>=0?'up':'down')+'"><b>'+(pc>=0?'▲ ':'▼ ')+Math.abs(pc)+'%</b></span> vs. prior '+(range==='7'?'week':'30 days'); }
+        else if (cur>0) dl = 'New this '+(range==='7'?'week':'period');
+      } else dl = 'Since '+dlabel(D.days[0]);
+      k += '<div class="kpi"><div class="lbl mono">'+m.label+'</div><div class="num">'+fmt(cur)+'</div><div class="delta">'+dl+'</div>'+spark(weekly(m.d).map(function(x){return x.v;}))+'</div>';
+    });
+    k += '<div class="kpi"><div class="lbl mono">Open listings on the job board</div><div class="num">'+(lastL==null?'–':fmt(lastL))+'</div><div class="delta">'+
+         (prevL!=null ? ((lastL-prevL>=0?'+':'')+(lastL-prevL)+' since last Monday') : 'Counted each Monday')+'</div>'+spark(L.map(function(x){return x.count;}))+'</div>';
+    k += '</div></div>';
+
+    // ---- most-used tools ----
+    var tools = {};
+    groupSeries('tool').forEach(function(s){ tools[s.label] = tools[s.label] || {v:0, via:'page'}; tools[s.label].v += total(s.daily,a,b); });
+    groupSeries('click').forEach(function(s){
+      var c = total(s.daily,a,b);
+      if (!tools[s.label]) tools[s.label] = {v:c, via:'click'};
+    });
+    var tl = Object.keys(tools).map(function(t){ return {name:t, v:tools[t].v, via:tools[t].via}; }).filter(function(x){return x.v>0;}).sort(function(x,y){return y.v-x.v;}).slice(0,12);
+    var max = tl.length ? tl[0].v : 1;
+    var r = '<section><div class="sh"><div><div class="eyebrow mono">Ranked</div><h2>Most-used teaching <em>tools.</em></h2></div><p class="note">Views of each tool page. Tools that live on other sites are counted by clicks on their homepage card.</p></div><div class="rank">';
+    if (!tl.length) r += '<p class="note">No tool activity in this window yet.</p>';
+    tl.forEach(function(x,i){
+      r += '<div class="row" data-tip="<b>'+fmt(x.v)+'</b> '+(x.via==='click'?'homepage clicks':'views')+'"><div class="pos">'+(i+1)+'</div><div class="name">'+esc(x.name)+(x.via==='click'?'<small>Hosted elsewhere · clicks</small>':'')+'</div><div class="track"><div class="fill'+(x.via==='click'?' navy':'')+'" style="width:'+Math.max(2,x.v/max*100)+'%"></div></div><div class="val">'+fmt(x.v)+'</div></div>';
+    });
+    r += '</div></section>';
+
+    // ---- week by week ----
+    var wk = '<section><div class="sh"><div><div class="eyebrow mono">Trend</div><h2>Week by <em>week.</em></h2></div><p class="note">Each bar is seven days. The gold bar is the most recent week. Every chart has its own scale.</p></div><div class="grid4">';
+    Object.keys(M).forEach(function(key){ wk += '<div class="card"><h3>'+M[key].label+'</h3><div class="sub">Per week</div>'+bars(weekly(M[key].d))+'</div>'; });
+    wk += '</div></section>';
+
+    // ---- month by month ----
+    var months = {}, order = [];
+    D.days.forEach(function(d,i){ var mk=d.slice(0,7); if(!months[mk]){ months[mk]={}; order.push(mk); Object.keys(M).forEach(function(key){ months[mk][key]=0; }); }
+      Object.keys(M).forEach(function(key){ months[mk][key]+=M[key].d[i]||0; }); });
+    var mt = '<section><div class="sh"><div><div class="eyebrow mono">Archive</div><h2>Month by <em>month.</em></h2></div><p class="note">The current month is partial and highlighted.</p></div><div class="card" style="overflow-x:auto"><table><thead><tr><th>Month</th>';
+    Object.keys(M).forEach(function(key){ mt += '<th>'+M[key].label+'</th>'; });
+    mt += '</tr></thead><tbody>';
+    order.slice().reverse().forEach(function(mk,i){ var p=mk.split('-');
+      mt += '<tr'+(i===0?' class="cur"':'')+'><td>'+MON[+p[1]-1]+' '+p[0]+'</td>';
+      Object.keys(M).forEach(function(key){ mt += '<td>'+fmt(months[mk][key])+'</td>'; }); mt += '</tr>'; });
+    mt += '</tbody></table></div></section>';
+
+    // ---- ABM Drop + job board ----
+    var issues = {};
+    groupSeries('drop').forEach(function(s){ var iss = s.key.split('/')[0]; issues[iss] = (issues[iss]||0) + total(s.daily,a,b); });
+    var il = Object.keys(issues).map(function(x){ return {name:'Issue '+x.replace('issue-',''), num:+x.replace('issue-',''), v:issues[x]}; }).filter(function(x){return x.v>0;}).sort(function(x,y){return y.num-x.num;});
+    var imax = Math.max.apply(null, il.map(function(x){return x.v;}).concat([1]));
+    var dr = '<div class="card"><h3>ABM Drop, by issue</h3><div class="sub">Reads of each issue and its stories</div><div class="rank">';
+    if (!il.length) dr += '<p class="note">No reads in this window.</p>';
+    il.forEach(function(x){ dr += '<div class="row" style="grid-template-columns:90px 1fr 60px" data-tip="<b>'+fmt(x.v)+'</b> reads"><div class="name">'+x.name+'</div><div class="track"><div class="fill" style="width:'+Math.max(2,x.v/imax*100)+'%"></div></div><div class="val">'+fmt(x.v)+'</div></div>'; });
+    dr += '</div>';
+    var stories = groupSeries('drop').filter(function(s){ return s.key.indexOf('/')>0; }).map(function(s){ return {name:s.label, v: total(s.daily,a,b)}; }).filter(function(x){return x.v>0;}).sort(function(x,y){return y.v-x.v;}).slice(0,5);
+    if (stories.length){ dr += '<h3 style="margin-top:22px;font-size:17px">Most-read stories</h3><ul class="list">'; stories.forEach(function(x){ dr += '<li><span>'+esc(x.name)+'</span><b>'+fmt(x.v)+'</b></li>'; }); dr += '</ul>'; }
+    dr += '</div>';
+
+    var tabs = groupSeries('jobs-apply').map(function(s){ return {name:s.label, v: total(s.daily,a,b)}; }).sort(function(x,y){return y.v-x.v;});
+    var tmax = Math.max.apply(null, tabs.map(function(x){return x.v;}).concat([1]));
+    var jb = '<div class="card"><h3>Job board, where students apply</h3><div class="sub">Clicks on Apply links, by section</div><div class="rank">';
+    if (!tabs.length) jb += '<p class="note">No apply clicks in this window.</p>';
+    tabs.forEach(function(x){ jb += '<div class="row" style="grid-template-columns:150px 1fr 60px" data-tip="<b>'+fmt(x.v)+'</b> apply clicks"><div class="name">'+esc(x.name)+'</div><div class="track"><div class="fill" style="width:'+Math.max(2,x.v/tmax*100)+'%"></div></div><div class="val">'+fmt(x.v)+'</div></div>'; });
+    jb += '</div>';
+    var top = groupSeries('jobs-listing').map(function(s){ return {name:s.label, v: total(s.daily,a,b)}; }).filter(function(x){return x.v>0;}).sort(function(x,y){return y.v-x.v;}).slice(0,6);
+    if (top.length){ jb += '<h3 style="margin-top:22px;font-size:17px">Most-clicked listings</h3><ul class="list">'; top.forEach(function(x){ jb += '<li><span>'+esc(x.name)+'</span><b>'+fmt(x.v)+'</b></li>'; }); jb += '</ul>'; }
+    jb += '</div>';
+    var two = '<section><div class="sh"><div><div class="eyebrow mono">Program</div><h2>The Drop &amp; the <em>job board.</em></h2></div></div><div class="grid2">'+dr+jb+'</div></section>';
+
+    var when = range==='7' ? 'This week' : range==='30' ? 'Over the last 30 days' : 'Since tracking began';
+    var tv = total(M.tools.d,a,b), dv = total(M.drop.d,a,b), av = total(M.apply.d,a,b);
+    var bestIssue = il.slice().sort(function(x,y){return y.v-x.v;})[0];
+    var lede = '<p class="lede">'+when+', students opened Dr.&nbsp;Tremendous tools <b>'+fmt(tv)+'</b> times'+
+      (tl.length ? ', led by <em>'+esc(tl[0].name)+'</em>' : '')+'. The ABM Drop was read <b>'+fmt(dv)+'</b> times'+
+      (bestIssue ? ' (most of all <em>'+bestIssue.name+'</em>)' : '')+', and students clicked Apply <b>'+fmt(av)+'</b> times on the job board.</p>';
+    app.innerHTML = k + lede + r + two + wk + mt;
+    bindTips();
+  }
+
+  function spark(vals){
+    if (!vals.length) return '';
+    var W=200, H=38, mx=Math.max.apply(null, vals.concat([1])), n=vals.length;
+    var pts = vals.map(function(v,i){ return [(n===1?W:i/(n-1)*W).toFixed(1), (H-2-(v/mx)*(H-6)).toFixed(1)]; });
+    var last = pts[pts.length-1];
+    return '<svg viewBox="0 0 '+W+' '+H+'" preserveAspectRatio="none" aria-hidden="true"><polyline points="'+pts.map(function(p){return p.join(',');}).join(' ')+'" fill="none" stroke="#d8a249" stroke-width="2" vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"/><circle cx="'+last[0]+'" cy="'+last[1]+'" r="3.5" fill="#f9f2e2"/></svg>';
+  }
+
+  function bars(wks){
+    var W=520, H=170, padL=34, padB=22, padT=8, n=wks.length, mx=Math.max.apply(null, wks.map(function(x){return x.v;}).concat([1]));
+    var step = nice(mx), top = Math.ceil(mx/step)*step || 1, gw=(W-padL)/n, bw=Math.min(36, gw-4);
+    var s = '<svg class="bars" viewBox="0 0 '+W+' '+H+'" role="img"><g class="grid">';
+    for (var t=0; t<=top; t+=step){ var y=H-padB-(t/top)*(H-padB-padT); s += '<line x1="'+padL+'" x2="'+W+'" y1="'+y+'" y2="'+y+'"/><text x="'+(padL-6)+'" y="'+(y+4)+'" text-anchor="end">'+fmt(t)+'</text>'; }
+    s += '</g>';
+    var every = Math.ceil(n/6);
+    wks.forEach(function(x,i){
+      var h=(x.v/top)*(H-padB-padT), cx=padL+gw*i+gw/2, y=H-padB-h;
+      s += '<g class="col" data-tip="'+x.label+': <b>'+fmt(x.v)+'</b>"><rect class="hit" x="'+(padL+gw*i)+'" y="0" width="'+gw+'" height="'+H+'"/>';
+      if (x.v>0) s += '<rect class="b'+(i===n-1?' last':'')+'" x="'+(cx-bw/2)+'" y="'+y+'" width="'+bw+'" height="'+h+'" rx="3"/>';
+      s += '</g>';
+      if (i%every===0 || i===n-1) s += '<text x="'+cx+'" y="'+(H-6)+'" text-anchor="middle">'+x.end.slice(5).replace('-','/')+'</text>';
+    });
+    return s + '</svg>';
+  }
+  function nice(mx){ var raw=mx/4, p=Math.pow(10, Math.floor(Math.log10(raw||1))), m=raw/p; return (m<=1?1:m<=2?2:m<=5?5:10)*p; }
+
+  function bindTips(){
+    var tip = document.getElementById('tip');
+    document.querySelectorAll('[data-tip]').forEach(function(el){
+      el.addEventListener('mousemove', function(e){ tip.innerHTML = el.getAttribute('data-tip'); tip.style.opacity=1;
+        var x=e.clientX+14, y=e.clientY-36; if (x+tip.offsetWidth>innerWidth-8) x=e.clientX-tip.offsetWidth-14; tip.style.left=x+'px'; tip.style.top=y+'px'; });
+      el.addEventListener('mouseleave', function(){ tip.style.opacity=0; });
+    });
+  }
+})();
+</script>
+</body>
+</html>
