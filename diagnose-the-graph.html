@@ -1,0 +1,2698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diagnose the Graph: Market Failures in Agriculture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#16283C; --cream:#F7F2E6; --paper:#FFFDF7; --line:#DED3BB;
+    --muted:#7A6E58; --driver:#A6402A; --truth:#B8860B; --cost:#5A7386; --policy:#2E6A4E;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--cream);color:var(--ink);
+    font-family:Inter,system-ui,-apple-system,sans-serif;font-size:16px;line-height:1.5}
+  header{display:flex;flex-wrap:wrap;gap:14px;align-items:baseline;justify-content:space-between;
+    padding:18px 26px 14px;border-bottom:1px solid var(--line)}
+  h1{font-family:Fraunces,Georgia,serif;font-size:26px;font-weight:700;margin:0;letter-spacing:-.01em}
+  .sub{color:var(--muted);font-size:14px;margin:2px 0 0}
+  .toggles{display:flex;gap:8px;flex-wrap:wrap}
+  body.focus nav{display:none}
+  body.focus main{grid-template-columns:minmax(0,1fr) 290px}
+  button{font-family:inherit;font-size:14px;cursor:pointer}
+  .tog{background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:7px 15px;color:var(--muted)}
+  .tog.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tog:focus-visible,.tab:focus-visible,.opt:focus-visible,.ghost:focus-visible{outline:3px solid var(--truth);outline-offset:2px}
+
+  main{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;gap:20px;padding:20px 26px 40px;align-items:start;max-width:1280px;margin:0 auto}
+  nav{display:flex;flex-direction:column;gap:6px;position:sticky;top:14px}
+  .tab{display:flex;align-items:center;gap:9px;text-align:left;background:transparent;border:1px solid transparent;
+    border-radius:9px;padding:9px 11px;color:var(--ink);font-weight:500}
+  .tab:hover{background:var(--paper)}
+  .tab.on{background:var(--paper);border-color:var(--line);font-weight:700;box-shadow:0 1px 0 rgba(22,40,60,.06)}
+  .tabnum{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);
+    border:1px solid var(--line);border-radius:5px;width:20px;height:20px;display:grid;place-items:center;flex:none}
+  .tab.on .tabnum{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+
+  .stage{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px 10px}
+  .stagehead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:6px}
+  h2{font-family:Fraunces,Georgia,serif;font-size:21px;margin:0;font-weight:700}
+  #context{color:var(--muted);font-size:14.5px;margin:0 0 10px;max-width:62ch}
+  #chart svg{width:100%;height:auto;display:block}
+  #taxview{display:flex;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+  #modes{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+  .tvbtn.mode{font-size:13.5px;padding:6px 14px}
+  .segrow{display:flex;gap:6px;margin:6px 0 2px}
+  .tvbtn{background:var(--cream);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-weight:600;color:var(--muted)}
+  .tvbtn.on{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+  .tvbtn.chip{padding:6px 12px;font-size:13px}
+  .chipsep{width:1px;background:var(--line);margin:2px 4px}
+  #lettercap{margin:6px 2px 4px;padding:10px 14px;background:var(--cream);border:1px solid var(--line);border-radius:10px;font-size:14.5px;line-height:1.45;min-height:22px}
+  #lettercap b{font-family:Georgia,serif;font-size:17px;margin-right:8px}
+  #lettercap .capval{font-family:'IBM Plex Mono',monospace;color:var(--driver);margin-right:10px}
+  #lettercap .capidle{color:var(--muted);font-size:13.5px}
+  #vtag{font-size:11px;font-weight:600;color:var(--muted);vertical-align:super;letter-spacing:.05em}
+  #dxcard{background:var(--cream);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin:0 0 12px}
+  #dxcard h4{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+  #dxcard ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55}
+  .ctl.pinned{opacity:.55}
+  .pinnote{color:var(--driver)}
+  .trythis{font-size:13px;color:var(--policy);font-weight:600;margin:10px 0 0;line-height:1.4}
+  .tabsec{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:10px 0 4px;font-weight:700}
+  .policynote{font-size:12.5px;color:var(--muted);margin-top:8px;border-top:1px dotted var(--line);padding-top:8px}
+  #key{display:flex;flex-wrap:wrap;gap:16px;padding:10px 2px 4px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);margin-top:6px}
+  #key i{display:inline-block;width:22px;height:0;border-top-width:3px;margin-right:7px;vertical-align:middle}
+  .k1 i{border-top:3px solid var(--driver)} .k2 i{border-top:3px solid var(--truth)}
+  .k3 i{border-top:3px dashed var(--cost)} .k4 i{border-top:3px dotted var(--policy)}
+  #key i.brk{width:11px;height:15px;border:3px solid var(--driver);border-right:none;vertical-align:-4px}
+
+  aside{display:flex;flex-direction:column;gap:14px;position:sticky;top:14px}
+  .panel{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .panel h3{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+  .ctl{margin-bottom:16px}
+  .ctl:last-child{margin-bottom:2px}
+  .ctl label{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:600;gap:10px}
+  .ctl output{font-family:'IBM Plex Mono',monospace;font-size:15px;color:var(--driver)}
+  input[type=range]{width:100%;margin:8px 0 4px;accent-color:var(--driver)}
+  .hint{font-size:12.5px;color:var(--muted);margin:0;line-height:1.35}
+  .stat{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:5px 0;border-bottom:1px dotted var(--line)}
+  .stat:last-child{border-bottom:none}
+  .stat b{font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .stat.swatch b{font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .stat.swatch em{font-style:normal;color:var(--muted);font-size:12.5px}
+  .hatch{display:inline-block;width:14px;height:11px;margin-right:7px;vertical-align:-1px;
+    background:repeating-linear-gradient(45deg,rgba(166,64,42,.5) 0 2px,rgba(166,64,42,.09) 2px 6px);border:1px solid rgba(166,64,42,.5)}
+  .fill{display:inline-block;width:14px;height:11px;margin-right:7px;vertical-align:-1px;border:1px solid rgba(22,40,60,.25)}
+  .fill.cs{background:rgba(22,40,60,.16)} .fill.ps{background:rgba(46,106,78,.22)} .fill.rev{background:rgba(184,134,11,.3)}
+  .fill.ext{background:repeating-linear-gradient(-45deg,rgba(122,62,143,.5) 0 2px,transparent 2px 7px)}
+  .fill.gift{background:repeating-linear-gradient(45deg,rgba(184,134,11,.5) 0 2px,transparent 2px 7px)}
+  .ledger{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+  .ledger h4{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 6px;font-weight:600}
+  .lrow{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
+  .lrow b{font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .lrow.net{border-top:1px solid var(--line);margin-top:3px;padding-top:6px;font-weight:700}
+  .lrow.net b{font-weight:700}
+  .lrow.gap b{color:var(--driver)}
+  .src{display:block;margin-top:8px;font-size:12px;color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .lnote p{font-size:13.5px;margin:0 0 8px;line-height:1.45}
+  .wtab{width:100%;border-collapse:collapse;margin:0 0 10px;font-size:13px}
+  .wtab th{text-align:left;font-weight:600;color:var(--muted);padding:3px 6px 3px 0;font-size:12px}
+  .wtab td{padding:3px 0 3px 6px;border-top:1px dotted var(--line);vertical-align:top}
+  .wtab td i{display:block;font-style:normal;font-family:Georgia,serif;font-size:12px;color:var(--muted)}
+  .wtab td b{font-family:'IBM Plex Mono',monospace;font-weight:500}
+  .wtab tr.net td{border-top:1px solid var(--ink)}
+  .wtab tr.net b{font-weight:700}
+  .lnote .gain{font-weight:600;color:var(--policy)}
+  .benchnote{display:block;margin-top:6px;font-size:12.5px;color:var(--driver);font-weight:600}
+  .lnote p.fine{color:var(--muted);font-size:12.5px;margin-bottom:0}
+  .tog:disabled{opacity:.4;cursor:not-allowed}
+  .hidden-note{font-size:13.5px;color:var(--muted);margin:0}
+  .rv{margin-bottom:12px}
+  .rv:last-child{margin-bottom:0}
+  .rv h4{font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 4px;font-weight:600}
+  .rv p{margin:0;font-size:14px}
+
+  .qwrap{grid-column:2 / -1}
+  #qcard{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+  .qhead{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);font-weight:600}
+  .qprompt{font-family:Fraunces,Georgia,serif;font-size:21px;line-height:1.35;margin:8px 0 16px;max-width:70ch}
+  .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .opt{display:flex;gap:10px;align-items:flex-start;text-align:left;background:var(--cream);border:1px solid var(--line);
+    border-radius:10px;padding:12px 14px;font-size:15px;color:var(--ink);line-height:1.35}
+  .opt:hover{border-color:var(--ink)}
+  .mark{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--muted);flex:none;padding-top:2px}
+  .opt.right{background:#EAF1EC;border-color:var(--policy);font-weight:600}
+  .opt.wrong{background:#F6E9E5;border-color:var(--driver)}
+  .opt.dim{opacity:.5}
+  .feedback{margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:15px;max-width:78ch}
+  .feedback p{margin:0 0 6px}
+  .verdict{font-weight:700}
+  .verdict.good{color:var(--policy)} .verdict.bad{color:var(--driver)}
+  .qnav{display:flex;gap:10px;margin-top:16px}
+  .ghost{background:transparent;border:1px solid var(--line);border-radius:9px;padding:9px 16px;color:var(--ink);font-weight:600}
+  .ghost:hover{border-color:var(--ink)}
+  .ghost.quiet{color:var(--muted);font-weight:500}
+  footer{padding:0 26px 30px;color:var(--muted);font-size:12.5px}
+  kbd{font-family:'IBM Plex Mono',monospace;font-size:11px;border:1px solid var(--line);border-radius:4px;padding:1px 5px;background:var(--paper)}
+
+  @media (max-width:1080px){
+    main{grid-template-columns:1fr}
+    nav{flex-direction:row;flex-wrap:wrap;position:static}
+    aside{position:static}
+    .qwrap{grid-column:1}
+  }
+  @media print{
+    .toggles,nav,#controls,.qnav,footer,#revealbox{display:none}
+    body{background:#fff}
+    main{grid-template-columns:1fr}
+    .stage,#qcard,.panel{border-color:#bbb;break-inside:avoid}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    .opt,.tab,.tog{transition:background .12s ease,border-color .12s ease}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <a href="./" style="display:block;font-size:13px;color:var(--muted);text-decoration:none;margin-bottom:4px">&larr; Dr.Tremendous</a>
+    <h1>Diagnose the Graph <span id="vtag">v50</span></h1>
+    <p class="sub">Market failures in agriculture. Slide the distortion, then slide the policy.</p>
+  </div>
+  <div class="toggles">
+    <button class="tog" id="t_blind">Labels: named</button>
+    <button class="tog" id="t_num">Numbers: shown</button>
+    <button class="tog" id="t_loss">Lost value: shaded</button>
+    <button class="tog" id="t_surp">Surplus: shaded</button>
+    <button class="tog" id="t_let">Letters: off</button>
+    <button class="tog" id="t_coach">Coach: on</button>
+    <button class="tog" id="t_menu">Menu: shown</button>
+  </div>
+</header>
+
+<main>
+  <nav id="tabs"></nav>
+
+  <section class="stage">
+    <div class="stagehead"><h2 id="fname"></h2></div>
+    <p id="context"></p>
+    <div id="taxview" style="display:none"></div>
+    <div id="chart"></div>
+    <div id="lettercap" style="display:none"></div>
+    <div id="key">
+      <span class="k1"><i></i>Curve the market follows</span>
+      <span class="k2"><i></i>Curve it should follow</span>
+      <span class="k3"><i></i>Cost or supply</span>
+      <span class="k4"><i></i>After the policy</span>
+      <span class="k5"><i class="brk"></i>Measured gap, with both ends numbered on the axis</span>
+    </div>
+  </section>
+
+  <aside>
+    <div class="panel"><h3>Move the market</h3><div id="controls"></div></div>
+    <div class="panel"><h3>Reading</h3><div id="stats"></div></div>
+    <div class="panel"><div id="revealbox"></div></div>
+  </aside>
+
+  <div class="qwrap">
+    <div id="dxcard">
+      <h4>Diagnose this market</h4>
+      <ol>
+        <li>What does the private decision maker see?</li>
+        <li>What cost or benefit is missing from that view?</li>
+        <li>Too much or too little, relative to efficient?</li>
+        <li>What would a policy have to change to close the gap?</li>
+      </ol>
+    </div>
+    <div id="qcard"></div>
+  </div>
+</main>
+
+<footer>
+  Keys: <kbd>1</kbd>&ndash;<kbd>5</kbd> switch market, <kbd>b</kbd> blind labels, <kbd>m</kbd> numbers, <kbd>l</kbd> lost value, <kbd>s</kbd> surplus, <kbd>g</kbd> letters, <kbd>c</kbd> coach, <kbd>f</kbd> hide menu, <kbd>n</kbd> next question.
+</footer>
+
+<script>
+/* ---------------------------------------------------------------
+   Market Failure Graph Lab - core model math (no DOM in here)
+   Every curve is a straight line, so each series is a polyline in
+   data coordinates that the renderer clips to the plot box.
+   --------------------------------------------------------------- */
+
+function r1(x) { return Math.round(x * 10) / 10; }
+function fmt(x) { var v = r1(x); return (Math.abs(v - Math.round(v)) < 1e-9) ? String(Math.round(v)) : v.toFixed(1); }
+function money(x) { return '$' + fmt(x); }
+
+/* Liang-Barsky segment clip against the plot box */
+function clipSeg(p, q, box) {
+  var x0 = p[0], y0 = p[1], x1 = q[0], y1 = q[1];
+  var dx = x1 - x0, dy = y1 - y0;
+  var t0 = 0, t1 = 1;
+  var checks = [[-dx, x0 - box.xMin], [dx, box.xMax - x0], [-dy, y0 - box.yMin], [dy, box.yMax - y0]];
+  for (var i = 0; i < 4; i++) {
+    var pp = checks[i][0], qq = checks[i][1];
+    if (pp === 0) { if (qq < 0) return null; continue; }
+    var t = qq / pp;
+    if (pp < 0) { if (t > t1) return null; if (t > t0) t0 = t; }
+    else { if (t < t0) return null; if (t < t1) t1 = t; }
+  }
+  return [[x0 + t0 * dx, y0 + t0 * dy], [x0 + t1 * dx, y0 + t1 * dy]];
+}
+
+/* clip a polyline, returning the visible pieces */
+function clipPath(pts, box) {
+  var out = [];
+  for (var i = 0; i < pts.length - 1; i++) {
+    var seg = clipSeg(pts[i], pts[i + 1], box);
+    if (seg) out.push(seg);
+  }
+  return out;
+}
+
+/* line through intercept + slope, drawn across the whole box */
+function line(intercept, slope, box) {
+  return [[box.xMin, intercept + slope * box.xMin], [box.xMax, intercept + slope * box.xMax]];
+}
+
+/* pick a label anchor on a line, at a given x, nudged in device space later */
+function at(intercept, slope, x) { return { x: x, y: intercept + slope * x }; }
+
+function shuffle(arr, seed) {
+  var a = arr.slice(), s = seed || 7;
+  for (var i = a.length - 1; i > 0; i--) {
+    s = (s * 1103515245 + 12345) % 2147483648;
+    var j = Math.abs(s) % (i + 1);
+    var t = a[i]; a[i] = a[j]; a[j] = t;
+  }
+  return a;
+}
+
+/* build a numeric multiple choice: correct value plus decoys that are
+   real numbers from the same graph pointed at the wrong target */
+function numQ(prompt, correct, decoys, unit, explain, seed) {
+  var opts = [{ text: fmt(correct) + (unit ? ' ' + unit : ''), ok: true }];
+  var seen = { };
+  seen[fmt(correct)] = 1;
+  decoys.forEach(function (d) {
+    var k = fmt(d.v);
+    if (seen[k] || !isFinite(d.v)) return;
+    seen[k] = 1;
+    opts.push({ text: k + (unit ? ' ' + unit : ''), ok: false, why: d.why });
+  });
+  var pad = [correct * 2, correct / 2, correct + 10, correct + 5, correct * 1.5, correct + 20];
+  for (var i = 0; i < pad.length && opts.length < 4; i++) {
+    var kk = fmt(pad[i]);
+    if (seen[kk] || !isFinite(pad[i]) || pad[i] < 0) continue;
+    seen[kk] = 1;
+    opts.push({ text: kk + (unit ? ' ' + unit : ''), ok: false, why: 'Not a distance you can read between the two marked points.' });
+  }
+  return { prompt: prompt, options: shuffle(opts, seed), explain: explain, degenerate: Math.abs(correct) < 0.05 };
+}
+
+
+/* diagnosis item: name the failure from the shapes alone */
+function dxQ(correct, decoys, explain, seed) {
+  var opts = [{ text: correct, ok: true }];
+  decoys.forEach(function (d) { opts.push({ text: d.t, ok: false, why: d.why }); });
+  return { prompt: 'Which market failure does this graph show?', options: shuffle(opts, seed), explain: explain };
+}
+
+
+/* ---- polygon machinery for the lettered welfare mosaic ---- */
+function clipHP(poly, f) {
+  var out = [];
+  for (var i = 0; i < poly.length; i++) {
+    var cur = poly[i], prev = poly[(i + poly.length - 1) % poly.length];
+    var fc = f(cur), fp = f(prev);
+    if (fc >= -1e-9) {
+      if (fp < -1e-9) out.push(lerpPt(prev, cur, fp, fc));
+      out.push(cur);
+    } else if (fp >= -1e-9) {
+      out.push(lerpPt(prev, cur, fp, fc));
+    }
+  }
+  return out;
+}
+function lerpPt(p, q, fp, fq) {
+  var t = fp / (fp - fq);
+  return [p[0] + t * (q[0] - p[0]), p[1] + t * (q[1] - p[1])];
+}
+function polyArea(poly) {
+  var s2 = 0;
+  for (var i = 0; i < poly.length; i++) {
+    var j = (i + 1) % poly.length;
+    s2 += poly[i][0] * poly[j][1] - poly[j][0] * poly[i][1];
+  }
+  return Math.abs(s2) / 2;
+}
+function polyCentroid(poly) {
+  var cx = 0, cy = 0, s2 = 0;
+  for (var i = 0; i < poly.length; i++) {
+    var j = (i + 1) % poly.length;
+    var cr = poly[i][0] * poly[j][1] - poly[j][0] * poly[i][1];
+    s2 += cr; cx += (poly[i][0] + poly[j][0]) * cr; cy += (poly[i][1] + poly[j][1]) * cr;
+  }
+  if (Math.abs(s2) < 1e-9) return [poly[0][0], poly[0][1]];
+  return [cx / (3 * s2), cy / (3 * s2)];
+}
+function buildLetters(a, b, e) {
+  if (e < 5) return null;
+  var Qs = (a - b - e) / 2, Qm = (a - b) / 2;
+  var Ps = a - Qs, Pm = a - Qm, P0 = b + Qs;
+  var big = [[0, 0], [a + 60, 0], [a + 60, a + 60], [0, a + 60]];
+  function region(fns) {
+    var p = big;
+    fns.forEach(function (f) { p = clipHP(p, f); });
+    return p;
+  }
+  var underD = function (p) { return (a - p[0]) - p[1]; };
+  var aboveD = function (p) { return p[1] - (a - p[0]); };
+  var aboveMPC = function (p) { return p[1] - (b + p[0]); };
+  var belowMPC = function (p) { return (b + p[0]) - p[1]; };
+  var aboveMSC = function (p) { return p[1] - (b + e + p[0]); };
+  var belowMSC = function (p) { return (b + e + p[0]) - p[1]; };
+  var defs = {
+    A: [function (p) { return p[1] - Ps; }, underD],
+    B: [function (p) { return p[1] - Pm; }, function (p) { return Ps - p[1]; }, aboveMSC],
+    C: [function (p) { return p[1] - Pm; }, function (p) { return Ps - p[1]; }, belowMSC, function (p) { return Qs - p[0]; }],
+    D: [function (p) { return p[1] - Pm; }, function (p) { return Ps - p[1]; }, function (p) { return p[0] - Qs; }, underD],
+    E: [function (p) { return p[1] - P0; }, function (p) { return Pm - p[1]; }, aboveMSC],
+    F: [function (p) { return p[1] - P0; }, function (p) { return Pm - p[1]; }, belowMSC, function (p) { return Qs - p[0]; }],
+    G: [function (p) { return p[1] - P0; }, function (p) { return Pm - p[1]; }, function (p) { return p[0] - Qs; }, aboveMPC],
+    H: [function (p) { return p[1] - b; }, function (p) { return P0 - p[1]; }, aboveMPC],
+    I: [aboveD, belowMSC, function (p) { return Qm - p[0]; }],
+    J: [function (p) { return p[1]; }, belowMPC, function (p) { return Qs - p[0]; }]
+  };
+  var list = [], areas = {}, polys = {};
+  Object.keys(defs).forEach(function (ch) {
+    var poly = region(defs[ch]);
+    var ar = polyArea(poly);
+    areas[ch] = ar; polys[ch] = poly;
+    if (ar > 1) {
+      var cen = polyCentroid(poly);
+      list.push({ ch: ch, poly: poly, area: ar, cx: cen[0], cy: cen[1] });
+    }
+  });
+  function bandClip(poly) {
+    var p2 = clipHP(poly, function (p) { return (b + e + p[0]) - p[1]; });
+    return clipHP(p2, function (p) { return p[1] - (b + p[0]); });
+  }
+  function stripeSet(chs) {
+    return chs.map(function (ch) { return bandClip(polys[ch]); })
+      .filter(function (p) { return polyArea(p) > 1; });
+  }
+  var stripeNo = stripeSet(['C', 'D', 'F', 'G', 'H', 'I']);
+  var stripeTax = stripeSet(['C', 'F', 'H']);
+  /* is H entirely inside the damage band between the two cost curves? */
+  var hPoly = region(defs.H);
+  var hFull = hPoly.every(function (p) { return p[1] >= b + p[0] - 0.01 && p[1] <= b + e + p[0] + 0.01; });
+  var unions = {
+    cs_no: region([underD, function (p) { return p[1] - Pm; }]),
+    ps_no: region([aboveMPC, function (p) { return Pm - p[1]; }]),
+    cs_tax: polys.A,
+    ps_tax: polys.H,
+    rev_tax: region([function (p) { return p[1] - P0; }, function (p) { return Ps - p[1]; }, function (p) { return Qs - p[0]; }]),
+    ext_no: region([aboveMPC, belowMSC, function (p) { return Qm - p[0]; }]),
+    ext_tax: region([aboveMPC, belowMSC, function (p) { return Qs - p[0]; }]),
+    dwl_no: polys.I,
+    dwl_tax: null
+  };
+  return {
+    kind: 'ne',
+    stateLabels: { no: 'No tax', tax: 'Tax = ' + money(e) },
+    roleNo: { A: 'cs', B: 'cs', C: 'cs', D: 'cs', E: 'ps', F: 'ps', G: 'ps', H: 'ps' },
+    roleTax: { A: 'cs', H: 'ps', B: 'rev', C: 'rev', E: 'rev', F: 'rev' },
+    groups: { no: ['cs', 'ps', 'ext', 'dwl'], tax: ['cs', 'ps', 'rev', 'ext'] },
+    groupLabel: { cs: 'CS', ps: 'PS', rev: 'Tax revenue', ext: 'Externality', dwl: 'DWL' },
+    dwlLetters: { no: ['I'], tax: [] },
+    stripeKind: 'damage',
+    list: list, areas: areas, hFull: hFull, stripeNo: stripeNo, stripeTax: stripeTax, unions: unions,
+    guides: { Ps: Ps, Pm: Pm, P0: P0, Qs: Qs, Qm: Qm },
+    sums: {
+      csNoTax: areas.A + areas.B + areas.C + areas.D,
+      psNoTax: areas.E + areas.F + areas.G + areas.H,
+      csTax: areas.A, psTax: areas.H,
+      rev: areas.B + areas.C + areas.E + areas.F,
+      dwl: areas.I,
+      dmgNoTax: e * Qm, dmgTax: e * Qs
+    }
+  };
+}
+
+
+function buildLettersPE(a, b, e, side, txt) {
+  if (e < 5) return null;
+  side = side || 'demand';
+  var Qm = (a - b) / 2, Qs = (a - b + e) / 2;
+  var Pm = b + Qm, Ps = b + Qs, P0 = a - Qs;
+  var big = [[0, 0], [a + 60, 0], [a + 60, a + 60], [0, a + 60]];
+  function region(fns) { var p = big; fns.forEach(function (f) { p = clipHP(p, f); }); return p; }
+  var uD = function (p) { return (a - p[0]) - p[1]; };
+  var aD = function (p) { return p[1] - (a - p[0]); };
+  var aS = function (p) { return p[1] - (b + p[0]); };
+  var bS = function (p) { return (b + p[0]) - p[1]; };
+  var bMSB = function (p) { return (a + e - p[0]) - p[1]; };
+  var aMSC0 = function (p) { return p[1] - (b - e + p[0]); };
+  var yAbove = function (v) { return function (p) { return p[1] - v; }; };
+  var yBelow = function (v) { return function (p) { return v - p[1]; }; };
+  var xLeft = function (v) { return function (p) { return v - p[0]; }; };
+  var xRight = function (v) { return function (p) { return p[0] - v; }; };
+  var defs = {
+    A: [uD, yAbove(Ps)],
+    B: [uD, yAbove(Pm), yBelow(Ps)],
+    C: [aS, yAbove(P0), yBelow(Pm)],
+    D: [bS, yAbove(P0), yBelow(Pm), xLeft(Qm)],
+    E: [uD, yAbove(P0), yBelow(Pm), xRight(Qm)],
+    F: [aS, aD, yAbove(Pm), yBelow(Ps)],
+    K: [bS, yAbove(Pm), yBelow(Ps), xLeft(Qs)],
+    L: [aD, yAbove(P0), yBelow(Pm), xLeft(Qs)],
+    H: [aS, yBelow(P0)],
+    J: [bS, function (p) { return p[1]; }, yBelow(P0), xLeft(Qs)],
+    I: side === 'demand' ? [aS, bMSB, xRight(Qm), xLeft(Qs)] : [uD, aMSC0, xRight(Qm), xLeft(Qs)]
+  };
+  var list = [], areas = {}, polys = {};
+  Object.keys(defs).forEach(function (ch) {
+    var poly = region(defs[ch]);
+    var ar = polyArea(poly);
+    areas[ch] = ar; polys[ch] = poly;
+    if (ar > 1) {
+      var cen = polyCentroid(poly);
+      list.push({ ch: ch, poly: poly, area: ar, cx: cen[0], cy: cen[1] });
+    }
+  });
+  var aMSC = function (p) { return p[1] - (b - e + p[0]); };
+  var bandNo = side === 'demand'
+    ? region([aD, bMSB, xLeft(Qm)])
+    : region([bS, aMSC, function (p) { return p[1]; }, xLeft(Qm)]);
+  var bandSub = side === 'demand'
+    ? region([aD, bMSB, xLeft(Qs)])
+    : region([bS, aMSC, function (p) { return p[1]; }, xLeft(Qs)]);
+  var sums = {
+    csNo: areas.A + areas.B,
+    csSub: areas.A + areas.B + areas.C + areas.D + areas.E,
+    psNo: areas.C + areas.H,
+    psSub: areas.B + areas.C + areas.F + areas.H,
+    subCost: areas.B + areas.C + areas.D + areas.E + areas.F + areas.K + areas.L,
+    extNo: e * Qm, extSub: e * Qs,
+    gain: areas.I
+  };
+  sums.netNo = sums.csNo + sums.psNo + sums.extNo;
+  sums.netSub = sums.csSub + sums.psSub + sums.extSub - sums.subCost;
+  return {
+    kind: 'pe',
+    stateLabels: { no: 'No subsidy', tax: 'Subsidy = ' + money(e) },
+    roleNo: { A: 'cs', B: 'cs', C: 'ps', H: 'ps' },
+    roleTax: { A: 'cs', B: 'cs', C: 'cs', D: 'cs', E: 'cs', F: 'ps', H: 'ps' },
+    groups: { no: ['cs', 'ps', 'ext', 'dwl'], tax: ['cs', 'ps', 'sub', 'ext', 'dwl'] },
+    groupLabel: { cs: 'CS', ps: 'PS', sub: 'Subsidy', ext: 'External benefit', dwl: 'DWL' },
+    groupLabelTax: { dwl: 'Gain' },
+    dwlLetters: { no: ['I'], tax: ['I'] },
+    stripeKind: 'gift',
+    list: list, areas: areas, hFull: true,
+    stripeNo: [bandNo], stripeTax: [bandSub],
+    unions: {
+      cs_no: region([uD, yAbove(Pm)]),
+      cs_tax: region([uD, yAbove(P0)]),
+      ps_no: region([aS, yBelow(Pm)]),
+      ps_tax: region([aS, yBelow(Ps)]),
+      sub_tax: region([yAbove(P0), yBelow(Ps), xLeft(Qs)]),
+      ext_no: bandNo, ext_tax: bandSub,
+      dwl_no: polys.I, dwl_tax: polys.I
+    },
+    guides: { Ps: Ps, Pm: Pm, P0: P0, Qs: Qs, Qm: Qm },
+    txt: txt || { buyer: 'Growers', seller: 'the planting service', sellerCap: 'The service', unit: 'acres', extNoun: 'neighbors', paymech: 'net of the payment' },
+    sums: sums
+  };
+}
+
+function buildLettersSP(choke, c, q0) {
+  var Qm = q0 / 2, Qc = q0, Pm = c + q0 / 2;
+  var big = [[0, 0], [choke + 60, 0], [choke + 60, choke + 60], [0, choke + 60]];
+  function region(fns) { var p = big; fns.forEach(function (f) { p = clipHP(p, f); }); return p; }
+  var underD = function (p) { return (choke - p[0]) - p[1]; };
+  var aboveMC = function (p) { return p[1] - c; };
+  var belowMC = function (p) { return c - p[1]; };
+  var defs = {
+    A: [underD, function (p) { return p[1] - Pm; }],
+    B: [aboveMC, function (p) { return Pm - p[1]; }, function (p) { return Qm - p[0]; }],
+    I: [underD, aboveMC, function (p) { return p[0] - Qm; }],
+    J: [function (p) { return p[1]; }, belowMC, function (p) { return Qm - p[0]; }]
+  };
+  var list = [], areas = {}, polys = {};
+  Object.keys(defs).forEach(function (ch) {
+    var poly = region(defs[ch]);
+    var ar = polyArea(poly);
+    areas[ch] = ar; polys[ch] = poly;
+    if (ar > 1) {
+      var cen = polyCentroid(poly);
+      list.push({ ch: ch, poly: poly, area: ar, cx: cen[0], cy: cen[1] });
+    }
+  });
+  var all = region([underD, aboveMC, function (p) { return Qc - p[0]; }]);
+  return {
+    kind: 'sp',
+    stateLabels: { no: 'One seller', tax: 'Competitive' },
+    roleNo: { A: 'cs', B: 'ps' },
+    roleTax: { A: 'cs', B: 'cs', I: 'cs' },
+    groups: { no: ['cs', 'ps', 'dwl'], tax: ['cs'] },
+    groupLabel: { cs: 'CS', ps: 'Profit', dwl: 'DWL' },
+    dwlLetters: { no: ['I'], tax: [] },
+    stripeKind: 'damage',
+    list: list, areas: areas, hFull: true,
+    stripeNo: [], stripeTax: [],
+    unions: { cs_no: polys.A, ps_no: polys.B, dwl_no: polys.I, cs_tax: all },
+    guides: { Ps: c, Pm: Pm, P0: c, Qs: Qc, Qm: Qm },
+    sums: {
+      csMon: areas.A, profit: areas.B, dwl: areas.I,
+      csComp: areas.A + areas.B + areas.I,
+      netMon: areas.A + areas.B, netComp: areas.A + areas.B + areas.I
+    }
+  };
+}
+
+var GROUPS = [
+  'Negative externality',
+  'Common-pool resource',
+  'Positive externality',
+  'Public good',
+  'Market power (seller)',
+  'Market power (buyer)',
+  'Information problem'
+];
+
+/* =============================================================
+   1. NEGATIVE EXTERNALITY
+   ============================================================= */
+var negext = {
+  id: 'negext',
+  name: 'Negative externality',
+  group: 'Negative externality',
+  tab: 'Negative externality',
+  context: 'A production externality: the harm rides on finishing cattle, not on eating beef. Manure runoff raises treatment costs for towns downstream, and nobody pays the feedlot for that. At the default $20 external cost, one more head at Q = 40 costs the feedlot $60 to finish but adds $20 of runoff damage downstream, so the cost to society is 60 + 20 = $80.',
+  xLabel: 'Head of cattle finished',
+  yLabel: 'Dollars per head',
+  box: { xMin: 0, xMax: 90, yMin: 0, yMax: 130 },
+  controls: [
+    { key: 'e', label: 'External cost per unit', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Damage to third parties that never shows up in the feedlot\u2019s cost' },
+    { key: 't', label: 'Pigouvian tax per unit', min: 0, max: 40, step: 5, def: 0, unit: '$', hint: 'Slide until the private cost curve lands on the social one' }
+  ],
+  modes: [
+    { id: 'tax', label: 'Tax', tryThis: 'Try this: raise the external cost and watch the gap between market and efficient quantity grow. Then raise the tax until the gap closes.', controls: [
+      { key: 'e', label: 'External cost per head', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Damage landing downstream from each head finished' },
+      { key: 't', label: 'Tax per head', min: 0, max: 40, step: 5, def: 0, unit: '$', hint: 'Set it equal to the damage and the market finds the efficient quantity on its own' }
+    ] },
+    { id: 'cap', label: 'Cap', tryThis: 'Try this: tighten the cap to the efficient quantity, then check who keeps the rectangle a tax would have collected.', controls: [
+      { key: 'e', label: 'External cost per head', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Damage landing downstream from each head finished' },
+      { key: 'cap', label: 'Cap on head finished', min: 10, max: 40, step: 5, def: 40, unit: '', hint: 'A hard quantity limit. In this model the production rights stay with incumbent feedlots, so the gap between price and cost becomes scarcity rent for them' }
+    ] },
+    { id: 'perm', label: 'Permits', tryThis: 'Try this: issue permits down to the efficient quantity, then flip who gets the permit value. Watch the ledger, not the graph.', controls: [
+      { key: 'e', label: 'External cost per head', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Damage landing downstream from each head finished' },
+      { key: 'perm', label: 'Permits issued', min: 10, max: 40, step: 5, def: 30, unit: '', hint: 'Each head finished requires a permit. Trading sets the permit price at the gap between demand and private cost' },
+      { key: 'own', label: 'Who gets the permit value', type: 'seg', options: ['Auctioned', 'Given away'], def: 0, hint: 'Auctioned permits send the rectangle to the treasury like a tax. Grandfathered permits leave it with the feedlot like a cap' }
+    ] },
+    { id: 'std', label: 'Standard', tryThis: 'Try this: set compliance at $5 and prevention at 100%, then compare net welfare with an output tax that prices the damage while holding prevention technology fixed.', controls: [
+      { key: 'e', label: 'External cost per head', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Damage per head before any buffer' },
+      { key: 'k', label: 'Compliance cost per head', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'What the required buffer or containment costs the feedlot, per head. Shifts the private cost line up' },
+      { key: 'r', label: 'Share of damage prevented', min: 0, max: 100, step: 25, def: 50, unit: '%', hint: 'How much of the runoff the requirement actually stops. Pulls the social cost line down toward the private one' }
+    ] },
+  ],
+  compute: function (p) {
+    var a = 100, b = 20, e = p.e, mode = p.mode || 'tax';
+    var sd = 1 / (p.rd || 1), ss = 1 / (p.rs || 1), S = sd + ss;
+    var box = { xMin: 0, xMax: 90, yMin: 0, yMax: 130 };
+    var Qe0 = (a - b - e) / S;
+
+    /* per-instrument market outcome and drawn objects */
+    var t = 0, k = 0, ePer = e, Q, P, capLine = null, permPrice = 0, own = 0;
+    if (mode === 'tax') {
+      t = p.t || 0;
+      Q = Math.max(0, (a - b - t) / S);
+    } else if (mode === 'cap') {
+      Q = Math.min(p.cap, (a - b) / S);
+      capLine = p.cap;
+    } else if (mode === 'perm') {
+      Q = Math.min(p.perm, (a - b) / S);
+      permPrice = Math.max(0, a - b - S * Q);
+      own = p.own || 0;
+    } else {
+      k = p.k || 0;
+      ePer = e * (1 - (p.r || 0) / 100);
+      Q = Math.max(0, (a - b - k) / S);
+    }
+    var mpcInt = b + k, mscInt = b + k + ePer;
+    var Qe = (a - mpcInt - ePer) / S;
+    P = a - sd * Q;
+    var netP = mode === 'tax' ? P - t : mode === 'perm' ? P - permPrice : P;
+
+    var curvesMerged = mode === 'std' && ePer < 0.01;
+    var mscAnchorX = (mode === 'std' && ePer < 10) ? 0.95 : 0.82;
+    var series = [
+      { id: 'd', name: 'Demand = value to buyers', pts: line(a, -sd, box), kind: 'value', anchor: at(a, -sd, box.xMax * 0.72) },
+      { id: 'mpc', name: curvesMerged ? 'Private = social cost' : (k > 0 ? 'Private cost + rule' : 'Private cost (MPC)'), pts: line(mpcInt, ss, box), kind: 'driver', anchor: Object.assign(at(mpcInt, ss, box.xMax * 0.88), { side: 'below' }) }
+    ];
+    if (!curvesMerged) series.push({ id: 'msc', name: 'Cost to society (MSC)', pts: line(mscInt, ss, box), kind: 'truth', anchor: Object.assign(at(mscInt, ss, box.xMax * mscAnchorX), { pin: true, dy: (mode === 'std' && ePer < 10) ? -8 : -2, align: 'end' }) });
+    if (mode === 'std' && ePer < e) {
+      series.push({ id: 'g2', name: 'Before the rule', pts: line(b + e, ss, box), kind: 'ghost', anchor: at(b + e, ss, box.xMax * 0.30) });
+    }
+    if (mode === 'tax' && t > 0) {
+      series.push({ id: 'tax', name: 'Private cost after the tax', pts: line(b + t, ss, box), kind: 'policy', anchor: Object.assign(at(b + t, ss, box.xMax * (2 * t < e ? 0.72 : t > e ? 0.52 : 0.60)), { pin: true, align: 'end' }) });
+    }
+    if (mode === 'perm' && permPrice > 0) {
+      series.push({ id: 'pp', name: 'Private cost plus permit price', pts: line(b + permPrice, ss, box), kind: 'policy', anchor: Object.assign(at(b + permPrice, ss, box.xMax * (2 * permPrice < e ? 0.72 : permPrice > e ? 0.52 : 0.60)), { pin: true, align: 'end' }) });
+    }
+
+    /* welfare pieces */
+    var csV = 0.5 * (a - P) * Q;
+    var psV, revV = 0, compV = 0, rentV = 0, revLabel = 'Tax revenue';
+    if (mode === 'tax') {
+      psV = 0.5 * (netP - b) * Q;
+      revV = t * Q;
+    } else if (mode === 'cap') {
+      rentV = (P - (b + ss * Q)) * Q;
+      psV = 0.5 * ss * Q * Q + rentV;
+    } else if (mode === 'perm') {
+      if (own) { rentV = permPrice * Q; psV = 0.5 * ss * Q * Q + rentV; }
+      else { psV = 0.5 * ss * Q * Q; revV = permPrice * Q; revLabel = 'Permit revenue'; }
+    } else {
+      psV = 0.5 * (P - mpcInt) * Q;
+      compV = k * Q;
+    }
+    var dmgV = ePer * Q;
+    var netV = csV + psV + revV - dmgV;
+    var bestV = 0.5 * S * Qe * Qe;
+    var dwl = Math.abs(bestV - netV);
+
+    var areas = [];
+    areas.push({ kind: 'cs', label: 'CS', who: 'buyers', value: csV, pts: [[0, a], [Q, P], [0, P]] });
+    if (mode === 'tax' || (mode === 'perm' && !own)) {
+      areas.push({ kind: 'ps', label: 'PS', who: 'the feedlot', value: psV, pts: [[0, b], [0, netP], [Q, netP]] });
+      if (revV > 0) areas.push({ kind: 'rev', label: revLabel, who: 'government', value: revV, pts: [[0, netP], [0, P], [Q, P], [Q, netP]] });
+    } else if (mode === 'std') {
+      areas.push({ kind: 'ps', label: 'PS', who: 'the feedlot', value: psV, pts: [[0, mpcInt], [0, P], [Q, P]] });
+      if (compV > 0) areas.push({ kind: 'comp', label: 'Compliance', who: 'real resources spent', value: compV, pts: [[0, b], [0, mpcInt], [Q, mpcInt + ss * Q], [Q, b + ss * Q]] });
+      var overPay = Math.max(0, k - (e - ePer));
+      if (overPay > 0.01 && Q > 0) areas.push({ kind: 'waste', label: 'Overpayment', who: 'spending beyond the damage it stops, buys nothing', value: overPay * Q, pts: [[0, mpcInt - overPay], [0, mpcInt], [Q, mpcInt + ss * Q], [Q, mpcInt - overPay + ss * Q]] });
+    } else {
+      areas.push({ kind: 'ps', label: 'PS', who: 'the feedlot' + (rentV > 0.5 ? ', including $' + Math.round(rentV) + ' of scarcity rent' : ''), value: psV, pts: [[0, b], [0, P], [Q, P], [Q, b + ss * Q]] });
+    }
+    if (ePer > 0 && Q > 0) areas.push({ kind: 'ext', label: 'Damage', who: 'people downstream, total', value: dmgV, pts: [[0, mpcInt], [0, mscInt], [Q, mscInt + ss * Q], [Q, mpcInt + ss * Q]] });
+
+    var ledgerRows = [{ label: 'CS', sign: '+', value: csV }, { label: 'PS', sign: '+', value: psV }];
+    if (revV > 0) ledgerRows.push({ label: revLabel, sign: '+', value: revV });
+    ledgerRows.push({ label: 'External damage', sign: '\u2212', value: dmgV });
+
+    var shade = null, wedge = null;
+    if (mode === 'std' && ePer < 0.01 && Q < Qe0 - 0.01) {
+      // rule kills all damage but overprices it: market is at the rewritten curves' optimum,
+      // yet heads between Q and Qe0 were worth more than their true (old) social cost. Blocked good trades.
+      shade = { pts: [[Q, a - sd * Q], [Q, b + e + ss * Q], [Qe0, a - sd * Qe0]], label: 'Blocked good trades', value: 0.5 * S * (Qe0 - Q) * (Qe0 - Q) };
+      wedge = { x: Q, y1: b + e + ss * Q, y2: a - sd * Q, note: 'value above true social cost, blocked by the rule' };
+    } else if (Math.abs(Q - Qe) > 0.01) {
+      if (Q > Qe) {
+        shade = { pts: [[Qe, a - sd * Qe], [Q, a - sd * Q], [Q, mscInt + ss * Q]], label: 'DWL', value: dwl };
+        wedge = { x: Q, y1: a - sd * Q, y2: mscInt + ss * Q, note: mode === 'tax' && t > 0 ? 'gap after the tax' : 'unpaid damage' };
+      } else {
+        shade = { pts: [[Q, a - sd * Q], [Q, mscInt + ss * Q], [Qe, a - sd * Qe]], label: 'DWL', value: dwl };
+        wedge = { x: Q, y1: mscInt + ss * Q, y2: a - sd * Q, note: 'value above social cost, blocked' };
+      }
+    }
+
+    var stats = [
+      { k: 'Market quantity', v: fmt(Q) },
+      { k: 'Efficient quantity', v: fmt(Qe) },
+      { k: 'Price buyers pay', v: money(P) }
+    ];
+    if (mode === 'tax') stats.push({ k: 'Feedlot keeps per head', v: money(netP) });
+    if (mode === 'cap') stats.push({ k: 'Scarcity rent (inside PS)', v: money(rentV) });
+    if (mode === 'perm') {
+      stats.push({ k: 'Permit price', v: money(permPrice) });
+      stats.push({ k: 'Permit value, total', v: money(permPrice * Q) });
+      stats.push({ k: 'Permit value goes to', v: own ? 'the feedlot' : 'the treasury' });
+    }
+    if (mode === 'std') {
+      stats.push({ k: 'Damage left per head', v: money(ePer) });
+      stats.push({ k: 'Compliance spending (already netted from PS)', v: money(compV) });
+      var overStat = Math.max(0, k - (e - ePer));
+      if (overStat > 0.01) stats.push({ k: 'Overpayment per head (rule costs more than it stops)', v: money(overStat) });
+      stats.push({ k: 'Best with output tax only', v: money(0.5 * S * Qe0 * Qe0) });
+    }
+    stats.push({ k: 'Market minus efficient quantity', v: (Q - Qe > 0 ? '+' : '') + fmt(Q - Qe) + ' units' });
+
+    var fixText;
+    if (mode === 'cap') {
+      fixText = 'A cap is a hard limit on quantity: the state says no more than the capped number of head, full stop. Nothing is priced and nothing is taxed; the vertical line does all the work. With fewer head for sale, buyers bid the price up along the demand curve until the market clears at the cap. In this model, the rights to produce under the cap stay with incumbent feedlots, so the gap between price and private cost becomes scarcity rent for them. If those rights were auctioned instead, the government could capture that value. Set the cap at ' + fmt(Qe0) + ' and quantity matches what a tax equal to the damage would deliver; the distribution of the scarcity value depends on how the rights are assigned.';
+    } else if (mode === 'perm') {
+      fixText = 'Permits are a cap you can trade: the state prints a fixed number of rights, one per head, and lets feedlots buy and sell them. The permit price settles at the gap between demand and private cost at the permitted quantity, what the marginal permit is worth, so at ' + fmt(Qe0) + ' permits it lands at ' + money(e) + ', the same wedge a tax would set. Hand the market the right quantity and it finds the matching price; that price reveals what one more permit is worth, not the damage that made ' + fmt(Qe0) + ' efficient in the first place. Allocation decides only who gets the money: auctioned, the treasury collects, same as a tax; given away, incumbents keep it, same as a cap. The graph is identical either way; only the ledger moves.';
+    } else if (mode === 'std') {
+      var overFx = Math.max(0, k - (e - ePer));
+      var taxBest = 0.5 * S * Qe0 * Qe0;
+      fixText = 'A standard is a rule about how, not how much: buffers, waste systems, permit conditions. It works on the curves themselves, forcing spending that raises private cost, and cutting the damage each remaining head does. Whether it beats the output-tax benchmark here depends on two things: whether the fix is worth its cost per head, and how much damage the rule leaves unpriced. The benchmark taxes each head for the original damage while holding prevention technology fixed; a tax on actual remaining emissions could itself encourage prevention, which this graph does not model.' + (overFx > 0.01 ? ' Right now the rule fails the first test: each head\u2019s requirement costs ' + money(k) + ' to stop ' + money(e - ePer) + ' of damage, and the hatched band is the difference, real spending that buys nothing. The graph can look clean while the rule wastes ' + money(overFx) + ' a head; check net welfare against the output-tax benchmark in the panel.' : (k > 0 ? (e - ePer - k > 0.01 ? ' Right now the requirement costs ' + money(k) + ' a head and stops ' + money(e - ePer) + ' of damage, a net gain of ' + money(e - ePer - k) + ' per head.' : ' Right now the requirement exactly breaks even: ' + money(k) + ' spent to stop ' + money(e - ePer) + ' of damage.') + (ePer > 0.01 ? ' But ' + money(ePer) + ' a head is still unpriced, so the market still finishes too many head.' : ' Nothing is left over, so the market lands on the efficient quantity for the new technology.') + ' Head to head this rule nets ' + money(netV) + ' against ' + money(taxBest) + ' for the output-tax-only benchmark: ' + (netV > taxBest + 0.5 ? 'the rule wins in this model.' : netV < taxBest - 0.5 ? 'the output tax still wins in this model.' : 'a dead heat in this model.') : ''));
+    } else {
+      if (Math.abs(t - e) < 0.01) {
+        fixText = 'The tax now equals the marginal damage, ' + money(e) + ' per head. That puts the private incentive on the social margin and lands quantity at ' + fmt(Qe0) + '. Buyers and the feedlot share the burden through market prices, while tax revenue goes to the treasury; the downstream damage is internalized in the production decision, not necessarily paid to the people harmed.';
+      } else if (t < e) {
+        fixText = 'Price the damage: a tax of ' + money(e) + ' per head would match the marginal external cost and move quantity to ' + fmt(Qe0) + '. The current tax is only ' + money(t) + ', so some of the damage remains outside the private decision and output is still too high.';
+      } else {
+        fixText = 'The underlying externality calls for a tax of ' + money(e) + ' per head in this model. The current tax is ' + money(t) + ', which is larger than the damage, so it overcorrects and pushes output below the efficient quantity. Lower the tax until it matches the marginal damage.';
+      }
+    }
+
+    var currentGap = Q - Qe;
+    var tellText = 'The underlying failure is a negative production externality: downstream damage makes marginal social cost exceed the private cost the feedlot sees.' +
+      (currentGap > 0.01 ? ' At the current policy setting, quantity is still to the right of the efficient level.' : currentGap < -0.01 ? ' The current policy setting has pushed quantity to the left of the efficient level, so the policy is now overcorrecting.' : ' At the current policy setting, the market is at the efficient quantity.');
+
+    return {
+      box: box, series: series, shade: shade, wedge: wedge,
+      vline: capLine !== null && capLine < (a - b) / 2 ? { x: capLine, label: 'Cap' } : (mode === 'perm' && Q < (a - b) / 2 ? { x: Q, label: 'Permits' } : null),
+      areas: areas,
+      ledger: {
+        rows: ledgerRows, net: netV, best: bestV,
+        bestLabel: mode === 'std' ? 'Best with these curves' : 'Best possible',
+        gapLabel: mode === 'std' ? 'Gap to best with these curves' : 'Difference = DWL',
+        source: { text: 'Same accounting as the welfare analysis your classmate found (Harris & Roach)', url: 'https://totheworldofeconomics.wordpress.com/2023/10/03/welfare-analysis-of-negative-externalities/' }
+      },
+      letters: (mode === 'tax' && sd === 1 && ss === 1) ? buildLetters(a, b, e) : null,
+      points: [
+        { id: 'm', name: 'Market outcome', x: Q, y: P },
+        { id: 'e', name: 'Efficient outcome', x: Qe, y: a - sd * Qe }
+      ],
+      stats: stats,
+      direction: currentGap > 0.01 ? 'Too much' : currentGap < -0.01 ? 'Too little' : 'Efficient',
+      tell: tellText + ' A harm from consuming rather than producing would put the wedge on the demand side instead.',
+      fix: fixText,
+      questions: [
+        dxQ('Negative externality', [
+          { t: 'Positive externality', why: 'That puts the extra curve on the benefit side, above demand, and the market under-produces. Here the extra curve is a cost, and the market over-produces.' },
+          { t: 'Market power (seller)', why: 'That would need a markup driven by few sellers. This market is competitive; the problem is a cost nobody in it pays.' },
+          { t: 'Information problem', why: 'Buyers and sellers here know exactly what they are trading. The person harmed is not in the market at all.' }
+        ], null, 11),
+        {
+          prompt: 'Why are there two upward-sloping cost curves?',
+          options: shuffle([
+            { text: 'One is the cost the feedlot pays, the other adds the damage that lands on others', ok: true },
+            { text: 'One is short-run cost and the other is long-run cost', ok: false, why: 'Both describe right now. The gap is not about time, it is about who pays.' },
+            { text: 'One is average cost and the other is marginal cost', ok: false, why: 'Both are marginal: the cost of one more head. They differ in whose costs get counted.' },
+            { text: 'The higher one includes the tax', ok: false, why: 'The social cost curve exists whether or not there is a tax. Policy can move the private curve toward it, but the damage is there regardless.' }
+          ], 12),
+          explain: 'The vertical gap between the curves is the damage per head. The market only sees the lower curve, which is the whole failure.'
+        },
+        numQ('Read the graph: how far is the market quantity from the efficient quantity?',
+          Math.abs(Q - Qe),
+          [{ v: Q, why: 'That is the market quantity itself.' },
+           { v: Qe, why: 'That is the efficient quantity itself.' },
+           { v: ePer > 0 ? ePer : e, why: 'That is a dollar gap, measured vertically. This question asks about quantity, measured horizontally.' }],
+          'units',
+          'Count along the axis between the two marked quantities.', 15),
+        numQ('Total pollution damage at the current market quantity, in dollars?',
+          dmgV,
+          [{ v: dwl, why: 'That is DWL, the damage left over after counting the value of what got produced. Most of the damage is offset by that value.' },
+           { v: ePer, why: 'That is damage per unit. Total damage is per unit times every unit produced.' },
+           { v: 0, why: 'Even the efficient outcome carries damage. The efficient level of pollution is not zero, it is the level whose damage is covered by the value of production.' }],
+          '',
+          'Damage runs the full width of production, the striped band between the two cost curves. DWL is only the tail where the damage on a unit exceeds what that unit was worth. The ledger in the side panel does the subtraction.', 14)
+      ]
+    };
+  }
+};
+
+var posext = {
+  id: 'posext',
+  name: 'Positive externality',
+  group: 'Positive externality',
+  tab: 'Positive externality',
+  tryThis: 'Try this: raise the spillover and watch the market fall further behind. Then raise the payment until it catches up.',
+  context: 'A benefit-side externality in a market: growers hire a planting service for pollinator habitat acres. Bees do not stay on the farm, so neighbors get yield gains that neither side of the deal is paid for.',
+  xLabel: 'Acres of habitat planted',
+  yLabel: 'Dollars per acre',
+  box: { xMin: 0, xMax: 90, yMin: 0, yMax: 150 },
+  controls: [
+    { key: 'e', label: 'Spillover benefit per unit', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Benefit that lands on neighbors instead of the grower' },
+    { key: 's', label: 'Subsidy or PES payment', min: 0, max: 40, step: 5, def: 0, unit: '$', hint: 'Slide until the private benefit curve reaches the social one' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 100, b = 20, e = p.e, s = p.s;
+    var Qm = (a - b + s) / 2, Pm = b + Qm;
+    var Qe = (a - b + e) / 2, Pe = b + Qe;
+    var gap = Qe - Qm, dwl = 0.5 * Math.abs(e - s) * Math.abs(gap);
+    var series = [
+      { id: 'mpb', name: 'Demand = value to growers (MPB)', pts: line(a, -1, box), kind: 'driver', anchor: Object.assign(at(a, -1, box.xMax * 0.80), { side: 'below' }) },
+      { id: 'msb', name: 'Value to society (MSB)', pts: line(a + e, -1, box), kind: 'truth', anchor: at(a + e, -1, box.xMax * 0.92) },
+      { id: 'mc', name: 'Supply = cost of planting', pts: line(b, 1, box), kind: 'cost', anchor: at(b, 1, box.xMax * 0.9) }
+    ];
+    if (s > 0) series.push({ id: 'sub', name: 'Grower value plus the payment', pts: line(a + s, -1, box), kind: 'policy', anchor: at(a + s, -1, box.xMax * 0.62) });
+    var shade = (Math.abs(gap) > 0.01) ? { pts: [[Qm, Pm], [Qm, a + e - Qm], [Qe, Pe]], label: 'DWL', value: dwl } : null;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (Math.abs(e - s) > 0.01) ? { x: Qm, y1: Pm, y2: a + e - Qm, note: (s > 0 ? 'gap after the payment' : 'uncollected spillover') } : null,
+      letters: buildLettersPE(a, b, e),
+      areas: (function () {
+        var netPr = Pm - s, out = [];
+        out.push({ kind: 'cs', label: 'CS', who: 'growers', value: 0.5 * (a - netPr) * Qm, pts: [[0, a], [Qm, netPr], [0, netPr]] });
+        out.push({ kind: 'ps', label: 'PS', who: 'the planting service', value: 0.5 * (Pm - b) * Qm, pts: [[0, b], [0, Pm], [Qm, Pm]] });
+        if (s > 0) out.push({ kind: 'rev', label: 'Subsidy', who: 'government pays', value: s * Qm, pts: [[0, netPr], [0, Pm], [Qm, Pm], [Qm, netPr]] });
+        if (e > 0 && Qm > 0) out.push({ kind: 'gift', label: 'Spillover', who: 'neighbors, total', value: e * Qm, pts: [[0, a], [0, a + e], [Qm, a + e - Qm], [Qm, a - Qm]] });
+        return out;
+      })(),
+      ledger: {
+        rows: (function () {
+          var netPr = Pm - s;
+          var r2 = [
+            { label: 'CS', sign: '+', value: 0.5 * (a - netPr) * Qm },
+            { label: 'PS', sign: '+', value: 0.5 * (Pm - b) * Qm },
+            { label: 'Spillover to neighbors', sign: '+', value: e * Qm }
+          ];
+          if (s > 0) r2.push({ label: 'Subsidy cost', sign: '\u2212', value: s * Qm });
+          return r2;
+        })(),
+        net: (a - b + e) * Qm - Qm * Qm, best: Qe * Qe
+      },
+      points: [
+        { id: 'm', name: 'Market outcome', x: Qm, y: Pm },
+        { id: 'e', name: 'Efficient outcome', x: Qe, y: Pe }
+      ],
+      stats: [
+        { k: 'Acres planted', v: fmt(Qm) },
+        { k: 'Efficient acres', v: fmt(Qe) },
+        { k: 'Under-production', v: fmt(gap) + ' units' }
+      ],
+      direction: 'Too little',
+      tell: 'Two benefit curves and one cost curve. The grower decides off the lower benefit curve, so the quantity lands short of the efficient level.',
+      fix: 'Pay for the spillover: a subsidy or ecosystem-service payment of ' + money(e) + ' per unit lifts the private curve to the social one. Cost-share, tax credits, and extension work the same way.',
+      questions: [
+        dxQ('Positive externality', [
+            { t: 'Public good', why: 'A public good graph adds identical benefit curves vertically. Here one benefit curve simply sits above the other by a fixed spillover.' },
+            { t: 'Negative externality', why: 'Then the extra curve would sit above cost and the market would produce too much.' },
+            { t: 'Information problem', why: 'That would show a flat pooled price, because buyers cannot tell products apart. Both curves here slope down.' }
+          ], null, 13902),
+        {
+          prompt: 'Two downward-sloping lines appear. What separates them?',
+          options: shuffle([
+            { text: 'Benefits that land on people other than the decision maker', ok: true },
+            { text: 'Costs the grower pushes onto neighbors', ok: false, why: 'That would be a second cost curve above the private one. These are benefit curves.' },
+            { text: 'The price the grower charges for habitat', ok: false, why: 'Habitat is not sold here. The grower weighs private value against planting cost.' },
+            { text: 'A subsidy already in place', ok: false, why: 'The gap exists with no policy at all. That is the problem being diagnosed.' }
+          ], 21),
+          explain: 'The upper curve adds neighbor benefits. The grower cannot collect them, so they never enter the planting decision.'
+        },
+        {
+          prompt: 'Relative to the efficient level, what is this market doing?',
+          options: shuffle([
+            { text: 'Producing too little', ok: true },
+            { text: 'Producing too much', ok: false, why: 'Over-production is the signature of an unpriced cost, not an uncollected benefit.' },
+            { text: 'Producing efficiently but at too low a price', ok: false, why: 'Quantity is the thing that misses here.' },
+            { text: 'Producing nothing at all', ok: false, why: 'Private benefit still exceeds cost for a while, so some acres get planted.' }
+          ], 22),
+          explain: 'The grower stops where private value equals cost. Society would keep going until total value equals cost.'
+        },
+        numQ('How large a per-acre payment would move the grower to the efficient number of acres?',
+          e,
+          [{ v: Math.abs(gap), why: 'That is the acreage shortfall, measured on the horizontal axis.' },
+           { v: Pe, why: 'That is the cost of the last efficient acre, not the size of the gap.' },
+           { v: Pm, why: 'That is the cost of the last acre the grower plants on their own.' }],
+          'per acre',
+          'The payment has to equal the vertical distance between the two benefit curves, which is the spillover the grower cannot collect.', 23)
+      ]
+    };
+  }
+};
+
+/* =============================================================
+   3. PUBLIC GOOD
+   ============================================================= */
+var publicgood = {
+  id: 'publicgood',
+  name: 'Public good',
+  group: 'Public good',
+  tab: 'Public good',
+  tryThis: 'Try this: add contributors and watch the provided level climb toward the efficient one.',
+  context: 'If one farmer reads a disease surveillance report, there is no less report left for the next farmer, and anyone can wait for somebody else to fund it and still benefit. Nonrival plus free riding is the whole problem. Regional disease surveillance. One producer\u2019s use of the monitoring network does not reduce anyone else\u2019s, and nobody can be shut out of the results.',
+  xLabel: 'Level of surveillance provided',
+  yLabel: 'Dollars of benefit per unit',
+  box: { xMin: 0, xMax: 60, yMin: 0, yMax: 260 },
+  controls: [
+    { key: 'n', label: 'Producers who benefit', min: 1, max: 4, step: 1, def: 4, unit: '', hint: 'Nonrival means their benefit curves stack vertically' },
+    { key: 'k', label: 'Producers who actually pay', min: 1, max: 4, step: 1, def: 1, unit: '', hint: 'Everyone else free rides. Slide up to see coordination close the gap' }
+  ],
+  compute: function (p) {
+    var v = 60, c = 40;
+    var n = Math.max(1, p.n), k = Math.min(Math.max(1, p.k), n);
+    var box = { xMin: 0, xMax: 60, yMin: 0, yMax: 60 * n + 20 };
+    this.box = box;
+    var Qk = Math.max(0, v - c / k), Qe = Math.max(0, v - c / n);
+    var gap = Qe - Qk;
+    var dwl = 0.5 * gap * (n * (v - Qk) - c);
+    var series = [
+      { id: 'mb', name: 'One producer', pts: line(v, -1, box), kind: 'driver', anchor: at(v, -1, 48) },
+      { id: 'msb', name: 'All ' + n + ' producers added up', pts: line(v * n, -n, box), kind: 'truth', anchor: at(v * n, -n, 12) },
+      { id: 'mc', name: 'Cost to provide', pts: line(c, 0, box), kind: 'cost', anchor: Object.assign(at(c, 0, box.xMax * 0.9), { align: 'end' }) }
+    ];
+    if (k > 1) series.push({ id: 'grp', name: 'The ' + k + ' who pay', pts: line(v * k, -k, box), kind: 'policy', anchor: at(v * k, -k, 20) });
+    var shade = (gap > 0.01) ? { pts: [[Qk, c], [Qk, n * (v - Qk)], [Qe, c]], label: 'DWL', value: dwl } : null;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (gap > 0.01) ? { x: Qk, y1: c, y2: n * (v - Qk), note: 'value above cost' } : null,
+      points: [
+        { id: 'm', name: 'What gets provided', x: Qk, y: c },
+        { id: 'e', name: 'Efficient level', x: Qe, y: c }
+      ],
+      stats: [
+        { k: 'Provided', v: fmt(Qk) },
+        { k: 'Efficient level', v: fmt(Qe) },
+        { k: 'Shortfall', v: fmt(gap) + ' units' },
+        { k: 'Free riders', v: fmt(n - k) + ' of ' + n }
+      ],
+      direction: 'Too little',
+      tell: 'Benefit curves stack on top of each other instead of side by side. That vertical addition is what nonrival means, and it is why one producer acting alone stops so far short.',
+      fix: 'Make the payment collective: public provision, a research appropriation, or a mandatory checkoff. Getting all ' + n + ' to pay reaches the efficient level; voluntary contribution does not.',
+      questions: [
+        dxQ('Public good', [
+            { t: 'Positive externality', why: 'Both end in under-provision, but here the benefit curves are added vertically because everyone consumes the same unit at once.' },
+            { t: 'Common-pool resource', why: 'Common-pool goods are rival, so one user\u2019s consumption subtracts from another\u2019s. Nothing subtracts here.' },
+            { t: 'Market power (seller)', why: 'No seller is restricting output. Nobody wants to pay for the units in question.' }
+          ], null, 13903),
+        {
+          prompt: 'The steep line is built by adding the flatter line to itself ' + n + ' times, vertically. What does that vertical addition tell you about the good?',
+          options: shuffle([
+            { text: 'One producer using it does not reduce what is left for the others', ok: true },
+            { text: 'Producers are competing for a fixed supply of it', ok: false, why: 'Competing for a fixed supply is rivalry, and rival goods add horizontally.' },
+            { text: 'Each producer values it more than the last', ok: false, why: 'All four producers here have identical benefit curves.' },
+            { text: 'Demand is inelastic', ok: false, why: 'Elasticity is about slope, not about how individual curves are combined.' }
+          ], 31),
+          explain: 'Everyone consumes the same unit at the same time, so their values for that unit add up. Rival goods are summed the other direction.'
+        },
+        {
+          prompt: 'Why does provision stop where it does when only ' + k + ' of ' + n + ' pay?',
+          options: shuffle([
+            { text: 'Payers compare their own benefit to the full cost and ignore the rest', ok: true },
+            { text: 'The cost of provision rises as more is provided', ok: false, why: 'Cost is flat here. The line is horizontal.' },
+            { text: 'Producers do not know the surveillance exists', ok: false, why: 'This is not an information problem. Everyone knows and still waits for someone else to pay.' },
+            { text: 'One firm controls supply and restricts it', ok: false, why: 'That would be seller power, with a marginal revenue curve below demand.' }
+          ], 32),
+          explain: 'Nonpayers get the benefit anyway, so the payers weigh only their own slice of value against the whole cost.'
+        },
+        numQ('How much surveillance goes unprovided compared with the efficient level?',
+          gap,
+          [{ v: Qk, why: 'That is what actually gets provided.' },
+           { v: Qe, why: 'That is the efficient level itself.' },
+           { v: c, why: 'That is the cost per unit, read off the vertical axis.' }],
+          'units',
+          'Distance between the two marked points on the cost line.', 33)
+      ]
+    };
+  }
+};
+
+/* =============================================================
+   4. COMMON-POOL RESOURCE
+   ============================================================= */
+var cpr = {
+  id: 'cpr',
+  name: 'Common-pool resource',
+  group: 'Common-pool resource',
+  tab: 'Common pool',
+  context: 'An aquifer under a shared irrigation district. Each additional well is rival, drawing water others cannot use, and nobody can be kept out.',
+  xLabel: 'Effort (wells pumping)',
+  yLabel: 'Dollars per unit of effort',
+  box: { xMin: 0, xMax: 100, yMin: -60, yMax: 110 },
+  controls: [
+    { key: 'c', label: 'Cost per unit of effort', min: 10, max: 70, step: 10, def: 40, unit: '$', hint: 'Cheaper pumping pulls more entrants into the aquifer' },
+    { key: 'cap', label: 'Effort cap (quota)', min: 10, max: 90, step: 5, def: 90, unit: '', hint: 'Slide left to restrict access and watch the rent reappear' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 100, c = p.c;
+    var Eopen = Math.max(0, a - c), Eeff = Math.max(0, (a - c) / 2);
+    var E = Math.min(p.cap, Eopen);
+    var rent = (a - E) * E - c * E;
+    var maxRent = (a - Eeff) * Eeff - c * Eeff;
+    var gap = Eopen - Eeff;
+    var series = [
+      { id: 'avp', name: 'Average value per unit', pts: line(a, -1, box), kind: 'driver', anchor: at(a, -1, box.xMax * 0.86) },
+      { id: 'mvp', name: 'Value added by the last unit', pts: line(a, -2, box), kind: 'truth', anchor: at(a, -2, box.xMax * 0.72) },
+      { id: 'c', name: 'Cost per unit of effort', pts: line(c, 0, box), kind: 'cost', anchor: at(c, 0, box.xMax * 0.05) }
+    ];
+    var shade = (E > Eeff + 0.01) ? { pts: [[Eeff, c], [E, c], [E, a - 2 * E]], label: 'DWL', value: (0.5 * (E - Eeff) * Math.abs(c - (a - 2 * E))) } : null;
+    var pts = [
+      { id: 'm', name: (p.cap < Eopen ? 'Effort under the cap' : 'Open-access effort'), x: E, y: c },
+      { id: 'e', name: 'Efficient effort', x: Eeff, y: c }
+    ];
+    return {
+      box: box, series: series, shade: shade, points: pts,
+      wedge: (E > Eeff + 0.01) ? { x: E, y1: a - 2 * E, y2: c, note: 'loss on the last unit' } : null,
+      stats: [
+        { k: 'Open-access effort', v: fmt(Eopen) },
+        { k: 'Efficient effort', v: fmt(Eeff) },
+        { k: 'Effort in use now', v: fmt(E) },
+        { k: 'Rent earned now', v: money(rent) },
+        { k: 'Rent available at best', v: money(maxRent) }
+      ],
+      direction: 'Too much',
+      tell: 'Entry continues until the average return, not the marginal return, equals cost. Each new well ignores the water it takes from the others, so effort runs past the point where the last well adds anything.',
+      fix: 'Define and enforce rights: quotas, permits, or pricing that cap effort at ' + fmt(Eeff) + '. The rent that open access burns up, ' + money(maxRent) + ', is what the rule recovers.',
+      questions: [
+        dxQ('Common-pool resource', [
+            { t: 'Negative externality', why: 'The damage is an externality, but the graph tracks effort against average and marginal returns, which is the open-access signature.' },
+            { t: 'Public good', why: 'A public good is nonrival. Every extra well here takes water the next one cannot have.' },
+            { t: 'Market power (buyer)', why: 'Buyer power needs a curve above supply. There is no supply curve on this graph.' }
+          ], null, 13904),
+        {
+          prompt: 'Entry stops where the cost line crosses the flatter curve, not the steeper one. Why?',
+          options: shuffle([
+            { text: 'A new entrant earns the average return, not the return the last well adds', ok: true },
+            { text: 'The steeper curve is the supply of wells', ok: false, why: 'Both curves are returns from the resource. Neither is a supply curve.' },
+            { text: 'Entrants cannot observe the marginal curve', ok: false, why: 'Even knowing it perfectly, an entrant is paid the average, so the incentive does not change.' },
+            { text: 'The cost line is too low', ok: false, why: 'Lowering cost worsens the overuse but does not explain which curve governs entry.' }
+          ], 41),
+          explain: 'Nobody is charged for the water they take from their neighbors, so entry keeps going while average return covers cost.'
+        },
+        {
+          prompt: 'At open-access effort, what has happened to the value the resource could have generated?',
+          options: shuffle([
+            { text: 'It has been competed away entirely', ok: true },
+            { text: 'It has been transferred to consumers as lower prices', ok: false, why: 'Nothing here transfers value to anyone. It is dissipated.' },
+            { text: 'It is captured by the earliest entrants', ok: false, why: 'With open access, later entry pushes returns down for everyone, including the first ones in.' },
+            { text: 'It grows because more effort produces more output', ok: false, why: 'Output does rise for a while, but the extra cost outruns it.' }
+          ], 42),
+          explain: 'Where the cost line meets the average curve, total value equals total cost. The rent is gone.'
+        },
+        numQ('How much effort would a quota have to remove to reach the efficient level?',
+          gap,
+          [{ v: Eopen, why: 'That is total open-access effort, not the excess.' },
+           { v: Eeff, why: 'That is the efficient level itself.' },
+           { v: c, why: 'That is a dollar cost on the vertical axis.' }],
+          'units of effort',
+          'Distance between the open-access point and the efficient point on the cost line.', 43)
+      ]
+    };
+  }
+};
+
+/* =============================================================
+   5. MARKET POWER, SELLER SIDE
+   ============================================================= */
+var monopoly = {
+  id: 'monopoly',
+  name: 'Market power (seller)',
+  group: 'Market power (seller)',
+  tab: 'Seller power',
+  tryThis: 'Try this: add sellers one at a time and watch price, quantity, and DWL converge on the competitive outcome.',
+  context: 'A patented seed trait with no close substitute, shown with a stylized symmetric Cournot quantity-competition model. What growers pay turns on how many sellers compete for the sale.',
+  xLabel: 'Bags of seed sold',
+  yLabel: 'Dollars per bag',
+  box: { xMin: 0, xMax: 110, yMin: 0, yMax: 125 },
+  controls: [
+    { key: 'n', label: 'Sellers competing', min: 1, max: 8, step: 1, def: 1, unit: '', hint: 'Stylized symmetric Cournot competition: each added seller holds a smaller share, so its perceived MR moves toward demand' },
+    { key: 'c', label: 'Cost of one more bag', min: 0, max: 40, step: 10, def: 20, unit: '$', hint: 'Constant marginal cost, drawn flat' }
+  ],
+  compute: function (p) {
+    var q0 = 80, c = p.c, b = 1, n = Math.max(1, p.n);
+    var choke = c + b * q0;
+    var box = { xMin: 0, xMax: 110, yMin: 0, yMax: Math.max(50, Math.ceil((choke + 20) / 10) * 10) };
+    var Q = q0 * n / (n + 1), P = c + b * q0 / (n + 1);
+    var Qc = q0, markup = P - c, gap = Qc - Q;
+    var elastSeller = markup > 0.001 ? n * P / (b * Q) : Infinity;
+    var dwl = 0.5 * gap * markup;
+    var series = [
+      { id: 'd', name: 'Demand', pts: line(choke, -b, box), kind: 'value', anchor: at(choke, -b, box.xMax * 0.62) },
+      { id: 'mr', name: 'MR', pts: line(choke, -b * (1 + 1 / n), box), kind: 'driver', anchor: Object.assign(at(choke, -b * (1 + 1 / n), box.xMax * 0.95), { side: 'below' }) },
+      { id: 'mc', name: 'MC', pts: line(c, 0, box), kind: 'cost', anchor: Object.assign(at(c, 0, box.xMax * 0.95), { align: 'end' }) }
+    ];
+    var shade = (markup > 0.01) ? { pts: [[Q, P], [Q, c], [Qc, c]], label: 'DWL', value: dwl } : null;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (markup > 0.01) ? { x: Q, y1: c, y2: P, note: 'price above cost' } : null,
+      letters: buildLettersSP(choke, c, q0),
+      areas: [
+        { kind: 'cs', label: 'CS', who: 'growers', value: 0.5 * (choke - P) * Q, pts: [[0, choke], [Q, P], [0, P]] },
+        { kind: 'ps', label: 'PS', who: 'the seller, profit over cost', value: markup * Q, pts: [[0, c], [0, P], [Q, P], [Q, c]] }
+      ],
+      points: [
+        { id: 'm', name: n === 1 ? 'What the seller chooses' : 'What the sellers choose', x: Q, y: P },
+        { id: 'e', name: 'Competitive outcome', x: Qc, y: c }
+      ],
+      stats: [
+        { k: 'Quantity sold', v: fmt(Q) },
+        { k: 'Price charged', v: money(P) },
+        { k: 'Price above cost', v: money(markup) },
+        { k: 'Markup as a share of price', v: P > 0 ? fmt(100 * markup / P) + '%' : '0%' },
+        { k: 'Elasticity facing one seller', v: isFinite(elastSeller) ? fmt(elastSeller) : 'flat' },
+        { k: 'Competitive quantity', v: fmt(Qc) }
+      ],
+      direction: 'Too little',
+      tell: 'A second downward line, MR, sits below demand. Selling one more bag pushes the price down on the bags a seller already has, so each one stops where that lower line meets cost rather than where demand does. How far below demand it sits depends on how much of the market one seller holds.',
+      fix: 'Add sellers: generic entry at patent expiry, open licensing, antitrust enforcement. A rival trait growers can switch to does the same work from the demand side. Price or fee regulation attacks the markup directly instead of the structure behind it.',
+      questions: [
+        dxQ('Market power (seller)', [
+          { t: 'Market power (buyer)', why: 'Buyer power puts the extra curve above supply and pushes the price down. This one sits below demand and pushes the price up.' },
+          { t: 'Negative externality', why: 'That needs a second cost curve above the first. Cost here is a single flat line.' },
+          { t: 'Information problem', why: 'Buyers here know exactly what they are getting. They just have nowhere else to buy it.' }
+        ], null, 13905),
+        {
+          prompt: 'MR is the revenue a seller gets from one more bag. Why does the market land where MR meets cost rather than where demand does?',
+          options: shuffle([
+            { text: 'Selling one more bag lowers the price on the bags a seller already has', ok: true },
+            { text: 'MR is the cost of an extra bag', ok: false, why: 'Cost is the flat line, MC. MR is the steeper downward line.' },
+            { text: 'Buyers refuse to pay more than MR shows', ok: false, why: 'What buyers will pay is the demand curve, and it sits above MR.' },
+            { text: 'Regulation caps output at that level', ok: false, why: 'Nothing forces this. The sellers pick it.' }
+          ], 51),
+          explain: 'Extra revenue from a sale falls short of the price by the amount the price drops on existing sales. The more of the market a seller holds, the bigger that drag.'
+        },
+        {
+          prompt: 'Sellers are added to the market. What happens on this graph?',
+          options: shuffle([
+            { text: 'MR swings up toward demand and the market slides out to the competitive point', ok: true },
+            { text: 'Demand shifts right because more sellers means more buyers', ok: false, why: 'Growers\u2019 willingness to pay has not changed. What changed is how much one seller\u2019s extra bag moves the price.' },
+            { text: 'The cost line falls because sellers compete on cost', ok: false, why: 'Cost per bag is a technology question. Competition changes the markup over that cost, not the cost.' },
+            { text: 'Nothing, since each seller still maximizes its own profit', ok: false, why: 'Each still maximizes profit, but each now holds a smaller share, so its own extra bag drags the price down less.' }
+          ], 55),
+          explain: 'In this Cournot model, as the number of symmetric sellers grows, each seller becomes small relative to the market, MR approaches demand, price approaches cost, and total quantity approaches the competitive level.'
+        },
+        numQ('How far above the cost of one more bag is the price?',
+          markup,
+          [{ v: P, why: 'That is the price itself, not the distance above cost.' },
+           { v: gap, why: 'That is the shortfall in bags, measured horizontally.' },
+           { v: Q, why: 'That is the quantity sold.' }],
+          'per bag',
+          'Read the bracket at the chosen quantity: the vertical distance from the flat cost line up to the price.', 53)
+      ]
+    };
+  }
+};
+
+/* =============================================================
+   6. MARKET POWER, BUYER SIDE
+   ============================================================= */
+var monopsony = {
+  id: 'monopsony',
+  name: 'Market power (buyer)',
+  group: 'Market power (buyer)',
+  tab: 'Buyer power',
+  tryThis: 'Try this: add packers and watch the price feeders get rise. Then try a price floor instead and compare.',
+  context: 'Cattle feeders inside a hauling radius, shown with a stylized symmetric Cournot oligopsony model. With one packing plant in range, the plant recognizes that buying more cattle requires bidding up the price on cattle it was already buying. At the default it stops at 20 head where value to the plant meets marginal factor cost (MFC) at $80, even though the market price paid to feeders is only $40. MFC is the buyer\u2019s marginal expenditure, not the cattle\u2019s social opportunity cost; that opportunity cost is read from the supply curve. More packers reduce each buyer\u2019s influence on price and push the outcome toward 30 head at $60.',
+  xLabel: 'Head of cattle bought',
+  yLabel: 'Dollars per head',
+  box: { xMin: 0, xMax: 70, yMin: 0, yMax: 180 },
+  controls: [
+    { key: 'n', label: 'Packers bidding for these cattle', min: 1, max: 6, step: 1, def: 1, unit: '', hint: 'Stylized symmetric Cournot oligopsony: more bidders reduce each plant\u2019s influence on the market price, moving MFC toward supply' },
+    { key: 'w', label: 'Price floor (minimum bid)', min: 0, max: 100, step: 5, def: 0, unit: '$', hint: 'A well-placed floor can raise both the price paid and purchases toward the competitive outcome; a floor above the competitive price eventually reduces purchases' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 120, s = 2, n = Math.max(1, p.n), w = p.w;
+    var mfcSlope = s * (1 + 1 / n);
+    var Qn = a / (2 + mfcSlope), wn = s * Qn;
+    var Qc = a / (2 + s), wc = s * Qc;
+    var floorOn = w > wn;
+    var Q = floorOn ? Math.min((a - w) / 2, w / s) : Qn;
+    var W = floorOn ? w : wn;
+    var vmpQ = a - 2 * Q, gap = Qc - Q;
+    var dwl = Math.max(0, a * (Qc - Q) - (Qc * Qc - Q * Q) - 0.5 * s * (Qc * Qc - Q * Q));
+    var series = [
+      { id: 'vmp', name: 'Value to the plant (VMP)', pts: line(a, -2, box), kind: 'value', anchor: at(a, -2, box.xMax * 0.75) },
+      { id: 's', name: 'Supply of cattle (S)', pts: line(0, s, box), kind: 'cost', anchor: Object.assign(at(0, s, box.xMax * 0.82), { side: 'below' }) },
+      { id: 'mfc', name: 'Marginal factor cost (MFC)', pts: line(0, mfcSlope, box), kind: 'driver', anchor: at(0, mfcSlope, box.xMax * 0.32) }
+    ];
+    if (floorOn) series.push({ id: 'fl', name: 'Price floor', pts: line(w, 0, box), kind: 'policy', anchor: at(w, 0, box.xMax * 0.9) });
+    var shade = (gap > 0.01) ? { pts: [[Q, a - 2 * Q], [Q, s * Q], [Qc, wc]], label: 'DWL', value: dwl } : null;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (Math.abs((a - 2 * Q) - s * Q) > 0.01) ? { x: Q, y1: s * Q, y2: a - 2 * Q, note: floorOn ? (w <= wc ? 'remaining buyer-power gap at the floor kink' : 'value above cost, blocked by an over-high floor') : 'value above supply cost, left unrealized by buyer power' } : null,
+      areas: [
+        { kind: 'cs', label: 'CS', who: 'the plant, the buyer here', value: a * Q - Q * Q - W * Q, pts: [[0, a], [Q, vmpQ], [Q, W], [0, W]] },
+        { kind: 'ps', label: 'PS', who: 'feeders', value: W * Q - 0.5 * s * Q * Q, pts: [[0, 0], [0, W], [Q, W], [Q, s * Q]] }
+      ],
+      points: [
+        { id: 'm', name: floorOn ? 'Outcome under the floor' : 'What the plants choose', x: Q, y: W, side: 'upright' },
+        { id: 'e', name: 'Competitive outcome', x: Qc, y: wc }
+      ],
+      stats: [
+        { k: 'Head bought', v: fmt(Q) },
+        { k: 'Price paid', v: money(W) },
+        { k: 'Worth to the plant', v: money(vmpQ) },
+        { k: 'Competitive outcome', v: fmt(Qc) + ' head at ' + money(wc) }
+      ],
+      direction: 'Too little',
+      tell: 'The steepest line sits above supply, not below demand. Bidding for one more head raises the price paid on every head, so the plant buys less and pays less than a competitive market would. Add bidders and that line swings down toward supply, because each plant\u2019s own purchases move the price less.',
+      fix: 'Take away the leverage: more buyers in hauling distance, price reporting and transparency rules, antitrust enforcement, producer bargaining associations, or limits on captive supply. In this model, a price floor set between the monopsony price and the competitive price can raise both the price feeders receive and the number of cattle purchased; a floor above the competitive price becomes restrictive and reduces purchases.',
+      questions: [
+        dxQ('Market power (buyer)', [
+          { t: 'Market power (seller)', why: 'Seller power puts the extra curve below demand and raises the price. This one sits above supply and lowers the price paid.' },
+          { t: 'Common-pool resource', why: 'Nothing is being over-extracted here. The problem is too few purchases, not too many.' },
+          { t: 'Information problem', why: 'Both sides can see the cattle. What is missing is a second buyer.' }
+        ], null, 13906),
+        {
+          prompt: 'One line sits above the supply curve and rises faster. What is it?',
+          options: shuffle([
+            { text: 'The buyer\u2019s marginal expenditure on one more head, including the higher payments triggered on cattle it was already buying', ok: true },
+            { text: 'The plant\u2019s revenue from processing one more head', ok: false, why: 'That is the downward-sloping line. This one rises.' },
+            { text: 'Supply after a tax', ok: false, why: 'A tax shifts supply up in parallel. This line has a different slope, which is the giveaway.' },
+            { text: 'The price feeders demand', ok: false, why: 'What feeders will accept is the supply curve itself, the flatter of the two.' }
+          ], 61),
+          explain: 'To get one more head, a plant must raise its bid, and that higher bid applies to cattle it was already buying. MFC therefore exceeds the supply price. The extra payments to existing sellers are transfers, so MFC is the buyer\u2019s marginal expenditure, not the social opportunity cost of the marginal head.'
+        },
+        {
+          prompt: 'Another packer opens inside the hauling radius. What happens on this graph?',
+          options: shuffle([
+            { text: 'The steep line swings toward supply, and the price feeders get rises', ok: true },
+            { text: 'Supply shifts right because feeders sell more', ok: false, why: 'Feeders\u2019 willingness to sell has not changed. What changed is how much one buyer\u2019s bidding moves the price.' },
+            { text: 'The value curve shifts up because plants compete for cattle', ok: false, why: 'A head is worth the same to each plant. Competition changes what they must pay, not what it is worth.' },
+            { text: 'Nothing, since each plant still bids to maximize its own profit', ok: false, why: 'Each still maximizes profit, but each now accounts for a smaller share of purchases, so its own bid moves the market price less.' }
+          ], 64),
+          explain: 'With more bidders, one plant\u2019s purchases move the market price less, so its marginal expenditure curve moves toward supply. In this stylized oligopsony model, enough bidders push the outcome toward the competitive quantity and price.'
+        },
+        numQ('At the chosen quantity, how far apart are the price paid and the value of that head to the plant?',
+          Math.abs(vmpQ - W),
+          [{ v: W, why: 'That is the price paid, not the gap.' },
+           { v: vmpQ, why: 'That is the value to the plant, not the gap.' },
+           { v: Math.abs(gap), why: 'That is the shortfall in head bought, measured horizontally.' }],
+          'per head',
+          'Read the bracket: the vertical distance at the chosen quantity between the value curve and the price actually paid.', 63)
+      ]
+    };
+  }
+};
+
+/* =============================================================
+   7. ASYMMETRIC INFORMATION
+   ============================================================= */
+var info = {
+  id: 'info',
+  name: 'Information problem',
+  group: 'Information problem',
+  tab: 'Information',
+  tryThis: 'Try this: raise the share certified and watch the pooled-price problem dissolve.',
+  context: 'Buyers shopping for a credence attribute such as organic or humanely raised. Sellers know what they produced. Buyers cannot tell by looking.',
+  xLabel: 'Quantity of the high-quality product',
+  yLabel: 'Dollars per unit',
+  box: { xMin: 0, xMax: 70, yMin: 0, yMax: 110 },
+  controls: [
+    { key: 'pbar', label: 'Price buyers offer when they cannot tell', min: 30, max: 70, step: 10, def: 50, unit: '$', hint: 'An average price for an unknown mix of quality' },
+    { key: 'g', label: 'Share of sellers certified', min: 0, max: 100, step: 25, def: 0, unit: '%', hint: 'Certification lets buyers pay for what they actually get' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 100, b = 40, pbar = p.pbar, g = p.g / 100;
+    var Qfull = (a - b) / 2, Pfull = b + Qfull;
+    var Q = Math.max(0, (g * a + (1 - g) * pbar - b) / (1 + g));
+    var P = b + Q;
+    var gap = Qfull - Q;
+    var dwl = 0.5 * Math.abs(gap) * Math.abs((a - Q) - P);
+    var series = [
+      { id: 'dv', name: 'Value if quality is verified', pts: line(a, -1, box), kind: 'truth', anchor: at(a, -1, box.xMax * 0.90) },
+      { id: 'db', name: 'Offer when quality is unknown', pts: line(pbar, 0, box), kind: 'driver', anchor: at(pbar, 0, box.xMax * 0.50) },
+      { id: 's', name: 'Sellers of high quality', pts: line(b, 1, box), kind: 'cost', anchor: at(b, 1, box.xMax * 0.62) }
+    ];
+    if (g > 0) series.push({ id: 'de', name: 'Offer with ' + p.g + '% certified', pts: line(g * a + (1 - g) * pbar, -g, box), kind: 'policy', anchor: at(g * a + (1 - g) * pbar, -g, box.xMax * 0.32) });
+    var shade = (gap > 0.01) ? { pts: [[Q, P], [Q, a - Q], [Qfull, Pfull]], label: 'DWL', value: dwl } : null;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (Math.abs((a - Q) - P) > 0.01) ? { x: Q, y1: P, y2: a - Q, note: 'value buyers cannot see' } : null,
+      areas: [
+        { kind: 'cs', label: 'CS', who: 'buyers, on units that do trade', value: a * Q - 0.5 * Q * Q - P * Q, pts: [[0, a], [Q, a - Q], [Q, P], [0, P]] },
+        { kind: 'ps', label: 'PS', who: 'sellers of high quality', value: 0.5 * (P - b) * Q, pts: [[0, b], [0, P], [Q, P]] }
+      ],
+      points: [
+        { id: 'm', name: 'What actually trades', x: Q, y: P },
+        { id: 'e', name: 'What would trade with verified quality', x: Qfull, y: Pfull }
+      ],
+      stats: [
+        { k: 'High-quality units traded', v: fmt(Q) },
+        { k: 'With verified quality', v: fmt(Qfull) },
+        { k: 'Shortfall', v: fmt(gap) + ' units' },
+        { k: 'Value of the last unit traded', v: money(a - Q) }
+      ],
+      direction: 'Too little',
+      tell: 'One demand line is flat. Buyers pay the same for everything because they cannot tell products apart, so sellers whose costs sit above that flat price walk away and the good stuff never reaches the market.',
+      fix: 'Make quality visible: certification and labels, third-party inspection, standards, or warranties. Every point of certification pulls the offer curve toward what buyers would actually pay.',
+      questions: [
+        dxQ('Information problem', [
+            { t: 'Market power (seller)', why: 'A flat line at the price buyers offer is not a marginal revenue curve, and no seller here is choosing to restrict output.' },
+            { t: 'Positive externality', why: 'That would need a benefit curve above demand with both sloping down. One of these lines is flat, which is the giveaway.' },
+            { t: 'Public good', why: 'Quality here is rival and excludable. The problem is that buyers cannot verify it.' }
+          ], null, 13907),
+        {
+          prompt: 'One of the demand lines is horizontal. What does a flat line mean here?',
+          options: shuffle([
+            { text: 'Buyers pay one price regardless of quality because they cannot observe it', ok: true },
+            { text: 'Buyers will take unlimited quantity at any price', ok: false, why: 'The flat line comes from an inability to distinguish quality, not from unlimited appetite.' },
+            { text: 'Sellers have agreed to a fixed price', ok: false, why: 'No agreement is needed. Buyers cannot pay for quality they cannot verify.' },
+            { text: 'The government has set the price', ok: false, why: 'This price emerges from buyer beliefs about an unknown mix.' }
+          ], 71),
+          explain: 'A single pooled price for an unknown mix is the signature of asymmetric information on a graph.'
+        },
+        {
+          prompt: 'Who leaves this market first?',
+          options: shuffle([
+            { text: 'Sellers whose costs sit above the pooled price', ok: true },
+            { text: 'Buyers who value quality most', ok: false, why: 'Those buyers stay and would happily pay more. They just cannot verify what they are buying.' },
+            { text: 'The lowest-cost sellers', ok: false, why: 'They are the ones who can still profit at the pooled price, so they stay.' },
+            { text: 'Nobody leaves, the market just shrinks in price', ok: false, why: 'Quantity falls precisely because high-cost, high-quality sellers exit.' }
+          ], 72),
+          explain: 'The pooled price is below what good product costs to produce, so the top of the quality range exits and the average falls further.'
+        },
+        numQ('How many high-quality units go untraded compared with a market where quality is verified?',
+          gap,
+          [{ v: Q, why: 'That is what still trades.' },
+           { v: Qfull, why: 'That is the verified-quality quantity itself.' },
+           { v: pbar, why: 'That is the pooled price in dollars.' }],
+          'units',
+          'Horizontal distance between the two marked points.', 73)
+      ]
+    };
+  }
+};
+
+function computeModel(f, p) {
+  var m = f.compute(p);
+  m.questions.forEach(function (q) { if (q.explain === null || q.explain === undefined) q.explain = m.tell; });
+  return m;
+}
+
+
+var posext2 = {
+  id: 'posext2',
+  name: 'Positive externality (production)',
+  group: 'Positive externality',
+  tab: 'Positive externality (bees)',
+  tryThis: 'Try this: raise the pollination value, then subsidize until the market reaches the efficient quantity.',
+  context: 'The classic beekeeping case, a production-side positive externality: an apiary sells honey, and its bees pollinate the orchards next door for free. At the default $20 pollination value, one more unit of honey at Q = 40 costs the apiary $60 to produce but creates $20 of pollination benefit for nearby orchards, so the cost to society is 60 \u2212 20 = $40.',
+  xLabel: 'Honey produced (units)',
+  yLabel: 'Dollars per unit',
+  box: { xMin: 0, xMax: 90, yMin: 0, yMax: 120 },
+  controls: [
+    { key: 'e', label: 'Pollination value per unit', min: 0, max: 40, step: 5, def: 20, unit: '$', hint: 'Orchard value created alongside each unit of honey, billed to nobody' },
+    { key: 's', label: 'Subsidy per unit', min: 0, max: 40, step: 5, def: 0, unit: '$', hint: 'Slide until the private cost curve drops onto the social one' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 100, b = 20, e = p.e, s = p.s;
+    var Qm = (a - b + s) / 2, Pm = a - Qm;
+    var Qe = (a - b + e) / 2, Pe = a - Qe;
+    var gap = Qe - Qm, dwl = 0.5 * Math.abs(e - s) * Math.abs(gap);
+    var clipY = function (pts) { return clipHP(pts, function (q) { return q[1]; }); };
+    var series = [
+      { id: 'd', name: 'Demand for honey', pts: line(a, -1, box), kind: 'value', anchor: at(a, -1, box.xMax * 0.72) },
+      { id: 'mpc', name: 'Private cost (MPC)', pts: line(b, 1, box), kind: 'driver', anchor: at(b, 1, box.xMax * 0.86) },
+      { id: 'msc', name: 'Cost to society (MSC)', pts: line(b - e, 1, box), kind: 'truth', anchor: Object.assign(at(b - e, 1, box.xMax * 0.93), { side: 'below' }) }
+    ];
+    if (s > 0) series.push({ id: 'sub', name: 'Private cost after the subsidy', pts: line(b - s, 1, box), kind: 'policy', anchor: Object.assign(at(b - s, 1, box.xMax * 0.55), { side: 'below' }) });
+    var shade = (Math.abs(gap) > 0.01) ? { pts: [[Qm, Pm], [Qm, b - e + Qm], [Qe, Pe]], label: 'DWL', value: dwl } : null;
+    var csV = 0.5 * (a - Pm) * Qm;
+    var psV = 0.5 * (Pm + s - b) * Qm;
+    var extV = e * Qm;
+    var netV = csV + psV + extV - s * Qm;
+    return {
+      box: box, series: series, shade: shade,
+      wedge: (Math.abs(e - s) > 0.01) ? { x: Qm, y1: b - e + Qm, y2: Pm, note: s < e ? 'spillover not fully rewarded' : 'subsidy exceeds spillover value' } : null,
+      letters: buildLettersPE(a, b, e, 'supply', { buyer: 'Honey buyers', seller: 'the apiary', sellerCap: 'The apiary', unit: 'units', extNoun: 'orchards', paymech: 'because the subsidized supply expanded output' }),
+      areas: (function () {
+        var out = [];
+        out.push({ kind: 'cs', label: 'CS', who: 'honey buyers', value: csV, pts: [[0, a], [Qm, Pm], [0, Pm]] });
+        out.push({ kind: 'ps', label: 'PS', who: 'the apiary', value: psV, pts: clipY([[0, b], [0, Pm + s], [Qm, Pm + s]]) });
+        if (s > 0) out.push({ kind: 'rev', label: 'Subsidy', who: 'government pays', value: s * Qm, pts: [[0, Pm], [0, Pm + s], [Qm, Pm + s], [Qm, Pm]] });
+        if (e > 0 && Qm > 0) out.push({ kind: 'gift', label: 'Pollination', who: 'orchards, total', value: extV, pts: clipY([[0, b - e], [0, b], [Qm, b + Qm], [Qm, b - e + Qm]]) });
+        return out;
+      })(),
+      ledger: {
+        rows: (function () {
+          var r2 = [
+            { label: 'CS', sign: '+', value: csV },
+            { label: 'PS', sign: '+', value: psV },
+            { label: 'Pollination to orchards', sign: '+', value: extV }
+          ];
+          if (s > 0) r2.push({ label: 'Subsidy cost', sign: '\u2212', value: s * Qm });
+          return r2;
+        })(),
+        net: netV, best: Qe * Qe
+      },
+      points: [
+        { id: 'm', name: 'Market outcome', x: Qm, y: Pm },
+        { id: 'e', name: 'Efficient outcome', x: Qe, y: Pe }
+      ],
+      stats: [
+        { k: 'Honey produced', v: fmt(Qm) },
+        { k: 'Efficient quantity', v: fmt(Qe) },
+        { k: 'Price of honey', v: money(Pm) },
+        { k: 'Orchard value created', v: money(extV) },
+        { k: gap > 0.01 ? 'Under-production' : gap < -0.01 ? 'Over-production' : 'Gap from efficient', v: fmt(Math.abs(gap)) + ' units' }
+      ],
+      direction: gap > 0.01 ? 'Too little' : gap < -0.01 ? 'Too much' : 'Efficient',
+      tell: 'The underlying failure is a positive production externality: pollination value makes marginal social cost lie below the apiary\u2019s private cost.' + (gap > 0.01 ? ' At the current subsidy, output is still below the efficient quantity.' : gap < -0.01 ? ' The current subsidy is larger than the spillover value, so output has been pushed past the efficient quantity.' : ' The current subsidy exactly closes the wedge and output is efficient.'),
+      fix: 'A subsidy of ' + money(e) + ' per unit matches the pollination spillover in this model and puts the private incentive on the social margin.' + (s < e - 0.01 ? ' The current payment is too small, so raise it toward ' + money(e) + '.' : s > e + 0.01 ? ' The current payment is too large, so reduce it toward ' + money(e) + ' to avoid overproduction.' : ' The current payment matches the spillover.') + ' Cost-share, pollination-service contracts between apiaries and orchards, or Coasean bargaining can also reward the spillover; the contract route needs no government if the parties can identify one another and bargain at low cost.',
+      questions: [
+        dxQ('Positive externality', [
+          { t: 'Negative externality', why: 'Close, and this is the trap: there are two cost curves, but the social one runs BELOW the private one. The spillover is a benefit; without a sufficient corrective payment, the market makes too little.' },
+          { t: 'Market power (seller)', why: 'No markup here. Price sits on private cost. The problem is a benefit landing outside the market.' },
+          { t: 'Public good', why: 'Honey is rival and excludable and trades fine. Only the side effect spills.' }
+        ], null, 61),
+        {
+          prompt: 'Why does the social cost curve sit below the private cost curve?',
+          options: shuffle([
+            { text: 'Each unit of honey creates pollination value elsewhere, so its true cost to society is less than what the apiary pays', ok: true },
+            { text: 'The government subsidizes beekeeping', ok: false, why: 'The social curve exists before any policy. A subsidy would move the private curve toward it.' },
+            { text: 'Beekeeping has economies of scale', ok: false, why: 'Both curves slope up in parallel. The gap is constant, not shrinking.' },
+            { text: 'The social curve subtracts the cost of the bees', ok: false, why: 'Bee costs are inside private cost. What is subtracted is the value the bees create for the orchards.' }
+          ], 62),
+          explain: 'The vertical gap is the pollination value per unit. Private cost overstates the social cost by exactly that amount, so the market, reading the higher curve, stops short of the efficient quantity.'
+        },
+        numQ('Read the graph: how far is the market quantity from the efficient quantity?',
+          Math.abs(gap),
+          [{ v: Qm, why: 'That is the market quantity itself.' },
+           { v: Qe, why: 'That is the efficient quantity itself.' },
+           { v: Math.abs(e - s), why: 'That is the dollar wedge, measured vertically.' }],
+          'units',
+          'Count along the axis between the two marked quantities.', 64),
+        numQ('Total pollination value created at the current quantity, in dollars?',
+          extV,
+          [{ v: dwl, why: 'That is the DWL, the net value of the units that never happen. Pollination value is created on every unit that does.' },
+           { v: e, why: 'Per unit. Total is per unit times every unit produced.' },
+           { v: csV, why: 'That is consumer surplus on honey, a different beneficiary.' }],
+          '',
+          'The gold-striped band between the two cost curves, out to the current quantity.', 63)
+      ]
+    };
+  }
+};
+
+
+function buildLettersPF(a, b, f) {
+  var Qstar = (a - b) / 2, Pstar = a - Qstar;
+  var Qd = a - f, Qs = f - b;
+  var big = [[0, 0], [a + 60, 0], [a + 60, a + 60], [0, a + 60]];
+  function region(fns) { var p2 = big; fns.forEach(function (fn) { p2 = clipHP(p2, fn); }); return p2; }
+  var underD = function (p2) { return (a - p2[0]) - p2[1]; };
+  var aboveD = function (p2) { return p2[1] - (a - p2[0]); };
+  var aboveS = function (p2) { return p2[1] - (b + p2[0]); };
+  var belowS = function (p2) { return (b + p2[0]) - p2[1]; };
+  var belowF = function (p2) { return f - p2[1]; };
+  var aboveF = function (p2) { return p2[1] - f; };
+  var abovePst = function (p2) { return p2[1] - Pstar; };
+  var belowPst = function (p2) { return Pstar - p2[1]; };
+  var xGeQd = function (p2) { return p2[0] - Qd; };
+  var xLeQd = function (p2) { return Qd - p2[0]; };
+  var xGeQst = function (p2) { return p2[0] - Qstar; };
+  var xLeQst = function (p2) { return Qstar - p2[0]; };
+  var xLeQs = function (p2) { return Qs - p2[0]; };
+  var yGe0 = function (p2) { return p2[1]; };
+  var defs = {
+    A: [underD, aboveF],
+    B: [belowF, abovePst, xLeQd],
+    C: [belowPst, aboveS, xLeQd],
+    D: [underD, abovePst, xGeQd],
+    E: [belowPst, aboveS, xGeQd],
+    F: [belowS, xGeQd, xLeQst, yGe0],
+    G: [belowF, aboveD, aboveS],
+    H: [belowS, aboveD, xLeQs],
+    I: [underD, xGeQst, xLeQs, yGe0]
+  };
+  var list = [], areas = {}, polys = {};
+  Object.keys(defs).forEach(function (ch) {
+    var poly = region(defs[ch]);
+    var ar = polyArea(poly);
+    areas[ch] = ar; polys[ch] = poly;
+    if (ar > 1) {
+      var cen = polyCentroid(poly);
+      list.push({ ch: ch, poly: poly, area: ar, cx: cen[0], cy: cen[1] });
+    }
+  });
+  var csV = areas.A, psNoV = areas.B + areas.C, dwlNoV = areas.D + areas.E;
+  var psSupV = areas.B + areas.C + areas.D + areas.E + areas.G;
+  var govV = f * (Qs - Qd);
+  var netFree = Qstar * Qstar;
+  var netNo = csV + psNoV;
+  var netSup = csV + psSupV - govV;
+  var unions = {
+    cs_no: polys.A, cs_tax: polys.A,
+    ps_no: region([belowF, aboveS, xLeQd]),
+    ps_tax: region([belowF, aboveS]),
+    rev_tax: region([xGeQd, xLeQs, belowF, yGe0]),
+    rev_no: null,
+    dwl_no: region([underD, aboveS, xGeQd]),
+    dwl_tax: [[Qd, 0], [Qd, f], [Qstar, Pstar], [Qs, f], [Qs, 0]]
+  };
+  return {
+    kind: 'pf',
+    stateLabels: { no: 'Floor only', tax: 'Support: govt buys' },
+    roleNo: { A: 'cs', B: 'ps', C: 'ps' },
+    roleTax: { A: 'cs', B: 'ps', C: 'ps', D: 'ps', E: 'ps', G: 'ps', F: 'rev', H: 'rev', I: 'rev' },
+    groups: { no: ['cs', 'ps', 'dwl'], tax: ['cs', 'ps', 'rev', 'dwl'] },
+    groupLabel: { cs: 'CS', ps: 'PS', rev: 'Purchase bill', dwl: 'DWL' },
+    dwlLetters: { no: ['D', 'E'], tax: ['D', 'E', 'F', 'H', 'I'] },
+    stripeNo: [], stripeTax: [], stripeKind: 'damage',
+    list: list, areas: areas, unions: unions,
+    guides: { Ps: f, Pm: f, P0: f, Qs: Qs, Qm: Qd },
+    sums: {
+      cs: csV, psNo: psNoV, psSup: psSupV, gov: govV,
+      dwlNo: dwlNoV, dwlSup: netFree - netSup,
+      netNo: netNo, netSup: netSup, netFree: netFree,
+      Qd: Qd, Qs: Qs, Qstar: Qstar, Pstar: Pstar, f: f
+    }
+  };
+}
+
+var pricesupport = {
+  id: 'pricesupport',
+  name: 'Price support',
+  group: 'Policy: price support',
+  tab: 'Price support',
+  tryThis: 'Try this: raise the support price and watch the surplus grow at both ends, buyers taking less while producers supply more. Then open Letters and compare a bare floor with a purchase program.',
+  context: 'The government guarantees corn growers a price above where the market clears, and stands ready to buy whatever consumers will not. At the default $80 support, buyers take 20, producers supply 60, and the treasury buys the other 40 at $80 apiece: a $3,200 purchase bill. For this stylized welfare calculation, government-held corn is assigned no consumption value and storage or disposal costs are set to zero.',
+  xLabel: 'Bushels of corn',
+  yLabel: 'Dollars per bushel',
+  box: { xMin: 0, xMax: 90, yMin: 0, yMax: 120 },
+  controls: [
+    { key: 'f', label: 'Support price', min: 65, max: 95, step: 5, def: 80, unit: '$', hint: 'A guaranteed price, held up by government purchases of anything unsold' }
+  ],
+  compute: function (p) {
+    var box = this.box, a = 100, b = 20, f = p.f;
+    var Qstar = (a - b) / 2, Pstar = a - Qstar;
+    var Qd = a - f, Qs = f - b, buy = Qs - Qd;
+    var csV = 0.5 * Qd * Qd, psV = 0.5 * Qs * Qs, govV = f * buy;
+    var netFree = Qstar * Qstar;
+    var netSup = csV + psV - govV;
+    var dwl = netFree - netSup;
+    var series = [
+      { id: 'd', name: 'Demand', pts: line(a, -1, box), kind: 'value', anchor: at(a, -1, box.xMax * 0.72) },
+      { id: 's', name: 'Supply', pts: line(b, 1, box), kind: 'cost', anchor: Object.assign(at(b, 1, box.xMax * 0.88), { side: 'below' }) },
+      { id: 'f', name: 'Support price', pts: line(f, 0, box), kind: 'policy', anchor: Object.assign(at(f, 0, box.xMax * 0.97), { side: 'below', align: 'end' }) }
+    ];
+    var shade = { pts: [[Qd, 0], [Qd, f], [Qstar, Pstar], [Qs, f], [Qs, 0]], label: 'DWL', value: dwl };
+    return {
+      box: box, series: series, shade: shade,
+      wedge: { x: Qs, y1: a - Qs, y2: f, note: 'support above value on the last bushel' },
+      areas: [
+        { kind: 'cs', label: 'CS', who: 'buyers, above the support price', value: csV, pts: [[0, a], [Qd, f], [0, f]] },
+        { kind: 'ps', label: 'PS', who: 'growers, on everything they sell', value: psV, pts: [[0, b], [0, f], [Qs, f]] }
+      ],
+      ledger: {
+        rows: [
+          { label: 'CS', sign: '+', value: csV },
+          { label: 'PS', sign: '+', value: psV },
+          { label: 'Treasury purchases', sign: '\u2212', value: govV }
+        ],
+        net: netSup, best: netFree, bestLabel: 'Free market, no support'
+      },
+      letters: buildLettersPF(a, b, f),
+      points: [
+        { id: 'm', name: 'Free-market outcome', x: Qstar, y: Pstar },
+        { id: 'e', name: 'Supplied at the support', x: Qs, y: f }
+      ],
+      stats: [
+        { k: 'Support price', v: money(f) },
+        { k: 'Buyers take', v: fmt(Qd) },
+        { k: 'Producers supply', v: fmt(Qs) },
+        { k: 'Government must buy', v: fmt(buy) },
+        { k: 'Treasury cost', v: money(govV) },
+        { k: 'Free market, for comparison', v: fmt(Qstar) + ' at ' + money(Pstar) }
+      ],
+      direction: 'Too much',
+      tell: 'A horizontal policy line above where the curves cross. Held there by purchases, it splits quantity in two: buyers slide up demand and take less, producers slide up supply and make more, and the government owns the gap. The tell is the two quantities, one read off each curve at the same price.',
+      fix: 'If the goal is supporting farm incomes, fully decoupled direct payments that do not depend on current production can transfer income without distorting the planting decision. Supply controls (acreage limits) shrink the surplus the treasury must buy but create quantity distortions of their own. Letting the market price clear and compensating growers through truly production-independent payments keeps the market allocation while moving income.',
+      questions: [
+        numQ('At this support price, how many bushels must the government buy?', buy,
+          [{ v: Qs, why: 'That is everything producers supply. Buyers still take ' + fmt(Qd) + ' of it; the government only buys what is left.' },
+           { v: Qd, why: 'That is what buyers take. The government buys the gap between what is supplied and what is bought.' },
+           { v: Qstar, why: 'That is the free-market quantity, which is no longer what this market delivers.' }],
+          'bushels',
+          'Quantity supplied at the support minus quantity demanded at the support: read one off each curve at the same price.', 21),
+        numQ('What does the purchase program cost the treasury?', govV,
+          [{ v: (f - Pstar) * buy, why: 'That prices the surplus at the gap above the old equilibrium. The treasury pays the full support price for every bushel, not just the increment.' },
+           { v: f * Qs, why: 'That would be buying the entire crop. Consumers still buy ' + fmt(Qd) + ' bushels themselves.' },
+           { v: 0.5 * buy * (f - Pstar), why: 'That is a triangle. The purchase is a rectangle: ' + fmt(buy) + ' bushels at the full $' + fmt(f) + '.' }],
+          '',
+          'Bushels purchased times the support price: ' + fmt(buy) + ' \u00d7 $' + fmt(f) + '.', 22),
+        {
+          prompt: 'Same floor, but the government refuses to buy anything. How much corn trades?',
+          options: shuffle([
+            { text: fmt(Qd) + ' bushels: whatever buyers will take at $' + fmt(f), ok: true },
+            { text: fmt(Qs) + ' bushels: whatever producers want to sell', ok: false, why: 'Producers can offer it, but nobody is obliged to buy it. Without a government buyer, unsold corn is just unsold.' },
+            { text: fmt(Qstar) + ' bushels: the market finds equilibrium anyway', ok: false, why: 'The floor makes trading below $' + fmt(f) + ' illegal, and at that price buyers only want ' + fmt(Qd) + '.' }
+          ], 23),
+          explain: 'The short side of the market rules: at a price above equilibrium, quantity demanded is the binding side. That is the whole difference between a bare floor and a support: the floor rations trade down to ' + fmt(Qd) + ', while the purchase program lets producers sell all ' + fmt(Qs) + ' by making the government the buyer of last resort.'
+        },
+        {
+          prompt: 'Why is the deadweight loss bigger with the purchase program than with a bare floor?',
+          options: shuffle([
+            { text: 'The program uses real resources to grow surplus bushels that generate no modeled consumption value', ok: true },
+            { text: 'Because government spending is always a social loss', ok: false, why: 'Most of the spending is a transfer to growers, which is not a social loss. The loss is the part that buys production nobody values at its cost.' },
+            { text: 'It is not bigger: buying the surplus fixes the shortage the floor created', ok: false, why: 'The floor creates a surplus, not a shortage, and buying it makes the resource waste larger, not smaller. Compare the two DWL readouts in the Letters view.' },
+            { text: 'Because producers earn more under the program', ok: false, why: 'Producer gains are transfers, not losses. The added loss is the cost of growing and storing the extra bushels.' }
+          ], 24),
+          explain: 'A bare floor loses D and E, the blocked consumer trades between ' + fmt(Qd) + ' and ' + fmt(Qstar) + '. The purchase program also induces output beyond the competitive quantity. In this stylized ledger, government-held bushels generate no consumption benefit, so the extra production uses resources without adding modeled consumption value; storage and disposal costs are not included.'
+        }
+      ]
+    };
+  }
+};
+
+var FAILURES = [negext, posext2, pricesupport, monopoly, monopsony];
+
+
+</script>
+<script>
+/* ---------------------------------------------------------------
+   Chart builder. Pure string output so it can be rasterized and
+   checked outside the browser. Labels are placed against a running
+   list of occupied rectangles so annotations do not stack up.
+   --------------------------------------------------------------- */
+
+var PAL = {
+  ink: '#16283C',
+  cream: '#F7F2E6',
+  paper: '#FFFDF7',
+  grid: '#DED3BB',
+  muted: '#7A6E58',
+  value: '#16283C',
+  ghost: '#B4A88F',
+  driver: '#A6402A',
+  truth: '#B8860B',
+  cost: '#5A7386',
+  policy: '#2E6A4E'
+};
+var AREA_FILL = { cs: { c: '#16283C', o: 0.16 }, ps: { c: '#2E6A4E', o: 0.20 }, rev: { c: '#B8860B', o: 0.26 }, comp: { c: '#5B6B7A', o: 0.22 }, waste: { c: '#A6402A', o: 1, pattern: 'hatch' }, ext: { c: '#7A3E8F', o: 1, pattern: 'damage' }, gift: { c: '#B8860B', o: 1, pattern: 'gift' } };
+var BLIND = { value: '#16283C', driver: '#16283C', truth: '#16283C', cost: '#5A6B7A', policy: '#5A6B7A', ghost: '#B4A88F' };
+var DASH = { value: '', driver: '', truth: '', cost: '6 5', policy: '2 6', ghost: '5 5' };
+var BLIND_DASH = { value: '', driver: '10 6', truth: '', cost: '4 5', policy: '2 6', ghost: '5 5' };
+
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+function haloText(x, y, txt, opts) {
+  var a = opts.anchor || 'start', size = opts.size || 15, w = opts.weight || 600, fill = opts.fill || PAL.ink, halo = opts.halo || 4;
+  var common = 'x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + a + '" font-size="' + size + '" font-weight="' + w + '"';
+  return '<text ' + common + ' fill="none" stroke="' + PAL.paper + '" stroke-width="' + halo + '" stroke-linejoin="round">' + esc(txt) + '</text>' +
+    '<text ' + common + ' fill="' + fill + '">' + esc(txt) + '</text>';
+}
+
+function niceStep(range) {
+  var raw = range / 6, mag = Math.pow(10, Math.floor(Math.log10(raw))), n = raw / mag;
+  var step = n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10;
+  return step * mag;
+}
+
+function textRect(x, y, anchor, txt, size) {
+  var w = String(txt).length * (size || 15) * 0.58, h = 16;
+  var left = anchor === 'end' ? x - w : (anchor === 'middle' ? x - w / 2 : x);
+  return { l: left - 4, r: left + w + 4, t: y - h + 2, b: y + 4 };
+}
+
+function buildSVG(f, m, o) {
+  o = o || {};
+  var blind = !!o.blind, reveal = !!o.reveal, showNums = (o.numbers !== false);
+  var lettersOn = !!o.letters && !!m.letters && !blind;
+  var W = o.W || 860, H = o.H || 560;
+  var L = 78, R = 34, T = 30, B = 66;
+  var box = m.box;
+  var pw = W - L - R, ph = H - T - B;
+  var X = function (x) { return L + (x - box.xMin) / (box.xMax - box.xMin) * pw; };
+  var Y = function (y) { return T + ph - (y - box.yMin) / (box.yMax - box.yMin) * ph; };
+  var col = blind ? BLIND : PAL;
+  var dash = blind ? BLIND_DASH : DASH;
+  var s = [];
+  var occupied = [];
+  function taken(r) {
+    return occupied.some(function (q) { return !(r.r < q.l || r.l > q.r || r.b < q.t || r.t > q.b); });
+  }
+  function claim(r) { occupied.push(r); }
+
+  s.push('<svg viewBox="0 0 ' + W + ' ' + H + '" xmlns="http://www.w3.org/2000/svg" font-family="Inter, system-ui, sans-serif" role="img" aria-label="' + esc(f.name) + ' graph">');
+  s.push('<defs><pattern id="hatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+    '<rect width="8" height="8" fill="' + PAL.driver + '" fill-opacity="0.10"/>' +
+    '<line x1="0" y1="0" x2="0" y2="8" stroke="' + PAL.driver + '" stroke-opacity="0.45" stroke-width="2"/></pattern>' +
+    '<pattern id="damage" width="9" height="9" patternTransform="rotate(-45)" patternUnits="userSpaceOnUse">' +
+    '<line x1="0" y1="0" x2="0" y2="9" stroke="#7A3E8F" stroke-opacity="0.45" stroke-width="1.6"/></pattern>' +
+    '<pattern id="gift" width="9" height="9" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">' +
+    '<line x1="0" y1="0" x2="0" y2="9" stroke="' + PAL.truth + '" stroke-opacity="0.5" stroke-width="1.8"/></pattern></defs>');
+  s.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="' + PAL.paper + '"/>');
+
+  /* ---- values that get their own axis numbers ---- */
+  var spX = [], spY = [];
+  if (showNums) {
+    m.points.forEach(function (p) { spX.push(p.x); spY.push(p.y); });
+    if (m.wedge) { spY.push(m.wedge.y1); spY.push(m.wedge.y2); spX.push(m.wedge.x); }
+  }
+  /* curve y-intercepts, so areas stay computable in every view */
+  var icepts = [];
+  if (showNums) {
+    var gvals = (lettersOn && m.letters.guides) ? [m.letters.guides.Ps, m.letters.guides.Pm, m.letters.guides.P0] : [];
+    m.series.forEach(function (ser) {
+      if (ser.kind === 'ghost') return;
+      var q0 = ser.pts[0], q1 = ser.pts[1];
+      var sl = (q1[1] - q0[1]) / ((q1[0] - q0[0]) || 1);
+      var iy = q0[1] + sl * (box.xMin - q0[0]);
+      if (iy < box.yMin - 1e-9 || iy > box.yMax + 1e-9) return;
+      if (spY.some(function (q) { return Math.abs(Y(q) - Y(iy)) < 15; })) return;
+      if (gvals.some(function (q) { return Math.abs(Y(q) - Y(iy)) < 15; })) return;
+      if (icepts.some(function (q) { return Math.abs(Y(q) - Y(iy)) < 15; })) return;
+      icepts.push(iy);
+    });
+  }
+  function nearX(v) { return spX.some(function (q) { return Math.abs(X(q) - X(v)) < 22; }); }
+  function nearY(v) { return spY.concat(icepts).some(function (q) { return Math.abs(Y(q) - Y(v)) < 15; }); }
+
+  /* ---- grid ---- */
+  var xs = niceStep(box.xMax - box.xMin), ys = niceStep(box.yMax - box.yMin), t;
+  if (!lettersOn) {
+    for (t = Math.ceil(box.xMin / xs) * xs; t <= box.xMax + 1e-9; t += xs) {
+      s.push('<line x1="' + X(t).toFixed(1) + '" y1="' + T + '" x2="' + X(t).toFixed(1) + '" y2="' + (T + ph) + '" stroke="' + PAL.grid + '" stroke-width="1" stroke-opacity="0.55"/>');
+      if (!nearX(t)) s.push('<text x="' + X(t).toFixed(1) + '" y="' + (T + ph + 24) + '" text-anchor="middle" font-size="15" fill="' + PAL.muted + '">' + Math.round(t) + '</text>');
+    }
+    for (t = Math.ceil(box.yMin / ys) * ys; t <= box.yMax + 1e-9; t += ys) {
+      var isZero = Math.abs(t) < 1e-9;
+      s.push('<line x1="' + L + '" y1="' + Y(t).toFixed(1) + '" x2="' + (L + pw) + '" y2="' + Y(t).toFixed(1) + '" stroke="' + (isZero ? PAL.muted : PAL.grid) + '" stroke-width="1" stroke-opacity="' + (isZero ? 0.6 : 0.55) + '"/>');
+      if (!nearY(t)) s.push('<text x="' + (L - 12) + '" y="' + (Y(t) + 5).toFixed(1) + '" text-anchor="end" font-size="15" fill="' + PAL.muted + '">' + Math.round(t) + '</text>');
+    }
+  }
+  icepts.forEach(function (v) {
+    s.push('<line x1="' + (L - 6) + '" y1="' + Y(v).toFixed(1) + '" x2="' + L + '" y2="' + Y(v).toFixed(1) + '" stroke="' + PAL.muted + '" stroke-width="2"/>');
+    s.push(haloText(L - 12, Y(v) + 5, fmt(v), { anchor: 'end', weight: 700, fill: PAL.muted, halo: 5 }));
+  });
+
+  /* ---- vertical quantity instrument ---- */
+  if (m.vline) {
+    var vx = X(m.vline.x);
+    s.push('<line x1="' + vx.toFixed(1) + '" y1="' + T + '" x2="' + vx.toFixed(1) + '" y2="' + (T + ph) + '" stroke="' + PAL.policy + '" stroke-width="2.4" stroke-dasharray="7 5"/>');
+    if (!blind) {
+      s.push(haloText(vx, T + 16, m.vline.label, { anchor: 'middle', size: 13, weight: 700, fill: PAL.policy, halo: 5 }));
+      claim({ l: vx - 30, r: vx + 30, t: T + 2, b: T + 20 });
+    }
+  }
+
+  /* ---- surplus areas ---- */
+  var showAreas = !!o.areas && !!m.areas;
+  if (showAreas) {
+    m.areas.forEach(function (ar) {
+      var f2 = AREA_FILL[ar.kind] || AREA_FILL.cs;
+      var fill = f2.pattern ? 'url(#' + f2.pattern + ')' : f2.c;
+      s.push('<polygon points="' + ar.pts.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' ') +
+        '" fill="' + fill + '"' + (f2.pattern ? '' : ' fill-opacity="' + f2.o + '"') + '/>');
+    });
+  }
+
+  /* ---- shaded loss ---- */
+  if (m.shade && reveal) {
+    var poly = m.shade.pts.map(function (p) { return X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1); }).join(' ');
+    s.push('<polygon points="' + poly + '" fill="url(#hatch)" stroke="' + PAL.driver + '" stroke-opacity="0.5" stroke-width="1"/>');
+  }
+
+  /* ---- where each marked outcome's label will sit ---- */
+  var placed = m.points.map(function (p, i) {
+    var px = X(p.x), py = Y(p.y);
+    var other = m.points[1 - i] || p;
+    var ox = X(other.x), oy = Y(other.y);
+    var coincident = (Math.abs(px - ox) < 14 && Math.abs(py - oy) < 14);
+    var lbl = blind ? ('Point ' + (i + 1)) : p.name;
+    var w = lbl.length * 7.9;
+    var goRight = coincident ? true : (px >= ox);
+    var goDown = coincident ? (i === 0) : (py >= oy);
+    if (p.side === 'upright' && !coincident && Math.abs(px - ox) > 55) { goRight = true; goDown = false; }
+    if (goRight && px + 14 + w > W - 6) goRight = false;
+    if (!goRight && px - 14 - w < L + 4) goRight = true;
+    var tx = px + (goRight ? 14 : -14), ty = py + (goDown ? 26 : -18);
+    if (ty > H - B - 6) ty = py - 18;
+    if (ty < T + 14) ty = py + 26;
+    var ta = goRight ? 'start' : 'end';
+    claim(textRect(tx, ty, ta, lbl));
+    claim({ l: px - 12, r: px + 12, t: py - 12, b: py + 12 });
+    return { px: px, py: py, tx: tx, ty: ty, ta: ta, lbl: lbl };
+  });
+
+  /* ---- lettered mosaic: guides and glyph positions ---- */
+  var glyphs = [], dimChars = {};
+  if (lettersOn) {
+    var gd = m.letters.guides;
+    var seenGy = {};
+    [[gd.Ps, gd.Qs], [gd.Pm, gd.Qm], [gd.P0, gd.Qs]].filter(function (g) {
+      var key2 = g[0].toFixed(2);
+      if (seenGy[key2]) return false;
+      seenGy[key2] = true; return true;
+    }).forEach(function (g) {
+      s.push('<line x1="' + L + '" y1="' + Y(g[0]).toFixed(1) + '" x2="' + X(g[1]).toFixed(1) + '" y2="' + Y(g[0]).toFixed(1) + '" stroke="' + PAL.muted + '" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.7"/>');
+    });
+    [[gd.Qs, gd.Ps], [gd.Qm, gd.Pm]].forEach(function (g) {
+      s.push('<line x1="' + X(g[0]).toFixed(1) + '" y1="' + Y(box.yMin) + '" x2="' + X(g[0]).toFixed(1) + '" y2="' + Y(g[1]).toFixed(1) + '" stroke="' + PAL.muted + '" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.7"/>');
+    });
+    if (showNums) {
+      var ptXs = m.points.map(function (p) { return fmt(p.x); });
+      var ptYs = m.points.map(function (p) { return fmt(p.y); });
+      [gd.Qs, gd.Qm].forEach(function (v) {
+        if (ptXs.indexOf(fmt(v)) < 0) s.push(haloText(X(v), T + ph + 24, fmt(v), { anchor: 'middle', weight: 700, fill: PAL.muted, halo: 5 }));
+      });
+      [gd.Ps, gd.Pm, gd.P0].filter(function (v, i2, arr) { return arr.map(function (x) { return x.toFixed(2); }).indexOf(v.toFixed(2)) === i2; }).forEach(function (v) {
+        if (ptYs.indexOf(fmt(v)) < 0) s.push(haloText(L - 12, Y(v) + 5, fmt(v), { anchor: 'end', weight: 700, fill: PAL.muted, halo: 5 }));
+      });
+    }
+    var role = o.taxView === 'no' ? m.letters.roleNo : o.taxView === 'tax' ? m.letters.roleTax : null;
+    var grpSel = o.selGroup || null;
+    var memberOf = function (ch) {
+      if (!grpSel || !role) return false;
+      if (grpSel === 'dwl') return (m.letters.dwlLetters[o.taxView] || []).indexOf(ch) >= 0;
+      return role[ch] === grpSel;
+    };
+    m.letters.list.forEach(function (lt) {
+      var sel = o.selected === lt.ch;
+      var rk = role && role[lt.ch];
+      var member = memberOf(lt.ch);
+      var dimmed = grpSel && !member;
+      var fill = sel ? PAL.truth : (rk ? AREA_FILL[rk].c : 'transparent');
+      var fop = sel ? 0.30 : (rk ? (dimmed ? 0.03 : AREA_FILL[rk].o + 0.06) : 0);
+      s.push('<polygon data-ch="' + lt.ch + '" points="' + lt.poly.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' ') +
+        '" fill="' + fill + '" fill-opacity="' + fop + '"' +
+        ' stroke="' + (sel ? PAL.truth : PAL.muted) + '" stroke-width="' + (sel ? 2.5 : 1) + '" stroke-opacity="' + (sel ? 0.9 : (dimmed ? 0.12 : 0.35)) + '" style="cursor:pointer"/>');
+      if (dimmed) dimChars[lt.ch] = true;
+    });
+    /* the selected group painted as one dark shape with one boundary */
+    if (grpSel && m.letters.unions) {
+      var upoly = m.letters.unions[grpSel + '_' + o.taxView];
+      if (upoly && upoly.length) {
+        var uDark = m.letters.kind === 'pe' && grpSel === 'dwl' ? PAL.policy : PAL.driver;
+        var ucol = { cs: PAL.value, ps: PAL.policy, rev: PAL.truth, ext: '#7A3E8F', sub: PAL.truth, dwl: uDark }[grpSel];
+        var uop = { cs: 0.40, ps: 0.42, rev: 0.48, ext: 0.20, sub: 0.24, dwl: 0.14 }[grpSel];
+        s.push('<polygon points="' + upoly.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' ') +
+          '" fill="' + ucol + '" fill-opacity="' + uop + '" stroke="' + ucol + '" stroke-width="3.5" stroke-linejoin="round" pointer-events="none"/>');
+      }
+    }
+    var stripes = o.taxView === 'no' ? m.letters.stripeNo : o.taxView === 'tax' ? m.letters.stripeTax : [];
+    stripes.forEach(function (sp) {
+      var stripeSel = grpSel === 'ext' || grpSel === 'sub';
+      s.push('<polygon points="' + sp.map(function (q) { return X(q[0]).toFixed(1) + ',' + Y(q[1]).toFixed(1); }).join(' ') +
+        '" fill="url(#' + (m.letters.stripeKind || 'damage') + ')" pointer-events="none"' +
+        (stripeSel ? ' stroke="' + (m.letters.stripeKind === 'gift' ? PAL.truth : '#7A3E8F') + '" stroke-width="2.5" stroke-opacity="0.9"' : '') +
+        (grpSel && !stripeSel && grpSel !== 'dwl' ? ' opacity="0.35"' : '') + '/>');
+    });
+    m.letters.list.forEach(function (lt) {
+      var gx = X(lt.cx), gy0 = Y(lt.cy) + 6;
+      var dy = [0, 18, -18, 32].find(function (d) {
+        return !taken({ l: gx - 12, r: gx + 12, t: gy0 + d - 16, b: gy0 + d + 4 });
+      });
+      var gy = gy0 + (dy === undefined ? 0 : dy);
+      glyphs.push({ ch: lt.ch, x: gx, y: gy, get dim() { return !!dimChars[lt.ch]; } });
+      claim({ l: gx - 12, r: gx + 12, t: gy - 16, b: gy + 4 });
+    });
+  }
+
+  /* ---- curves ---- */
+  var badge = ['A', 'B', 'C', 'D'];
+  m.series.forEach(function (ser, i) {
+    var pieces = clipPath(ser.pts, box);
+    pieces.forEach(function (seg) {
+      s.push('<line x1="' + X(seg[0][0]).toFixed(1) + '" y1="' + Y(seg[0][1]).toFixed(1) +
+        '" x2="' + X(seg[1][0]).toFixed(1) + '" y2="' + Y(seg[1][1]).toFixed(1) +
+        '" stroke="' + col[ser.kind] + '" stroke-width="' + (ser.kind === 'cost' ? 2.4 : ser.kind === 'ghost' ? 1.6 : 3) + '"' +
+        (dash[ser.kind] ? ' stroke-dasharray="' + dash[ser.kind] + '"' : '') + ' stroke-linecap="round"/>');
+    });
+    /* keep the label on the visible stretch of its own line */
+    var vis = pieces[0] || [[box.xMin, ser.anchor.y], [box.xMax, ser.anchor.y]];
+    var xLo = Math.min(vis[0][0], vis[1][0]), xHi = Math.max(vis[0][0], vis[1][0]);
+    var inset = (xHi - xLo) * 0.07;
+    var clampX = function (xx) { return Math.min(Math.max(xx, xLo + inset), xHi - inset); };
+    var ax = clampX(ser.anchor.x);
+    var p0 = ser.pts[0], p1 = ser.pts[1];
+    var slope = (p1[1] - p0[1]) / ((p1[0] - p0[0]) || 1);
+    var yAt = function (xx) { return p0[1] + slope * (xx - p0[0]); };
+    var px = X(ax), py = Y(Math.max(box.yMin, Math.min(box.yMax, yAt(ax))));
+    var txt = blind ? badge[i] : ser.name;
+    if (blind) {
+      var bx = px + (px > L + pw * 0.62 ? -16 : 16), by = py - 14;
+      s.push('<circle cx="' + bx.toFixed(1) + '" cy="' + by.toFixed(1) + '" r="13" fill="' + PAL.paper + '" stroke="' + col[ser.kind] + '" stroke-width="2"/>');
+      s.push('<text x="' + bx.toFixed(1) + '" y="' + (by + 5).toFixed(1) + '" text-anchor="middle" font-size="15" font-weight="700" fill="' + col[ser.kind] + '">' + txt + '</text>');
+      claim({ l: bx - 15, r: bx + 15, t: by - 15, b: by + 15 });
+    } else {
+      var wGuess = txt.length * 8.7;
+      /* pinned labels sit against their own line at the anchor x, no wandering */
+      if (ser.anchor.pin) {
+        var pax = ser.anchor.x;
+        /* keep the pinned spot inside the plot vertically */
+        var slope0 = (ser.pts[1][1] - ser.pts[0][1]) / ((ser.pts[1][0] - ser.pts[0][0]) || 1);
+        var yAt0 = function (xx) { return ser.pts[0][1] + slope0 * (xx - ser.pts[0][0]); };
+        if (slope0 > 0 && yAt0(pax) > box.yMax - 6) pax = ser.pts[0][0] + (box.yMax - 6 - ser.pts[0][1]) / slope0;
+        if (slope0 < 0 && yAt0(pax) > box.yMax - 6) pax = ser.pts[0][0] + (box.yMax - 6 - ser.pts[0][1]) / slope0;
+        pax = Math.max(box.xMin + 2, Math.min(pax, box.xMax - 2));
+        var ppx = X(pax), ppy = Y(yAt0(pax));
+        var pEnd = ser.anchor.align ? (ser.anchor.align === 'end') : (ppx + 10 + wGuess > W - 6);
+        var plp = { x: ppx + (pEnd ? -6 : 6), y: ppy + (ser.anchor.dy !== undefined ? ser.anchor.dy : 5), a: pEnd ? 'end' : 'start' };
+        s.push(haloText(plp.x, plp.y, txt, { anchor: plp.a, fill: col[ser.kind], halo: 5 }));
+        claim(textRect(plp.x, plp.y, plp.a, txt));
+        return;
+      }
+      /* try the intended spot first, then the other side of the line, then
+         small vertical nudges, and only then move along the curve */
+      var xCands = [ax, clampX(box.xMax * 0.5), clampX(box.xMax * 0.74), clampX(box.xMax * 0.26), clampX(box.xMax * 0.88)];
+      var dyCands = (ser.anchor.side === 'below') ? [20, 32, -9, 44] : [-9, -24, 20, -40];
+      var prefEnd = ser.anchor.align ? (ser.anchor.align === 'end') : (px > L + pw * 0.62 || (px + 10 + wGuess > W - 6));
+      var best = null, fallback = null;
+      for (var xi = 0; xi < xCands.length && !best; xi++) {
+        var cx2 = xCands[xi], cy2 = yAt(cx2);
+        if (cy2 > box.yMax || cy2 < box.yMin) continue;
+        var cpx = X(cx2), cpy = Y(cy2);
+        for (var si = 0; si < 2 && !best; si++) {
+          var useEnd = si === 0 ? prefEnd : !prefEnd;
+          for (var di = 0; di < dyCands.length && !best; di++) {
+            var cand = { x: cpx + (useEnd ? -10 : 10), y: cpy + dyCands[di], a: useEnd ? 'end' : 'start' };
+            var rr2 = textRect(cand.x, cand.y, cand.a, txt);
+            if (rr2.l < L + 2 || rr2.r > W - 6 || rr2.t < T + 2 || rr2.b > T + ph - 2) continue;
+            if (!fallback) fallback = cand;
+            if (!taken(rr2)) best = cand;
+          }
+        }
+      }
+      var lp = best || fallback || { x: px + 10, y: py - 9, a: 'start' };
+      s.push(haloText(lp.x, lp.y, txt, { anchor: lp.a, fill: col[ser.kind], halo: 5 }));
+      claim(textRect(lp.x, lp.y, lp.a, txt));
+    }
+  });
+
+  /* ---- measured gap between the two curves ---- */
+  if (m.wedge && !lettersOn) {
+    var w2 = m.wedge, wx = X(w2.x), wyA = Y(w2.y1), wyB = Y(w2.y2);
+    var hi = Math.min(wyA, wyB), lo = Math.max(wyA, wyB);
+    s.push('<line x1="' + L + '" y1="' + hi.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y2="' + hi.toFixed(1) + '" stroke="' + PAL.driver + '" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.7"/>');
+    s.push('<line x1="' + L + '" y1="' + lo.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y2="' + lo.toFixed(1) + '" stroke="' + PAL.driver + '" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.7"/>');
+    s.push('<line x1="' + wx.toFixed(1) + '" y1="' + hi.toFixed(1) + '" x2="' + wx.toFixed(1) + '" y2="' + lo.toFixed(1) + '" stroke="' + PAL.driver + '" stroke-width="2.5"/>');
+    [hi, lo].forEach(function (yy) {
+      s.push('<line x1="' + (wx - 7).toFixed(1) + '" y1="' + yy.toFixed(1) + '" x2="' + (wx + 7).toFixed(1) + '" y2="' + yy.toFixed(1) + '" stroke="' + PAL.driver + '" stroke-width="2.5"/>');
+    });
+    if (showNums) {
+      var lab = money(Math.abs(w2.y2 - w2.y1)) + (blind ? '' : ', ' + w2.note);
+      var fullLab = lab;
+      var mid = (hi + lo) / 2 + 5;
+      var cands = [
+        { x: wx + 14, y: mid, a: 'start' },
+        { x: wx - 14, y: mid, a: 'end' },
+        { x: wx + 14, y: hi + 20, a: 'start' },
+        { x: wx + 14, y: lo - 10, a: 'start' },
+        { x: wx + 10, y: hi - 12, a: 'start' },
+        { x: wx + 10, y: lo + 24, a: 'start' },
+        { x: wx - 10, y: hi - 12, a: 'end' },
+        { x: wx - 10, y: lo + 24, a: 'end' }
+      ];
+      var chosen = null;
+      function tryLabel(text) {
+        for (var ci = 0; ci < cands.length; ci++) {
+          var cd = cands[ci], rr = textRect(cd.x, cd.y, cd.a, text);
+          if (rr.l < L + 2 || rr.r > W - 6 || rr.t < T + 2 || rr.b > T + ph - 2) continue;
+          if (!taken(rr)) return cd;
+        }
+        return null;
+      }
+      chosen = tryLabel(lab);
+      if (!chosen) { lab = money(Math.abs(w2.y2 - w2.y1)); chosen = tryLabel(lab); }
+      if (!chosen) chosen = cands[0];
+      s.push(haloText(chosen.x, chosen.y, lab, { anchor: chosen.a, weight: 700, fill: PAL.driver, halo: 5 }));
+      claim(textRect(chosen.x, chosen.y, chosen.a, lab));
+      [w2.y1, w2.y2].forEach(function (yv) {
+        s.push(haloText(L - 12, Y(yv) + 5, fmt(yv), { anchor: 'end', weight: 700, fill: PAL.driver, halo: 5 }));
+      });
+    }
+  }
+
+  /* ---- marked outcomes ---- */
+  placed.forEach(function (p) {
+    s.push('<line x1="' + p.px.toFixed(1) + '" y1="' + p.py.toFixed(1) + '" x2="' + p.px.toFixed(1) + '" y2="' + Y(box.yMin) + '" stroke="' + PAL.muted + '" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.8"/>');
+    s.push('<line x1="' + p.px.toFixed(1) + '" y1="' + p.py.toFixed(1) + '" x2="' + L + '" y2="' + p.py.toFixed(1) + '" stroke="' + PAL.muted + '" stroke-width="1" stroke-dasharray="3 4" stroke-opacity="0.8"/>');
+    s.push('<circle cx="' + p.px.toFixed(1) + '" cy="' + p.py.toFixed(1) + '" r="8" fill="' + PAL.paper + '" stroke="' + PAL.ink + '" stroke-width="3"/>');
+    s.push(haloText(p.tx, p.ty, p.lbl, { anchor: p.ta, weight: 700, halo: 5 }));
+  });
+  if (showNums) {
+    var closeX = m.points.length > 1 && Math.abs(X(m.points[0].x) - X(m.points[1].x)) < 40;
+    var closeY = m.points.length > 1 && Math.abs(Y(m.points[0].y) - Y(m.points[1].y)) < 15;
+    m.points.forEach(function (p, i) {
+      var dupX = i === 1 && fmt(p.x) === fmt(m.points[0].x);
+      var rowY = T + ph + 24 + (closeX && i === 1 ? 19 : 0);
+      if (!dupX) s.push(haloText(X(p.x), rowY, fmt(p.x), { anchor: 'middle', weight: 700, fill: PAL.ink, halo: 5 }));
+      if (!(closeY && i === 1) && !(i === 1 && fmt(p.y) === fmt(m.points[0].y))) s.push(haloText(L - 12, Y(p.y) + 5, fmt(p.y), { anchor: 'end', weight: 700, fill: PAL.ink, halo: 5 }));
+    });
+  }
+
+  /* ---- DWL label on the hatch ---- */
+  if (m.shade && reveal && showNums && !lettersOn) {
+    var scx = m.shade.pts.reduce(function (t2, q) { return t2 + X(q[0]); }, 0) / m.shade.pts.length;
+    var scy = m.shade.pts.reduce(function (t2, q) { return t2 + Y(q[1]); }, 0) / m.shade.pts.length;
+    var dlab = m.shade.label + (m.shade.value !== undefined ? ' ' + money(m.shade.value) : '');
+    var dcands = [
+      { x: scx, y: scy + 5, a: 'middle' },
+      { x: scx, y: scy - 14, a: 'middle' },
+      { x: scx, y: scy + 24, a: 'middle' },
+      { x: scx + 16, y: scy + 5, a: 'start' },
+      { x: scx - 16, y: scy + 5, a: 'end' }
+    ];
+    for (var di2 = 0; di2 < dcands.length; di2++) {
+      var dc = dcands[di2], dr = textRect(dc.x, dc.y, dc.a, dlab, 14);
+      if (dr.l < L + 2 || dr.r > W - 6 || dr.t < T + 2 || dr.b > T + ph - 2) continue;
+      if (taken(dr)) continue;
+      claim(dr);
+      s.push(haloText(dc.x, dc.y, dlab, { anchor: dc.a, size: 14, weight: 700, fill: PAL.driver, halo: 5 }));
+      break;
+    }
+  }
+
+  /* ---- area labels, only where they fit ---- */
+  if (showAreas && showNums) {
+    m.areas.forEach(function (ar) {
+      if (Math.abs(ar.value) < 0.5) return;
+      var cx3 = ar.pts.reduce(function (t2, q) { return t2 + X(q[0]); }, 0) / ar.pts.length;
+      var cy3 = ar.pts.reduce(function (t2, q) { return t2 + Y(q[1]); }, 0) / ar.pts.length;
+      var lab3 = (blind ? '' : ar.label + ' ') + money(ar.value);
+      var acands = [
+        { x: cx3, y: cy3 + 5, a: 'middle' },
+        { x: cx3, y: cy3 - 15, a: 'middle' },
+        { x: cx3, y: cy3 + 25, a: 'middle' },
+        { x: cx3, y: cy3 + 45, a: 'middle' },
+        { x: cx3 - 10, y: cy3 + 5, a: 'end' },
+        { x: cx3 + 10, y: cy3 + 5, a: 'start' }
+      ];
+      for (var ai = 0; ai < acands.length; ai++) {
+        var ac = acands[ai], rr3 = textRect(ac.x, ac.y, ac.a, lab3, 14);
+        if (rr3.l < L + 2 || rr3.r > W - 6 || rr3.t < T + 2 || rr3.b > T + ph - 2) continue;
+        if (taken(rr3)) continue;
+        claim(rr3);
+        s.push(haloText(ac.x, ac.y, lab3, { anchor: ac.a, size: 14, weight: 600, fill: (AREA_FILL[ar.kind] || AREA_FILL.cs).c, halo: 5 }));
+        break;
+      }
+    });
+  }
+
+  /* ---- letter glyphs ---- */
+  glyphs.forEach(function (g) {
+    var ga = g.dim ? ' opacity="0.22"' : '';
+    s.push('<text x="' + g.x.toFixed(1) + '" y="' + g.y.toFixed(1) + '" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="none" stroke="' + PAL.paper + '" stroke-width="5" stroke-linejoin="round" pointer-events="none"' + ga + '>' + g.ch + '</text>');
+    s.push('<text x="' + g.x.toFixed(1) + '" y="' + g.y.toFixed(1) + '" text-anchor="middle" font-family="Georgia, serif" font-size="18" font-weight="700" fill="' + PAL.ink + '" pointer-events="none"' + ga + '>' + g.ch + '</text>');
+  });
+
+  /* ---- frame ---- */
+  s.push('<line x1="' + L + '" y1="' + (T + ph) + '" x2="' + (L + pw) + '" y2="' + (T + ph) + '" stroke="' + PAL.ink + '" stroke-width="1.5"/>');
+  s.push('<line x1="' + L + '" y1="' + T + '" x2="' + L + '" y2="' + (T + ph) + '" stroke="' + PAL.ink + '" stroke-width="1.5"/>');
+  s.push('<text x="' + (L + pw / 2) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="15" font-weight="600" fill="' + PAL.ink + '">' + esc(blind ? 'Quantity' : f.xLabel) + '</text>');
+  s.push('<text transform="translate(20,' + (T + ph / 2) + ') rotate(-90)" text-anchor="middle" font-size="15" font-weight="600" fill="' + PAL.ink + '">' + esc(blind ? 'Dollars per unit' : f.yLabel) + '</text>');
+  s.push('</svg>');
+  return s.join('');
+}
+
+
+</script>
+<script>
+/* --------------------------------------------------------------
+   UI layer
+   -------------------------------------------------------------- */
+var state = {
+  needControls: true,
+  modeByFid: {},
+  fid: FAILURES[0].id,
+  params: {},
+  blind: false,
+  numbers: true,
+  loss: true,
+  areas: true,
+  coach: true,
+  letters: false,
+  letterSel: null,
+  taxView: null,
+  groupSel: null,
+  qi: 0,
+  answered: null,
+  score: { right: 0, total: 0 }
+};
+
+function $(id) { return document.getElementById(id); }
+function cur() { return FAILURES.filter(function (f) { return f.id === state.fid; })[0]; }
+function activeMode(f) {
+  f = f || cur();
+  if (!f.modes) return null;
+  var id = state.modeByFid[f.id] || f.modes[0].id;
+  return f.modes.filter(function (mm) { return mm.id === id; })[0] || f.modes[0];
+}
+function activeControls(f) {
+  f = f || cur();
+  var mm = activeMode(f);
+  return mm ? mm.controls : f.controls;
+}
+function resetParams(f) { state.params = {}; activeControls(f).forEach(function (c) { state.params[c.key] = c.def; }); }
+
+function pickFailure(id) {
+  state.fid = id;
+  state.needControls = true;
+  state.letterSel = null;
+  state.taxView = null;
+  state.groupSel = null;
+  resetParams(cur());
+  state.qi = 0; state.answered = null;
+  renderAll();
+}
+
+var TAB_SECTIONS = { negext: 'Spillovers', pricesupport: 'Policy', monopoly: 'Market structure', publicgood: 'Collective action', info: 'Information' };
+function renderTabs() {
+  $('tabs').innerHTML = FAILURES.map(function (f, i) {
+    var label = state.blind ? ('Market ' + (i + 1)) : f.tab;
+    var head = (!state.blind && TAB_SECTIONS[f.id]) ? '<div class="tabsec">' + TAB_SECTIONS[f.id] + '</div>' : '';
+    return head + '<button class="tab' + (f.id === state.fid ? ' on' : '') + '" data-id="' + f.id + '">' +
+      '<span class="tabnum">' + (i + 1) + '</span>' + label + '</button>';
+  }).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'), function (b) {
+    b.onclick = function () { pickFailure(b.getAttribute('data-id')); };
+  });
+}
+
+function renderControls() {
+  var f = cur();
+  var mm = activeMode(f);
+  var head = '';
+  if (f.modes) {
+    head = '<div id="modes">' + f.modes.map(function (md) {
+      if (md.hidden) return '';
+      return '<button data-mode="' + md.id + '" class="tvbtn mode' + (mm.id === md.id ? ' on' : '') + '">' + md.label + '</button>';
+    }).join('') + '</div>';
+  }
+  var mmTry = (activeMode(f) && activeMode(f).tryThis) || f.tryThis || '';
+  $('controls').innerHTML = head + activeControls(f).map(function (c) {
+    if (c.type === 'seg') {
+      var vSeg = state.params[c.key] || 0;
+      return '<div class="ctl"><label>' + c.label + '</label>' +
+        '<div class="segrow">' + c.options.map(function (opt, oi) {
+          return '<button data-seg="' + c.key + '" data-val="' + oi + '" class="tvbtn chip' + (vSeg === oi ? ' on' : '') + '">' + opt + '</button>';
+        }).join('') + '</div><p class="hint">' + c.hint + '</p></div>';
+    }
+    var v = state.params[c.key];
+    var pinned = letterPinActive() && LETTER_PIN[f.id][c.key] !== undefined;
+    return '<div class="ctl' + (pinned ? ' pinned' : '') + '">' +
+      '<label for="sl_' + c.key + '">' + c.label +
+      '<output id="ov_' + c.key + '">' + (c.unit === '$' ? '$' + v : v + (c.unit ? c.unit : '')) + '</output></label>' +
+      '<input type="range" id="sl_' + c.key + '" min="' + c.min + '" max="' + c.max + '" step="' + c.step + '" value="' + (pinned ? LETTER_PIN[f.id][c.key] : v) + '"' + (pinned ? ' disabled' : '') + '>' +
+      (pinned ? '<p class="hint pinnote">Pinned while Letters is on. The two state buttons above the graph play the policy; turn Letters off to use this slider.</p>' : '<p class="hint">' + c.hint + '</p>') + '</div>';
+  }).join('') + (mmTry ? '<p class="trythis">' + mmTry + '</p>' : '');
+  if (f.modes) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-mode]'), function (bx) {
+      bx.onclick = function () {
+        state.modeByFid[f.id] = bx.getAttribute('data-mode');
+        resetParams(f);
+        state.needControls = true;
+        state.answered = null; state.letterSel = null; state.taxView = null; state.groupSel = null;
+        if (!activeControls(f).some(function (c2) { return true; })) {}
+        renderControls();
+        renderAll();
+      };
+    });
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-seg]'), function (bx) {
+    bx.onclick = function () {
+      state.params[bx.getAttribute('data-seg')] = parseInt(bx.getAttribute('data-val'), 10);
+      state.answered = null;
+      renderControls();
+      renderAll();
+    };
+  });
+  activeControls(f).forEach(function (c) {
+    if (c.type === 'seg') return;
+    var el = $('sl_' + c.key);
+    if (!el) return;
+    el.oninput = function () {
+      state.params[c.key] = parseFloat(el.value);
+      state.answered = null;
+      var ov = $('ov_' + c.key);
+      if (ov) ov.textContent = c.unit === '$' ? '$' + el.value : el.value + (c.unit || '');
+      renderAll();
+    };
+  });
+}
+
+var LETTER_PIN = { negext: { t: 0 }, posext: { s: 0 }, posext2: { s: 0 }, monopoly: { n: 1 } };
+function letterPinActive() {
+  var f = cur();
+  if (!state.letters || !LETTER_PIN[f.id]) return false;
+  if (f.id === 'negext') { var mm = activeMode(f); if (!mm || mm.id !== 'tax') return false; }
+  return true;
+}
+function model() {
+  var f = cur(), mm = activeMode(f);
+  var p = {};
+  Object.keys(state.params).forEach(function (kk) { p[kk] = state.params[kk]; });
+  if (mm) p.mode = mm.id;
+  if (letterPinActive()) {
+    var pin = LETTER_PIN[f.id];
+    Object.keys(pin).forEach(function (kk) { p[kk] = pin[kk]; });
+  }
+  return computeModel(f, p);
+}
+
+function renderChart(m) {
+  var wrap = $('chart');
+  wrap.innerHTML = (function () {
+    var effLetters = state.letters && !!m.letters;
+    return buildSVG(cur(), m, { blind: state.blind, reveal: state.loss, numbers: state.numbers, areas: state.areas && !effLetters, letters: effLetters, selected: state.letterSel, taxView: state.taxView, selGroup: state.groupSel });
+  })();
+  var tv = $('taxview');
+  if (tv) {
+    if (state.letters && m.letters && !state.blind) {
+      tv.style.display = 'flex';
+      var chips = '';
+      if (state.taxView) {
+        chips = '<span class="chipsep"></span>' + m.letters.groups[state.taxView].map(function (grp) {
+          var gl = (state.taxView === 'tax' && m.letters.groupLabelTax && m.letters.groupLabelTax[grp]) || m.letters.groupLabel[grp];
+          return '<button data-grp="' + grp + '" class="tvbtn chip' + (state.groupSel === grp ? ' on' : '') + '">' + gl + '</button>';
+        }).join('');
+      }
+      tv.innerHTML = '<button data-tv="no" class="tvbtn' + (state.taxView === 'no' ? ' on' : '') + '">' + m.letters.stateLabels.no + '</button>' +
+        '<button data-tv="tax" class="tvbtn' + (state.taxView === 'tax' ? ' on' : '') + '">' + m.letters.stateLabels.tax + '</button>' + chips;
+      Array.prototype.forEach.call(tv.querySelectorAll('[data-grp]'), function (b) {
+        b.onclick = function () {
+          var grp = b.getAttribute('data-grp');
+          state.groupSel = (state.groupSel === grp) ? null : grp;
+          state.letterSel = null;
+          renderAll();
+        };
+      });
+      Array.prototype.forEach.call(tv.querySelectorAll('[data-tv]'), function (b) {
+        b.onclick = function () {
+          var v = b.getAttribute('data-tv');
+          state.taxView = (state.taxView === v) ? null : v;
+          state.letterSel = null;
+          state.groupSel = null;
+          renderAll();
+        };
+      });
+    } else { tv.style.display = 'none'; }
+  }
+  Array.prototype.forEach.call(wrap.querySelectorAll('[data-ch]'), function (el) {
+    el.onclick = function () {
+      var ch = el.getAttribute('data-ch');
+      if (state.taxView) {
+        var m2 = model();
+        var map = state.taxView === 'no' ? m2.letters.roleNo : m2.letters.roleTax;
+        var grp = map[ch] || ((m2.letters.dwlLetters[state.taxView] || []).indexOf(ch) >= 0 ? 'dwl' : null);
+        if (grp) {
+          state.groupSel = (state.groupSel === grp) ? null : grp;
+          state.letterSel = null;
+        } else {
+          state.letterSel = (state.letterSel === ch) ? null : ch;
+          state.groupSel = null;
+        }
+      } else {
+        state.letterSel = (state.letterSel === ch) ? null : ch;
+      }
+      renderAll();
+    };
+  });
+  renderLetterCaption(m);
+}
+
+
+function lettersOf(m, chs) {
+  return chs.filter(function (ch) { return m.letters.areas[ch] > 1; }).join('+');
+}
+function groupCaptionPE(m, grp, tv) {
+  var Ls = m.letters.sums, g = m.letters.guides;
+  if (grp === 'cs') {
+    return tv === 'no'
+      ? '<b>CS = A+B</b><span class="capval">$' + Math.round(Ls.csNo) + '</span>Value to buyers above the $' + fmt(g.Pm) + ' price.'
+      : '<b>CS = A+B+C+D+E</b><span class="capval">$' + Math.round(Ls.csSub) + '</span>' + m.letters.txt.buyer + ' now pay only $' + fmt(g.P0) + ' ' + m.letters.txt.paymech + ', so their surplus grows downward into what was seller surplus and outward onto the new ' + m.letters.txt.unit + '.';
+  }
+  if (grp === 'ps') {
+    return tv === 'no'
+      ? '<b>PS = C+H</b><span class="capval">$' + Math.round(Ls.psNo) + '</span>What ' + m.letters.txt.seller + ' earns above cost at the $' + fmt(g.Pm) + ' price.'
+      : '<b>PS = B+C+F+H</b><span class="capval">$' + Math.round(Ls.psSub) + '</span>' + m.letters.txt.sellerCap + ' now receives $' + fmt(g.Ps) + ' per unit, so its surplus grows upward into what was buyer surplus. B and C sit inside CS too. That overlap is real, and the subsidy is what pays for the same regions twice.';
+  }
+  if (grp === 'sub') {
+    return '<b>Subsidy = B+C+D+E+F+K+L</b><span class="capval">\u2212$' + Math.round(Ls.subCost) + '</span>The payment rectangle between the two prices. It funds the middle regions counted in both surpluses and the cost of the added ' + m.letters.txt.unit + '. Worth paying because the spillover it unlocks is the same size.';
+  }
+  if (grp === 'ext') {
+    return tv === 'no'
+      ? '<b>External benefit = the gold stripes</b><span class="capval">$' + Math.round(Ls.extNo) + '</span>Spillover landing on ' + m.letters.txt.extNoun + ' from the ' + fmt(g.Qm) + ' ' + m.letters.txt.unit + ' the market delivers anyway. Free, but the market cannot see it, which is why it stops short.'
+      : '<b>External benefit = the gold stripes</b><span class="capval">$' + Math.round(Ls.extSub) + '</span>Spillover on all ' + fmt(g.Qs) + ' ' + m.letters.txt.unit + '. The last stretch exists only because the payment let the deal count it.';
+  }
+  if (grp === 'dwl') {
+    return tv === 'no'
+      ? '<b>DWL = I</b><span class="capval">$' + Math.round(Ls.gain) + '</span>Units where value to everyone beats the cost of production, missing because neither party in the deal is paid for the spillover. The never-happens kind of DWL.'
+      : '<b>Gain = I</b><span class="capval">$' + Math.round(Ls.gain) + '</span>The value the subsidy created: those ' + m.letters.txt.unit + ' now exist. No deadweight loss remains.';
+  }
+  return '';
+}
+
+function groupCaptionSP(m, grp, tv) {
+  var Ls = m.letters.sums, g = m.letters.guides;
+  if (grp === 'cs') {
+    return tv === 'no'
+      ? '<b>CS = A</b><span class="capval">$' + Math.round(Ls.csMon) + '</span>Value to buyers above the one seller\u2019s $' + fmt(g.Pm) + ' price.'
+      : '<b>CS = A+B+I</b><span class="capval">$' + Math.round(Ls.csComp) + '</span>With price driven to cost, buyers capture everything under demand above cost. B arrived as lower prices, I as bags that now exist. With flat cost there is no producer surplus to split.';
+  }
+  if (grp === 'ps') {
+    return '<b>Profit = B</b><span class="capval">$' + Math.round(Ls.profit) + '</span>The markup on every bag sold. This is a transfer from buyers, not a social loss: competition moves it back, it is never destroyed. The social loss is I.';
+  }
+  if (grp === 'dwl') {
+    return '<b>DWL = I</b><span class="capval">$' + Math.round(Ls.dwl) + '</span>Bags worth more than they cost that never get made, because making them would drag the price down on all the rest. This is the actual social cost of market power. Competition would bring these trades into existence.';
+  }
+  return '';
+}
+
+function groupCaptionPF(m, grp, tv) {
+  var Ls = m.letters.sums;
+  if (grp === 'cs') {
+    return '<b>CS = A</b><span class="capval">$' + Math.round(Ls.cs) + '</span>Value to buyers above the $' + fmt(Ls.f) + ' support, on the ' + fmt(Ls.Qd) + ' bushels they still take. Identical in both versions: buyers face the same price either way.';
+  }
+  if (grp === 'ps') {
+    return tv === 'no'
+      ? '<b>PS = B+C</b><span class="capval">$' + Math.round(Ls.psNo) + '</span>Earnings above cost on the ' + fmt(Ls.Qd) + ' bushels buyers take, which is all that trades under a bare floor. B used to be consumer surplus; the higher price handed it to growers.'
+      : '<b>PS = B+C+D+E+G</b><span class="capval">$' + Math.round(Ls.psSup) + '</span>With the government buying everything unsold, growers sell all ' + fmt(Ls.Qs) + ' bushels at $' + fmt(Ls.f) + ': the whole triangle under the support line above supply. The extra pieces are funded by the purchase bill.';
+  }
+  if (grp === 'rev') {
+    return '<b>Purchase bill = D+E+F+G+H+I</b><span class="capval">\u2212$' + Math.round(Ls.gov) + '</span>The rectangle the treasury pays: ' + fmt(Ls.Qs - Ls.Qd) + ' bushels at $' + fmt(Ls.f) + '. G passes straight through to growers as surplus, canceling in the social ledger. The rest buys corn for storage: production cost F and I, plus H, bushels that cost more to grow than anyone values them.';
+  }
+  if (grp === 'dwl') {
+    return tv === 'no'
+      ? '<b>DWL = D+E</b><span class="capval">$' + Math.round(Ls.dwlNo) + '</span>The trades between ' + fmt(Ls.Qd) + ' and ' + fmt(Ls.Qstar) + ' that the floor blocks: bushels worth more to buyers than they cost to grow, illegal to trade at any price both sides would accept.'
+      : '<b>DWL = D+E+F+H+I</b><span class="capval">$' + Math.round(Ls.dwlSup) + '</span>The D+E surplus from the blocked trades still vanishes: those bushels get grown now, but they go to storage instead of to the buyers who valued them above cost, so the treasury pays for D+E while nobody consumes it. On top of that, real resources F and I grow corn that sits in storage, and every bushel past ' + fmt(Ls.Qstar) + ' costs more than it is worth to anyone (H). Bigger than the bare floor loss, because paying for waste adds to it.';
+  }
+  return '';
+}
+
+function groupCaption(m, grp, tv) {
+  if (m.letters.kind === 'pe') return groupCaptionPE(m, grp, tv);
+  if (m.letters.kind === 'pf') return groupCaptionPF(m, grp, tv);
+  if (m.letters.kind === 'sp') return groupCaptionSP(m, grp, tv);
+  var Ls = m.letters.sums, hBit = m.letters.hFull ? '' : ' part of';
+  if (grp === 'cs') {
+    return tv === 'no'
+      ? '<b>CS = ' + lettersOf(m, ['A', 'B', 'C', 'D']) + '</b><span class="capval">$' + Math.round(Ls.csNoTax) + '</span>Value to buyers above the price they pay. The striped pieces, C and D, are enjoyed by buyers but offset one for one by damage downstream.'
+      : '<b>CS = A</b><span class="capval">$' + Math.round(Ls.csTax) + '</span>Value to buyers above the taxed price. B, C, and D are no longer buyer surplus: two became revenue and D\u2019s trades no longer happen.';
+  }
+  if (grp === 'ps') {
+    return tv === 'no'
+      ? '<b>PS = ' + lettersOf(m, ['E', 'F', 'G', 'H']) + '</b><span class="capval">$' + Math.round(Ls.psNoTax) + '</span>What the feedlot keeps above its private cost. The striped pieces, F, G, and' + hBit + ' H, are matched by damage downstream.'
+      : '<b>PS = H</b><span class="capval">$' + Math.round(Ls.psTax) + '</span>What the feedlot keeps after the tax. These units are worth producing even after the full marginal damage has been internalized through the tax.';
+  }
+  if (grp === 'rev') {
+    return '<b>Tax revenue = ' + lettersOf(m, ['B', 'C', 'E', 'F']) + '</b><span class="capval">$' + Math.round(Ls.rev) + '</span>Surplus the tax converts to public money: the rectangle between what buyers pay and what the feedlot keeps, out to the efficient quantity.';
+  }
+  if (grp === 'ext') {
+    return tv === 'no'
+      ? '<b>Externality = the stripes</b><span class="capval">$' + Math.round(Ls.dmgNoTax) + '</span>Damage on every unit produced, the full band between the two cost lines. Most of it lands on top of surplus. Only I has nothing underneath.'
+      : '<b>Externality = ' + lettersOf(m, ['C', 'F']) + (m.letters.hFull ? '+H' : '+part of H') + '</b><span class="capval">$' + Math.round(Ls.dmgTax) + '</span>The pollution that remains at the efficient quantity, and it is the optimal amount given current production costs and technology: the level that maximizes net social benefit. Every stripe sits on surplus or revenue, so the damage is internalized in the production decision and no deadweight loss remains. This does not mean the downstream victims are necessarily compensated. Pushing pollution lower would destroy units worth more than everything they cost, damage included: up to ' + fmt(m.letters.guides.Qs) + ', demand runs above the social cost line. Cleaner technology is what lowers the optimal pollution level itself, by pulling the two cost lines together.';
+  }
+  if (grp === 'dwl') {
+    return '<b>DWL = I</b><span class="capval">$' + Math.round(Ls.dwl) + '</span>This area generates external cost that is not offset by CS or PS. The usual DWL story is trades that never take place; here it is trades that take place and should not. A tax equal to the damage would end them, and this loss with them.';
+  }
+  return '';
+}
+
+var LETTER_TEXT_PE = {
+  A: function (m) { return 'Buyer surplus that exists either way: value above the $' + fmt(m.letters.guides.Ps) + ' line, kept in both states.'; },
+  B: function (m) { return 'Buyer surplus with no subsidy. With the subsidy it is covered twice, counted in CS and PS both, and the payment is what funds the double coverage.'; },
+  C: function (m) { return 'Seller surplus with no subsidy. With the subsidy it too sits in both CS and PS, paid for by the subsidy rectangle.'; },
+  D: function (m) { return 'New buyer surplus the subsidy creates on the units up to ' + fmt(m.letters.guides.Qm) + ', from the price they no longer pay.'; },
+  E: function (m) { return 'New buyer surplus on the added units past ' + fmt(m.letters.guides.Qm) + '.'; },
+  F: function (m) { return 'New seller surplus on the added units: revenue above cost on output that only happens with the payment.'; },
+  K: function (m) { return 'Part of the subsidy that covers the seller\u2019s cost on the added units. A pass-through, not surplus.'; },
+  L: function (m) { return 'Part of the subsidy that covers cost on the added units. A pass-through, not surplus.'; },
+  H: function (m) { return 'Seller surplus below $' + fmt(m.letters.guides.P0) + ', kept in both states.'; },
+  I: function (m) { return 'The value at stake: on units ' + fmt(m.letters.guides.Qm) + ' to ' + fmt(m.letters.guides.Qs) + ', value to everyone beats production cost, but the two parties in the deal cannot see the spillover. DWL without the subsidy, realized gain with it.'; },
+  J: function (m) { return 'Production cost under the supply curve. Real resources, not surplus.'; }
+};
+var LETTER_TEXT_PF = {
+  A: function (m) { return 'Consumer surplus at the support price, the same in both versions: value above $' + fmt(m.letters.sums.f) + ' on the bushels buyers still take.'; },
+  B: function (m) { return 'Was consumer surplus at the free-market price. The higher price hands it to growers: a transfer, not a social loss.'; },
+  C: function (m) { return 'Producer surplus that exists in every version, including the free market: earnings above cost on the first ' + fmt(m.letters.sums.Qd) + ' bushels.'; },
+  D: function (m) { return 'Consumer value that vanishes at the support price: buyers want these bushels above $' + fmt(m.letters.sums.Pstar) + ' but not at $' + fmt(m.letters.sums.f) + '. Under the purchase program the government buys them instead, so growers get paid for D while consumers go without it.'; },
+  E: function (m) { return 'Producer surplus on bushels ' + fmt(m.letters.sums.Qd) + ' to ' + fmt(m.letters.sums.Qstar) + '. A bare floor blocks these sales and E is lost; with purchases they sell, on the treasury\u2019s dime.'; },
+  F: function (m) { return 'Production cost of bushels ' + fmt(m.letters.sums.Qd) + ' to ' + fmt(m.letters.sums.Qstar) + ': real resources. Under the purchase program this corn is grown and stored, so F is part of what the program burns.'; },
+  G: function (m) { return 'Pure pass-through: the slice of the purchase bill that lands as grower surplus. Costs the treasury, pays producers, cancels in the social ledger.'; },
+  H: function (m) { return 'Cost above value on every bushel past ' + fmt(m.letters.sums.Qstar) + ': each costs more to grow than any buyer values it. Only the guaranteed price calls them into existence.'; },
+  I: function (m) { return 'Production cost of the bushels past ' + fmt(m.letters.sums.Qstar) + ', spent growing corn whose destination is a warehouse.'; }
+};
+function letterText(m, ch) {
+  var set = m.letters.kind === 'pe' ? LETTER_TEXT_PE : m.letters.kind === 'sp' ? LETTER_TEXT_SP : m.letters.kind === 'pf' ? LETTER_TEXT_PF : LETTER_TEXT;
+  return set[ch] ? set[ch](m) : null;
+}
+var LETTER_TEXT = {
+  A: function (m) { return 'Surplus for buyers above the $' + fmt(m.letters.guides.Ps) + ' price. With the full tax on, this is all the consumer surplus that remains.'; },
+  B: function (m) { return 'Consumer surplus with no tax. A tax equal to the damage would convert it to public money: B is the upper slice of the revenue rectangle.'; },
+  C: function (m) { return 'Consumer surplus with no tax, tax revenue with the tax. C sits inside the damage band, so untaxed, the enjoyment buyers get here is exactly offset by damage downstream.'; },
+  D: function (m) { return 'Consumer surplus on the units past ' + fmt(m.letters.guides.Qs) + '. A full tax would end those trades: buyers would lose D, and the damage those units cause would go with it.'; },
+  E: function (m) { return 'Producer surplus with no tax. A tax equal to the damage would convert it to public money: E is the lower slice of the revenue rectangle.'; },
+  F: function (m) { return 'Producer surplus with no tax, tax revenue with the tax. Like C, it sits inside the damage band.'; },
+  G: function (m) { return 'Producer surplus on the units past ' + fmt(m.letters.guides.Qs) + '. A full tax would end those units: the feedlot would lose G along with the damage they generate.'; },
+  H: function (m) { return 'The feedlot\u2019s keeper. This surplus survives with or without a tax, because these units are worth producing even after the full marginal damage is internalized.' + (m.letters.hFull ? '' : ' The small triangle above the MSC line near the axis is part of H.'); },
+  I: function (m) { return 'The deadweight loss. On every unit from ' + fmt(m.letters.guides.Qs) + ' to ' + fmt(m.letters.guides.Qm) + ', the damage exceeds what the unit is worth to anyone. I is the only part of the damage band that nothing pays back, and it exists only while those units keep happening.'; },
+  J: function (m) { return 'Production cost under the private cost curve, the real resources used up to ' + fmt(m.letters.guides.Qs) + '. Not surplus. Revenue covers this first, and what is left over is H.'; }
+};
+
+function renderLetterCaption(m) {
+  var cap = $('lettercap');
+  if (!cap) return;
+  if (!m.letters || state.blind) { cap.style.display = 'none'; return; }
+  cap.style.display = 'block';
+  if (!state.letters) {
+    var hintBits = m.letters.kind === 'pe'
+      ? 'grower surplus, neighbor benefit, the subsidy cost, and DWL'
+      : m.letters.kind === 'sp'
+        ? 'CS, profit, and DWL'
+        : m.letters.kind === 'pf'
+          ? 'CS, PS, the treasury purchase bill, and DWL, comparing a bare floor with a purchase program'
+          : 'CS, PS, external cost, tax revenue, and DWL';
+    cap.innerHTML = '<span class="capidle">Turn on <b>Letters</b> above (or press <kbd>g</kbd>) to break this graph into lettered areas: ' + hintBits + ', with the two policy states side by side.</span>';
+    return;
+  }
+  var benchNote = '';
+  if (state.groupSel && state.taxView) {
+    cap.innerHTML = groupCaption(m, state.groupSel, state.taxView) + benchNote;
+  } else if (state.letterSel && letterText(m, state.letterSel) && m.letters.areas[state.letterSel] !== undefined) {
+    cap.innerHTML = '<b>' + state.letterSel + '</b><span class="capval">$' + Math.round(m.letters.areas[state.letterSel]) + '</span>' +
+      letterText(m, state.letterSel);
+  } else if (state.taxView && m.letters.kind === 'sp') {
+    var Lsp = m.letters.sums, gsp = m.letters.guides;
+    cap.innerHTML = state.taxView === 'no'
+      ? '<b>One seller.</b> ' + fmt(gsp.Qm) + ' bags at $' + fmt(gsp.Pm) + '. Net = CS A $' + Math.round(Lsp.csMon) + ' + profit B $' + Math.round(Lsp.profit) + ' = <b>$' + Math.round(Lsp.netMon) + '</b>. I never happens: the DWL.'
+      : '<b>Competitive.</b> ' + fmt(gsp.Qs) + ' bags at $' + fmt(gsp.Ps) + ', which is cost. Everything is consumer surplus: <b>$' + Math.round(Lsp.netComp) + '</b>. Profit is zero because price is competed down to marginal cost: sellers cover their costs, including a normal return, and nothing more. That is zero economic profit, not zero pay. DWL is zero because every bag worth more than it costs gets made, and the last bag is worth exactly what it costs, so no valuable trade is left on the table.';
+  } else if (state.taxView && m.letters.kind === 'pe') {
+    var Lp = m.letters.sums;
+    cap.innerHTML = state.taxView === 'no'
+      ? '<b>No subsidy.</b> The market delivers ' + fmt(m.letters.guides.Qm) + ' ' + m.letters.txt.unit + ' at $' + fmt(m.letters.guides.Pm) + '. Net = CS $' + Math.round(Lp.csNo) + ' + PS $' + Math.round(Lp.psNo) + ' + spillover $' + Math.round(Lp.extNo) + ' = <b>$' + Math.round(Lp.netNo) + '</b>. I is value waiting to happen: the DWL.'
+      : '<b>With the subsidy.</b> ' + fmt(m.letters.guides.Qs) + ' ' + m.letters.txt.unit + '. ' + m.letters.txt.sellerCap + ' receives $' + fmt(m.letters.guides.Ps) + ', buyers pay $' + fmt(m.letters.guides.P0) + '. CS $' + Math.round(Lp.csSub) + ' + PS $' + Math.round(Lp.psSub) + ' + spillover $' + Math.round(Lp.extSub) + ' \u2212 subsidy $' + Math.round(Lp.subCost) + ' = <b>$' + Math.round(Lp.netSub) + '</b>. The gain over no subsidy is I.' + benchNote;
+  } else if (state.taxView && m.letters.kind === 'pf') {
+    var Lf = m.letters.sums;
+    cap.innerHTML = state.taxView === 'no'
+      ? '<b>Floor only.</b> Buyers take ' + fmt(Lf.Qd) + ' at $' + fmt(Lf.f) + ', and that is all that trades. CS $' + Math.round(Lf.cs) + ' + PS $' + Math.round(Lf.psNo) + ' = <b>$' + Math.round(Lf.netNo) + '</b>, against $' + Math.round(Lf.netFree) + ' with no floor. D+E goes missing: the DWL.'
+      : '<b>Government buys the surplus.</b> Growers supply ' + fmt(Lf.Qs) + '; the treasury buys ' + fmt(Lf.Qs - Lf.Qd) + ' at $' + fmt(Lf.f) + ', a $' + Math.round(Lf.gov) + ' bill. CS $' + Math.round(Lf.cs) + ' + PS $' + Math.round(Lf.psSup) + ' \u2212 purchases $' + Math.round(Lf.gov) + ' = <b>$' + Math.round(Lf.netSup) + '</b>. Compare $' + Math.round(Lf.netFree) + ' with no program.';
+  } else if (state.taxView === 'no') {
+    var Ls0 = m.letters.sums, n0 = Ls0.csNoTax + Ls0.psNoTax - Ls0.dmgNoTax;
+    cap.innerHTML = '<b>No tax.</b> Net welfare is color without stripes: CS $' + Math.round(Ls0.csNoTax) + ' + PS $' + Math.round(Ls0.psNoTax) +
+      ' \u2212 damage $' + Math.round(Ls0.dmgNoTax) + ' = <b>$' + Math.round(n0) + '</b>. I is striped with no color underneath. That is the DWL.';
+  } else if (state.taxView === 'tax') {
+    var Ls1 = m.letters.sums, n1 = Ls1.csTax + Ls1.psTax + Ls1.rev - Ls1.dmgTax;
+    cap.innerHTML = '<b>With the tax.</b> CS $' + Math.round(Ls1.csTax) + ' + PS $' + Math.round(Ls1.psTax) + ' + revenue $' + Math.round(Ls1.rev) +
+      ' \u2212 damage $' + Math.round(Ls1.dmgTax) + ' = <b>$' + Math.round(n1) + '</b>. Every stripe now sits on gold or color: the remaining damage is fully internalized in the production decision. What pollution remains is the optimal amount, not a leftover failure; tax revenue does not imply that downstream victims are compensated. No DWL.' + benchNote;
+  } else {
+    cap.innerHTML = '<span class="capidle">Tap any lettered region to read it, or pick a state above to color the whole accounting.</span>';
+  }
+}
+
+function renderReadout(m) {
+  var f = cur();
+  $('context').textContent = state.blind ? 'Read the graph before you read anything else. What is each line, and which point is the market landing on?' : f.context;
+  if (!state.numbers) {
+    $('stats').innerHTML = '<p class="hidden-note">Numbers hidden. Turn them on when the class has committed to an answer.</p>';
+  } else if (state.blind) {
+    $('stats').innerHTML = '<p class="hidden-note">Readout hidden while labels are blind. Diagnose from the shapes.</p>';
+  } else {
+    var rows = m.stats.map(function (s) {
+      return '<div class="stat"><span>' + s.k + '</span><b>' + s.v + '</b></div>';
+    }).join('');
+    if (state.areas && m.areas) {
+      rows += m.areas.map(function (a) {
+        return '<div class="stat swatch"><span><i class="fill ' + a.kind + '"></i>' + a.label +
+          (a.who ? ' <em>' + a.who + '</em>' : '') + '</span><b>$' + Math.round(a.value) + '</b></div>';
+      }).join('');
+    }
+    if (m.shade) {
+      rows += '<div class="stat swatch"><span><i class="hatch"></i>' + (m.shade.label || 'DWL') + '</span><b>$' +
+        Math.round(m.shade.value || 0) + '</b></div>';
+    }
+    if (m.ledger && (state.areas || (state.letters && m.letters)) && !state.blind) {
+      rows += '<div class="ledger"><h4>Welfare ledger</h4>' +
+        m.ledger.rows.map(function (r) {
+          return '<div class="lrow"><span>' + r.sign + ' ' + r.label + '</span><b>$' + Math.round(r.value) + '</b></div>';
+        }).join('') +
+        '<div class="lrow net"><span>= Net social benefit</span><b>$' + Math.round(m.ledger.net) + '</b></div>' +
+        '<div class="lrow"><span>' + (m.ledger.bestLabel || 'Best possible') + '</span><b>$' + Math.round(m.ledger.best) + '</b></div>' +
+        '<div class="lrow gap"><span>' + (m.ledger.gapLabel || 'Difference = DWL') + '</span><b>$' + Math.round(m.ledger.best - m.ledger.net) + '</b></div>' +
+        (m.ledger.source ? '<a class="src" href="' + m.ledger.source.url + '" target="_blank" rel="noopener">' + m.ledger.source.text + '</a>' : '') +
+        '</div>';
+    }
+    if (state.letters && m.letters && !state.blind && m.letters.kind === 'pe') {
+      var Lp2 = m.letters.sums, gp = m.letters.guides;
+      var wr = function (label, l1, v1, l2, v2, cls) {
+        return '<tr class="' + (cls || '') + '"><th>' + label + '</th>' +
+          '<td><i>' + l1 + '</i><b>' + v1 + '</b></td><td><i>' + l2 + '</i><b>' + v2 + '</b></td></tr>';
+      };
+      rows += '<div class="ledger lnote"><h4>No subsidy vs. subsidy = spillover</h4>' +
+        '<table class="wtab"><tr><th></th><th>No subsidy</th><th>Subsidy = $' + fmt(gp.Ps - gp.P0) + '</th></tr>' +
+        wr('CS', 'A+B', '$' + Math.round(Lp2.csNo), 'A+B+C+D+E', '$' + Math.round(Lp2.csSub)) +
+        wr('PS', 'C+H', '$' + Math.round(Lp2.psNo), 'B+C+F+H', '$' + Math.round(Lp2.psSub)) +
+        wr('External benefit', 'stripes to ' + fmt(gp.Qm), '$' + Math.round(Lp2.extNo), 'stripes to ' + fmt(gp.Qs), '$' + Math.round(Lp2.extSub)) +
+        wr('Subsidy cost', '\u2014', '$0', 'B+C+D+E+F+K+L', '\u2212$' + Math.round(Lp2.subCost)) +
+        wr('Net welfare', '', '$' + Math.round(Lp2.netNo), '', '$' + Math.round(Lp2.netSub), 'net') +
+        '</table>' +
+        '<p class="gain">The subsidy raises net welfare by $' + Math.round(Lp2.gain) + ', which is I, the acres that were going unplanted.</p>' +
+        '<p>B and C appear in CS and PS at once with the subsidy on. That is not a bookkeeping slip: the payment wedges the two prices apart, growers pay $' + fmt(gp.P0) + ' while the service receives $' + fmt(gp.Ps) + ', and both surpluses expand into the same middle ground. The subsidy rectangle is exactly what funds the overlap plus the new acres, and it is worth funding because the spillover it unlocks is the same size.</p>' +
+        '<p class="fine">This table compares no subsidy with a payment equal to the spillover. Click any region on the graph to read it.</p></div>';
+    }
+    if (state.letters && m.letters && !state.blind && m.letters.kind === 'sp') {
+      var Lq = m.letters.sums;
+      var wr2 = function (label, l1, v1, l2, v2, cls) {
+        return '<tr class="' + (cls || '') + '"><th>' + label + '</th>' +
+          '<td><i>' + l1 + '</i><b>' + v1 + '</b></td><td><i>' + l2 + '</i><b>' + v2 + '</b></td></tr>';
+      };
+      rows += '<div class="ledger lnote"><h4>One seller vs. competitive</h4>' +
+        '<table class="wtab"><tr><th></th><th>One seller</th><th>Competitive</th></tr>' +
+        wr2('CS', 'A', '$' + Math.round(Lq.csMon), 'A+B+I', '$' + Math.round(Lq.csComp)) +
+        wr2('Profit', 'B', '$' + Math.round(Lq.profit), '\u2014', '$0') +
+        wr2('DWL', 'I', '$' + Math.round(Lq.dwl), '\u2014', '$0') +
+        wr2('Net welfare', 'A+B', '$' + Math.round(Lq.netMon), 'A+B+I', '$' + Math.round(Lq.netComp), 'net') +
+        '</table>' +
+        '<p class="gain">Competition raises net welfare by $' + Math.round(Lq.dwl) + ', which is I, the bags that were going unmade.</p>' +
+        '<p>B never appears in the net row\u2019s change because it is a transfer: one seller moves it from buyers to profit, competition moves it back. Only I is ever created or destroyed, which is why the case against market power rests on I, not on B.</p>' +
+        '<p>Why the zeros: profit is zero under competition because entry pushes price to marginal cost, leaving sellers their costs and a normal return but no markup. With flat MC there are no cheaper inframarginal bags earning rents, so producer surplus is exactly zero. DWL is zero because production runs until the last bag\u2019s value equals its cost, so every trade worth making gets made.</p>' +
+        '<p class="fine">This table compares the two bookends. The sellers slider walks the market between them; with flat cost, producer surplus under competition is zero. Click any region to read it.</p></div>';
+    }
+    if (state.letters && m.letters && !state.blind && m.letters.kind === 'pf') {
+      var Lf2 = m.letters.sums;
+      var wr3 = function (label, l1, v1, l2, v2, cls) {
+        return '<tr class="' + (cls || '') + '"><th>' + label + '</th>' +
+          '<td><i>' + l1 + '</i><b>' + v1 + '</b></td><td><i>' + l2 + '</i><b>' + v2 + '</b></td></tr>';
+      };
+      rows += '<div class="ledger lnote"><h4>Bare floor vs. purchase program</h4>' +
+        '<table class="wtab"><tr><th></th><th>Floor only</th><th>Govt buys</th></tr>' +
+        wr3('CS', 'A', '$' + Math.round(Lf2.cs), 'A', '$' + Math.round(Lf2.cs)) +
+        wr3('PS', 'B+C', '$' + Math.round(Lf2.psNo), 'B+C+D+E+G', '$' + Math.round(Lf2.psSup)) +
+        wr3('Purchases', '\u2014', '$0', 'D+E+F+G+H+I', '\u2212$' + Math.round(Lf2.gov)) +
+        wr3('Net welfare', '', '$' + Math.round(Lf2.netNo), '', '$' + Math.round(Lf2.netSup), 'net') +
+        wr3('DWL', 'D+E', '$' + Math.round(Lf2.dwlNo), 'D+E+F+H+I', '$' + Math.round(Lf2.dwlSup)) +
+        '</table>' +
+        '<p class="gain">The free market delivers $' + Math.round(Lf2.netFree) + '. Both versions fall short, and the purchase program falls $' + Math.round(Lf2.dwlSup - Lf2.dwlNo) + ' shorter than the bare floor.</p>' +
+        '<p>The program looks generous because producer surplus swells, but every added piece of it arrives through the treasury: G is a pass-through, and D and E are paid for at full price while F, H, and I buy corn for a warehouse. Growers gain, buyers are unchanged, and the difference comes out of net welfare.</p>' +
+        '<p class="fine">Click any lettered region to read it, or pick a state above to color the whole accounting.</p></div>';
+    }
+    if (state.letters && m.letters && !state.blind && m.letters.kind !== 'pe' && m.letters.kind !== 'sp' && m.letters.kind !== 'pf') {
+      var Ls = m.letters.sums, g = m.letters.guides, hf = m.letters.hFull;
+      var netNo = Ls.csNoTax + Ls.psNoTax - Ls.dmgNoTax;
+      var netTx = Ls.csTax + Ls.psTax + Ls.rev - Ls.dmgTax;
+      var hBit = hf ? '+H' : '+part of H';
+      function wrow(label, l1, v1, l2, v2, cls) {
+        return '<tr class="' + (cls || '') + '"><th>' + label + '</th>' +
+          '<td><i>' + l1 + '</i><b>' + v1 + '</b></td>' +
+          '<td><i>' + l2 + '</i><b>' + v2 + '</b></td></tr>';
+      }
+      rows += '<div class="ledger lnote"><h4>No tax vs. tax = damage</h4>' +
+        '<table class="wtab"><tr><th></th><th>No tax</th><th>Tax = $' + fmt((g.Pm - g.P0) + (g.Ps - g.Pm)) + '</th></tr>' +
+        wrow('CS', 'A+B+C+D', '$' + Math.round(Ls.csNoTax), 'A', '$' + Math.round(Ls.csTax)) +
+        wrow('PS', 'E+F+G+H', '$' + Math.round(Ls.psNoTax), 'H', '$' + Math.round(Ls.psTax)) +
+        wrow('Tax revenue', '\u2014', '$0', 'B+C+E+F', '$' + Math.round(Ls.rev)) +
+        wrow('Externality', 'C+D+F+G' + hBit + '+I', '\u2212$' + Math.round(Ls.dmgNoTax), 'C+F' + hBit, '\u2212$' + Math.round(Ls.dmgTax)) +
+        wrow('Net welfare', hf ? 'A+B+E\u2212I' : '', '$' + Math.round(netNo), hf ? 'A+B+E' : '', '$' + Math.round(netTx), 'net') +
+        '</table>' +
+        '<p class="gain">The tax raises net welfare by $' + Math.round(netTx - netNo) + ', which is I, the DWL avoided.</p>' +
+        '<p>Why DWL sits at I: past ' + fmt(g.Qs) + ', the cost-to-society line runs above demand, so each of those units destroys value. Area I adds up to exactly the damage that the value of production never pays back. Every other piece of the damage band is matched by CS, PS, or tax revenue.</p>' +
+        '<p>One reversal worth naming: DWL is usually taught as transactions that never take place, and that is the story under market power or a positive externality. Here it is the opposite. These transactions do take place, and each one destroys value. Deadweight loss is the wrong quantity in either direction, too few trades or too many.</p>' +
+        (hf ? '' : '<p>The small triangle near the axis, under $' + fmt(g.P0) + ' and above the MSC line, belongs to H, not E. No damage is generated there and the feedlot keeps it even under the full tax. Raise the damage past $27 and it closes, and the letter sums match the article exactly.</p>') +
+        '<p class="fine">This table compares no tax with a tax equal to the damage. The ledger above follows the sliders. Click any region on the graph to read it.</p></div>';
+    }
+    $('stats').innerHTML = rows;
+  }
+  $('revealbox').innerHTML = (state.blind || !state.coach) ? '' :
+    '<div class="rv"><h4>The tell on this graph</h4><p>' + m.tell + '</p></div>' +
+    '<div class="rv"><h4>What fixes it</h4><p>' + m.fix + '</p>' +
+    '<p class="policynote">Market failure creates a potential rationale for policy, not a mandate. Whether a specific policy improves the outcome is the next question, and a badly designed one can make things worse.</p></div>';
+  $('key').style.display = state.blind ? 'none' : 'flex';
+}
+
+function renderQuestion(m) {
+  var qs = m.questions.filter(function (q) { return !q.degenerate; });
+  if (!qs.length) { $('qcard').innerHTML = '<p class="hidden-note">The policy setting has closed the gap. Slide it back to ask the class about the distortion.</p>'; return; }
+  if (state.qi >= qs.length) state.qi = 0;
+  var q = qs[state.qi];
+  var html = '<div class="qhead"><span class="qcount">Question ' + (state.qi + 1) + ' of ' + qs.length + '</span>' +
+    '<span class="score">Class score ' + state.score.right + '/' + state.score.total + '</span></div>' +
+    '<p class="qprompt">' + q.prompt + '</p><div class="opts">';
+  q.options.forEach(function (o, i) {
+    var cls = 'opt';
+    if (state.answered !== null) {
+      if (o.ok) cls += ' right';
+      else if (state.answered === i) cls += ' wrong';
+      else cls += ' dim';
+    }
+    html += '<button class="' + cls + '" data-i="' + i + '"><span class="mark">' + 'ABCD'[i] + '</span>' + o.text + '</button>';
+  });
+  html += '</div>';
+  if (state.answered !== null) {
+    var chosen = q.options[state.answered];
+    html += '<div class="feedback">' +
+      (chosen.ok ? '<p class="verdict good">Correct.</p>' : '<p class="verdict bad">Not that one. ' + (chosen.why || '') + '</p>') +
+      '<p>' + q.explain + '</p></div>';
+  }
+  html += '<div class="qnav"><button id="nextq" class="ghost">Next question</button>' +
+    '<button id="resetscore" class="ghost quiet">Reset score</button></div>';
+  $('qcard').innerHTML = html;
+  Array.prototype.forEach.call(document.querySelectorAll('.opt'), function (b) {
+    b.onclick = function () {
+      if (state.answered !== null) return;
+      var i = parseInt(b.getAttribute('data-i'), 10);
+      state.answered = i;
+      state.score.total++;
+      if (q.options[i].ok) state.score.right++;
+      renderAll();
+    };
+  });
+  $('nextq').onclick = function () {
+    state.qi = (state.qi + 1) % qs.length; state.answered = null; renderAll();
+  };
+  $('resetscore').onclick = function () { state.score = { right: 0, total: 0 }; renderAll(); };
+}
+
+function renderToggles() {
+  $('t_blind').classList.toggle('on', state.blind);
+  $('t_blind').textContent = state.blind ? 'Labels: blind' : 'Labels: named';
+  $('t_num').classList.toggle('on', state.numbers);
+  $('t_num').textContent = state.numbers ? 'Numbers: shown' : 'Numbers: hidden';
+  $('t_loss').classList.toggle('on', state.loss);
+  $('t_loss').textContent = state.loss ? 'Lost value: shaded' : 'Lost value: hidden';
+  var tc = $('t_coach');
+  tc.classList.toggle('on', state.coach);
+  tc.textContent = state.coach ? 'Coach: on' : 'Coach: off';
+  var tl = $('t_let');
+  tl.classList.toggle('on', state.letters);
+  tl.textContent = state.letters ? 'Letters: on' : 'Letters: off';
+  tl.disabled = !model().letters || state.blind;
+  tl.title = tl.disabled ? 'Letters are built for the negative externality graph' : '';
+  var ta = $('t_surp');
+  ta.classList.toggle('on', state.areas && !state.letters);
+  ta.textContent = state.areas ? 'Surplus: shaded' : 'Surplus: hidden';
+  ta.disabled = !model().areas;
+  ta.title = model().areas ? '' : 'This graph has no separate buyer and seller side to split';
+}
+
+function renderAll() {
+  if (state.needControls) { state.needControls = false; renderControls(); }
+  var m = model();
+  renderTabs();
+  renderChart(m);
+  renderReadout(m);
+  renderQuestion(m);
+  renderToggles();
+  $('fname').textContent = state.blind ? 'Unnamed market' : cur().name;
+}
+
+function init() {
+  resetParams(cur());
+  $('t_blind').onclick = function () { state.blind = !state.blind; renderAll(); };
+  $('t_menu').onclick = function () {
+    document.body.classList.toggle('focus');
+    var on = document.body.classList.contains('focus');
+    $('t_menu').textContent = on ? 'Menu: hidden' : 'Menu: shown';
+    $('t_menu').classList.toggle('on', on);
+  };
+  $('t_num').onclick = function () { state.numbers = !state.numbers; renderAll(); };
+  $('t_loss').onclick = function () { state.loss = !state.loss; renderAll(); };
+  $('t_surp').onclick = function () { if (state.letters) { state.letters = false; state.areas = true; } else { state.areas = !state.areas; } renderAll(); };
+  $('t_coach').onclick = function () { state.coach = !state.coach; renderAll(); };
+  $('t_let').onclick = function () { state.letters = !state.letters; if (!state.letters) { state.letterSel = null; state.taxView = null; state.groupSel = null; } state.needControls = true; renderAll(); };
+  document.addEventListener('keydown', function (e) {
+    if (/input|textarea/i.test(e.target.tagName)) return;
+    var n = parseInt(e.key, 10);
+    if (n >= 1 && n <= FAILURES.length) { pickFailure(FAILURES[n - 1].id); return; }
+    if (e.key === 'f') { $('t_menu').click(); return; }
+  if (e.key === 'b') { state.blind = !state.blind; renderAll(); }
+    if (e.key === 'l') { state.loss = !state.loss; renderAll(); }
+    if (e.key === 's') { if (state.letters) { state.letters = false; state.areas = true; } else { state.areas = !state.areas; } renderAll(); }
+    if (e.key === 'g') { state.letters = !state.letters; if (!state.letters) { state.letterSel = null; state.taxView = null; state.groupSel = null; } state.needControls = true; renderAll(); }
+    if (e.key === 'c') { state.coach = !state.coach; renderAll(); }
+    if (e.key === 'm') { state.numbers = !state.numbers; renderAll(); }
+    if (e.key === 'n') { var qs = model().questions.filter(function (q) { return !q.degenerate; }); state.qi = (state.qi + 1) % Math.max(1, qs.length); state.answered = null; renderAll(); }
+  });
+  renderAll();
+}
+
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+}
+
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script>
+<script data-goatcounter="https://jtreme.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
