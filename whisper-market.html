@@ -123,7 +123,8 @@
   /* ---- Charts ---- */
   .charts{padding:12px 18px 16px; border-top:2px solid var(--line);}
   .charts h2 span{text-transform:none; letter-spacing:0; color:var(--ink-soft); font-size:13px;}
-  .spark-grid{display:grid; grid-template-columns:repeat(5,1fr); gap:10px;}
+  .spark-grid{display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:10px;}
+  @media(max-width:480px){.spark-grid{gap:5px}.spark{padding:5px 2px 3px}.spark .lbl{font-size:11px}.spark .val{font-size:14px}}
   .spark{text-align:center; background:#fff; border:1px solid var(--line); border-radius:6px; padding:6px 4px 4px;}
   .spark svg{width:100%; height:56px; display:block;}
   .spark .lbl{font-size:13px; color:var(--ink-soft); margin-top:3px; font-weight:600;}
@@ -273,7 +274,7 @@
     <div class="kicker">A Dr. Tremendous field experiment</div>
     <h2>The Whisper Market</h2>
     <h3>One rumor. Five towns. Watch what a price signal does.</h3>
-    <p>Markets don’t respond only to facts. They respond to what people <em>believe</em> is about to happen. In this valley, five towns trade grain along the roads. Nobody is in charge. Nobody can be ordered to do anything — including by you.</p>
+    <p>Markets don’t respond only to facts. They respond to what people <em>believe</em> is about to happen. In this valley, five towns trade grain along the roads. Nobody is in charge. Nobody can be ordered to do anything, including by you.</p>
     <p>You have exactly three powers:</p>
     <ul class="powers-list">
       <li><strong>Whisper.</strong> Plant a rumor of drought in one trader’s ear. True? Not even you know yet.</li>
@@ -376,9 +377,9 @@ function causal(msg){ if(S.causal[S.causal.length-1]!==msg) S.causal.push(msg); 
 const COACH = [
   `<b>Round 1 · The Whisper.</b> Press <b>Whisper a rumor</b>, then click a town to choose whose ear it lands in. Millbrook sits closest to the river.`,
   `The rumor is loose. Click the whispered town to open its <b>Town lens</b> and watch its supply curve. No drought has happened. <i>Nothing real has changed yet.</i>`,
-  `Prices are moving on belief alone — check the lens: supply has shifted left with zero change in the harvest. When ready, decide the weather: <b>drought</b> or <b>rains</b>.`,
-  `The weather is decided. Watch what the valley does with the truth — and what the Gazette decides to blame.`,
-  `<b>Round 2 · The Washout.</b> A storm has taken out a road. Watch the carts find the long way around — and watch prices at the cut-off towns. Click roads to close or reopen others if you dare.`,
+  `Prices are moving on belief alone, check the lens: supply has shifted left with zero change in the harvest. When ready, decide the weather: <b>drought</b> or <b>rains</b>.`,
+  `The weather is decided. Watch what the valley does with the truth, and what the Gazette decides to blame.`,
+  `<b>Round 2 · The Washout.</b> A storm has taken out a road. Watch the carts find the long way around, and watch prices at the cut-off towns. Click roads to close or reopen others if you dare.`,
   `<b>Round 3 · Your valley.</b> Everything is unlocked: whisper anywhere, decide the weather, cut any road. Challenge: cause a price spike in Ryehollow <i>without</i> whispering to Ryehollow.`,
 ];
 function setCoach(n){
@@ -463,7 +464,7 @@ function stepBeliefs(){
       const before = t.belief;
       t.belief += (loudest - t.belief)*0.035;
       if(before<0.3 && t.belief>=0.3 && id!==S.whisperTown){
-        causal(`the rumor reached ${t.name} by road — nobody carried a single fact, only a story`);
+        causal(`the rumor reached ${t.name} by road: nobody carried a single fact, only a story`);
       }
     }
     t.belief *= 0.997; // slow decay without confirmation
@@ -537,7 +538,7 @@ function stepVignettesAndNews(){
       fireVignette(t,"potato","🥔","families switch to potatoes");
       headline("potato-"+t.id, `${t.name} Families Turn to Potatoes as Bread Soars`,
         `“You can't rumor a potato,” one grandmother observed, correctly.`);
-      causal(`households in ${t.name} substituted potatoes for bread — demand itself bent to the price`);
+      causal(`households in ${t.name} substituted potatoes for bread, demand itself bent to the price`);
     }
 
     // the gazette blames what it can SEE, not what caused it
@@ -547,20 +548,20 @@ function stepVignettesAndNews(){
       headline("blame-"+t.id, `GRAIN PANIC IN ${t.name.toUpperCase()}: ${culprit} Accused of Hoarding`,
         `Prices have leapt with no drought yet in sight. The Gazette has identified the obvious villain. (The Gazette has not identified you.)`);
       if(!t.flags.blamedCausal){ t.flags.blamedCausal=true;
-        causal(`the Gazette blamed ${culprit} — the visible symptom, not the cause`); }
+        causal(`the Gazette blamed ${culprit}, the visible symptom, not the cause`); }
     }
   }
 
   // weather-resolution stories
   if(S.weather==="drought" && !S.headlinesShown.has("w-drought")){
     headline("w-drought", `DROUGHT CONFIRMED UPRIVER`,
-      `Millbrook's fields crack in the sun. The hoarders, it turns out, were right — which will make them insufferable.`);
+      `Millbrook's fields crack in the sun. The hoarders, it turns out, were right, which will make them insufferable.`);
     causal(`the drought arrived: the belief became fact, and the early hoarders were vindicated`);
   }
   if(S.weather==="rain" && !S.headlinesShown.has("w-rain")){
     headline("w-rain", `THE RAINS COME; SPECULATORS RUINED`,
       `Fat clouds over Millbrook. Grain hoards are suddenly worth less by the hour. Somewhere, a trader is weeping into a very full barn.`);
-    causal(`the rains came: the drought never happened — but the price spike already had`);
+    causal(`the rains came: the drought never happened, but the price spike already had`);
   }
 }
 
@@ -607,7 +608,7 @@ function armWhisper(){
   whisperArmed = !whisperArmed;
   document.getElementById("btnWhisper").classList.toggle("armed", whisperArmed);
   document.getElementById("powerHint").innerHTML = whisperArmed
-    ? `Now <b>click a town</b>. The rumor — “a drought is coming upriver” — lands in that trader's ear.`
+    ? `Now <b>click a town</b>. The rumor: “a drought is coming upriver”, lands in that trader's ear.`
     : `Rumor: “A drought is coming upriver.” Choose whose ear it lands in.`;
 }
 function whisperAt(townId){
@@ -621,7 +622,7 @@ function whisperAt(townId){
   spawnRipple(t.x, t.y);
   headline("whisper", `Rumor of Upriver Drought Reaches ${t.name}`,
     `Sources close to ${t.trader} report “a very reliable whisper.” The sky remains, for now, unhelpfully blue.`);
-  causal(`you whispered “drought upriver” to ${t.trader} in ${t.name} — one sentence, zero facts`);
+  causal(`you whispered “drought upriver” to ${t.trader} in ${t.name}: one sentence, zero facts`);
   if(S.coachStep===0) setCoach(1);
   if(S.coachStep>=4){ /* sandbox re-whisper, no coach change */ }
 }
@@ -646,15 +647,15 @@ function showReveal(){
   const body = document.getElementById("revealBody");
   body.innerHTML = `
     <div class="kicker">What just happened</div>
-    <h2>${rain ? "The drought never came." : "The drought came —"}</h2>
+    <h2>${rain ? "The drought never came." : "The drought came: "}</h2>
     <h3>${rain ? "The price spike happened anyway." : "but prices moved long before it did."}</h3>
     <p>${rain
-      ? `Grain peaked around <b>$${peak.toFixed(1)}</b> — up ~${pct}% — and not one raindrop failed to fall. Nothing real was ever scarce. People <em>believed</em> grain would be scarce, acted on the belief, and their actions made it true for a while: withheld grain, redirected carts, empty mill windows, potato dinners.`
-      : `By the time the sun did its damage, prices had already climbed toward <b>$${peak.toFixed(1)}</b> (~${pct}% up). The market moved on the <em>expectation</em> — the drought merely confirmed a price that belief had already set. That head start is what pulled grain toward Millbrook before the shortage even existed.`}
+      ? `Grain peaked around <b>$${peak.toFixed(1)}</b>, up ~${pct}%: and not one raindrop failed to fall. Nothing real was ever scarce. People <em>believed</em> grain would be scarce, acted on the belief, and their actions made it true for a while: withheld grain, redirected carts, empty mill windows, potato dinners.`
+      : `By the time the sun did its damage, prices had already climbed toward <b>$${peak.toFixed(1)}</b> (~${pct}% up). The market moved on the <em>expectation</em>, the drought merely confirmed a price that belief had already set. That head start is what pulled grain toward Millbrook before the shortage even existed.`}
     </p>
-    <div class="kicker">The causal chain — everything traces back to one whisper</div>
-    <div class="chain">${chain || "<div>you watched, and touched nothing — a rare act of monetary restraint</div>"}</div>
-    <p style="font-size:13.5px; color:#5a5245;">Notice what you never did: you never set a price, hired a cart, or gave an order. You changed <b>one belief</b>. The price system did everything else — including inventing a villain for the newspaper.</p>
+    <div class="kicker">The causal chain: everything traces back to one whisper</div>
+    <div class="chain">${chain || "<div>you watched, and touched nothing, a rare act of monetary restraint</div>"}</div>
+    <p style="font-size:13.5px; color:#5a5245;">Notice what you never did: you never set a price, hired a cart, or gave an order. You changed <b>one belief</b>. The price system did everything else, including inventing a villain for the newspaper.</p>
     <button id="btnSandbox">Next round: The Washout →</button>
   `;
   document.getElementById("revealModal").style.display="flex";
@@ -673,7 +674,7 @@ function beginRound2(){
     t.potato=false; t.noFlour=false; t.queue=false; t.flags={};
   }
   headline("r2contract", `Millbrook Mill Wins Big Flour Contract Downriver`,
-    `The mill will be buying far more grain than the town grows. Good news for Millbrook — as long as the roads hold.`);
+    `The mill will be buying far more grain than the town grows. Good news for Millbrook, as long as the roads hold.`);
   document.getElementById("btnDrought").disabled=true;
   document.getElementById("btnRain").disabled=true;
   document.getElementById("powerHint").innerHTML = `Weather powers rest this round. The storm has its own plans for the roads.`;
@@ -693,8 +694,8 @@ function triggerWashout(){
   S.washoutSnapshot = {a:S.towns[r.a].price, b:S.towns[r.b].price, tick:S.tick};
   spawnRipple((A.x+B.x)/2, (A.y+B.y)/2);
   headline("washout", `BRIDGE OUT: ${A.name}–${B.name} Road Washed Away`,
-    `No carts can pass. Grain will have to find another way around — and it will charge for the detour.`);
-  causal(`the storm cut the ${A.name}–${B.name} road — trade did not stop, it rerouted`);
+    `No carts can pass. Grain will have to find another way around, and it will charge for the detour.`);
+  causal(`the storm cut the ${A.name}–${B.name} road: trade did not stop, it rerouted`);
 }
 function showRound2Debrief(){
   S.paused = true; updatePauseBtn();
@@ -735,7 +736,7 @@ function beginRound3(){
 /* -------------------- debrief panel -------------------- */
 const DEBRIEF = {
   "201": {
-    label: "ARE 201 — Principles",
+    label: "ARE 201: Principles",
     intro: "Four questions on Round 1, plus one synthesis prompt. Keep it to the core mechanism: beliefs move prices before facts do.",
     sections: [
       { round: "Round 1 · The Whisper", qs: [
@@ -750,7 +751,7 @@ const DEBRIEF = {
     ]
   },
   "495": {
-    label: "ARE 495 — Market Shocks",
+    label: "ARE 495: Market Shocks",
     intro: "All three rounds, plus a tie-in to real commodity markets. Expect students to connect this back to futures, transport costs, and rationing mechanisms.",
     sections: [
       { round: "Round 1 · The Whisper", qs: [
@@ -762,14 +763,14 @@ const DEBRIEF = {
       ]},
       { round: "Round 2 · The Washout", qs: [
         "Look at the price gap between the two towns on either side of the washed-out road right after it happened, and again a few days later. What's happening to that gap over time, and why?",
-        "Nobody ordered any cart to change its route. So who — or what — decided the new routes?",
+        "Nobody ordered any cart to change its route. So who: or what, decided the new routes?",
         "If a second, parallel road had already existed between those two towns, would the price spike from the washout have been bigger or smaller? Why?",
         "In your own words: what does this round teach about transportation costs and the “law of one price”?",
       ]},
       { round: "Round 3 · Your Valley", qs: [
         "Describe how you managed to move Ryehollow's price without whispering to Ryehollow. What did you use instead?",
         "Was there a point where the price in a town you whispered to went back down even though you never “undid” the rumor? What caused that?",
-        "If you were a regulator trying to prevent panic-driven price spikes in this valley, what's one tool you'd want that you weren't given here — and what would go wrong if you used it badly?",
+        "If you were a regulator trying to prevent panic-driven price spikes in this valley, what's one tool you'd want that you weren't given here: and what would go wrong if you used it badly?",
       ]},
     ]
   }
@@ -934,7 +935,7 @@ function renderVignettes(){
 let lensTown = null;
 function selectLens(id){
   lensTown = id;
-  document.getElementById("lensTitle").textContent = S.towns[id].name + " — " + S.towns[id].trader;
+  document.getElementById("lensTitle").textContent = S.towns[id].name + "–" + S.towns[id].trader;
   renderLens();
 }
 function renderLens(){
@@ -988,7 +989,7 @@ function lensCaption(t, shifted, leftShift, targetP){
   const bits=[];
   if(t.holding) bits.push(`<b>${t.trader} is withholding grain</b>: supply shifts left, S → S′ (dashed)`);
   if(t.hoard>2 && !t.holding) bits.push(`a private hoard of ${t.hoard.toFixed(0)} units is returning to market: supply shifts right`);
-  if(S.weather==="drought" && t.id==="millbrook" && S.droughtTicksLeft>0) bits.push(`<b>drought</b> is cutting the harvest — a real supply shock on top of the belief`);
+  if(S.weather==="drought" && t.id==="millbrook" && S.droughtTicksLeft>0) bits.push(`<b>drought</b> is cutting the harvest, a real supply shock on top of the belief`);
   if(t.potato) bits.push(`households switched to potatoes: demand shifts left, D → D′`);
   let base;
   if(!bits.length){
@@ -998,7 +999,7 @@ function lensCaption(t, shifted, leftShift, targetP){
   }
   const gap = t.price - targetP;
   if(shifted && Math.abs(gap) > 0.6){
-    base += ` The posted price (gold dashes) is ${gap>0?"above":"below"} the new equilibrium (○) because prices adjust <i>gradually</i> — the miller reposts a little each day, not all at once. Watch it converge.`;
+    base += ` The posted price (gold dashes) is ${gap>0?"above":"below"} the new equilibrium (○) because prices adjust <i>gradually</i>, the miller reposts a little each day, not all at once. Watch it converge.`;
   } else if(shifted){
     base += ` The posted price has converged to the new equilibrium (○).`;
   }

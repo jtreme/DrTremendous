@@ -243,7 +243,7 @@
     <div class="side">
       <div class="card">
         <h3>Your boat</h3>
-        <div class="boat-name" id="boatName">—</div>
+        <div class="boat-name" id="boatName">–</div>
         <div class="profit">$<span id="profitNum">0</span> <small>profit</small></div>
         <button class="btn-fish" id="fishBtn">🎣 Fish</button>
         <div class="haul-note" id="haulNote"></div>
@@ -253,7 +253,7 @@
       </div>
 
       <div class="card" id="voteCard" style="display:none;">
-        <h3>Council vote — catch limit per boat, per season</h3>
+        <h3>Council vote: catch limit per boat, per season</h3>
         <p style="font-size:.88rem; color:var(--navy-2);">The majority quota applies to <em>every</em> tab.
         <strong>The goal: keep the stock above 520 fish for three seasons in a row.</strong></p>
         <div class="vote-opts">
@@ -269,7 +269,7 @@
         <h3>How it works</h3>
         <p style="font-size:.86rem; color:var(--navy-2);">
           Every trip earns <span style="font-family:var(--font-mono)">catch × price − $20 fuel</span>.
-          Fish get scarcer as the fleet works the pond — and prices rise as they do.
+          Fish get scarcer as the fleet works the pond, and prices rise as they do.
           The pond regrows fastest at middle stocks. Each tab keeps its own score.
         </p>
       </div>
@@ -278,10 +278,10 @@
 
   <!-- FLEET -->
   <div class="fleet">
-    <h3>The fleet — one boat per open tab</h3>
+    <h3>The fleet: one boat per open tab</h3>
     <div class="fleet-row" id="fleetRow"></div>
     <div class="hint" id="soloHint" style="display:none;">
-      Only one boat on the water. Hit <strong>⚓ Add another boat</strong> — entry is free. That's the point.
+      Only one boat on the water. Hit <strong>⚓ Add another boat</strong>, entry is free. That's the point.
     </div>
   </div>
 
@@ -585,7 +585,7 @@
 
     // my card
     const me = getTabs()[tabId];
-    el.boatName.textContent = me ? me.name : "—";
+    el.boatName.textContent = me ? me.name : "–";
     el.profitNum.textContent = myProfit;
 
     // fleet
@@ -620,7 +620,7 @@
       el.roundChip.textContent = "THE POND IS EMPTY";
       el.fishBtn.disabled = true;
       showBanner("The fishery collapsed.",
-        "Every tab greyed out at the same moment — because every tab was fishing the same pond.",
+        "Every tab greyed out at the same moment, because every tab was fishing the same pond.",
         "You controlled every boat. You knew the stock was falling. You still had a reason to keep fishing in each tab.",
         "Convene the council →");
     }
@@ -657,7 +657,7 @@
       el.fishBtn.disabled = true; el.defectBtn.style.display="none";
       showBanner("The quota wasn't the problem. The temptation was.",
         "A rule on paper is not a rule in the water. Enough boats fished over quota that the stock crashed anyway.",
-        "Institutions only work when defection costs more than it pays — to the person deciding.",
+        "Institutions only work when defection costs more than it pays, to the person deciding.",
         "Restock the pond and try again");
     }
     else if(s.phase==="success"){
@@ -665,7 +665,7 @@
       el.fishBtn.disabled = true; el.defectBtn.style.display="none";
       document.body.classList.remove("collapsed");
       showBanner("Three seasons. The pond is still alive.",
-        "The fleet earned less per trip than open access promised — and will earn it forever.",
+        "The fleet earned less per trip than open access promised, and will earn it forever.",
         "The quota didn't beat self-interest. It redirected it.",
         "Play again from open access");
     }

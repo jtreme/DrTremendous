@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>Aisle Economics — Where Does Your Food Dollar Go?</title>
+<title>Aisle Economics: Where Does Your Food Dollar Go?</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root{
@@ -213,13 +213,13 @@
 
   <div class="ticker">
     <span class="live">LIVE CASE</span>
-    <span class="msg">Every grocery price splits between the farm and everything after it. Walk the aisle to see where your food dollar actually goes — and why some prices move more than others.</span>
+    <span class="msg">Every grocery price splits between the farm and everything after it. Walk the aisle to see where your food dollar actually goes, and why some prices move more than others.</span>
   </div>
 
   <div class="titlecard">
     <div class="kick">Aisle Economics</div>
     <h1>Where does your food dollar go?</h1>
-    <p>Click a glowing tag to see how much of each dollar reaches the farm — and how that shapes the way prices move.</p>
+    <p>Click a glowing tag to see how much of each dollar reaches the farm, and how that shapes the way prices move.</p>
   </div>
 
   <div id="hotspots"></div>
@@ -229,7 +229,7 @@
   <div class="takeaway" id="takeaway">
     <button class="tk-close" id="tkClose" aria-label="Dismiss">&times;</button>
     <div class="tk-head">The pattern</div>
-    <p>Groceries with a larger <b>farm share</b> transmit a change in farm-level costs to the shelf more directly. Items with a larger <b>marketing share</b> dilute that change — the effect is more likely to be delayed, muted, or filtered through processing, packaging, transportation, wholesale, retail, and other post-farm costs.</p>
+    <p>Groceries with a larger <b>farm share</b> transmit a change in farm-level costs to the shelf more directly. Items with a larger <b>marketing share</b> dilute that change: the effect is more likely to be delayed, muted, or filtered through processing, packaging, transportation, wholesale, retail, and other post-farm costs.</p>
     <button class="tk-btn" id="tkPattern">See the pattern →</button>
   </div>
 
@@ -241,7 +241,7 @@
     <div class="intro-inner">
       <div class="intro-kick">Aisle Economics</div>
       <h1 class="intro-h1">Where does your food dollar go?</h1>
-      <p class="intro-mech">Every grocery price splits between the <b>farm</b> and everything after it. That split is why some prices jump the moment costs change — and others barely move at all.</p>
+      <p class="intro-mech">Every grocery price splits between the <b>farm</b> and everything after it. That split is why some prices jump the moment costs change, and others barely move at all.</p>
       <div class="intro-sample">
         <div class="ish">How to read each bar</div>
         <div class="isbar">
@@ -277,7 +277,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:"Choice beef farmers' share of retail beef dollar",
      valueStatus:'exact',
-     note:'Beef has one of the highest farm shares in the store — about 50¢ of every retail dollar reaches the farm (ERS Meat Price Spreads, 2024). With so little marketing margin between the gate and the shelf, a change in what it costs to raise cattle moves the price tag fairly directly.'},
+     note:'Beef has one of the highest farm shares in the store, about 50¢ of every retail dollar reaches the farm (ERS Meat Price Spreads, 2024). With so little marketing margin between the gate and the shelf, a change in what it costs to raise cattle moves the price tag fairly directly.'},
     {name:'Pork', x:36, y:62, farm:21.8, fert:'High', feed:'High', pass:'Indirect',
      src:'USDA ERS Meat Price Spreads · 2024',
      sourceDataset:'USDA ERS Meat Price Spreads',
@@ -285,7 +285,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:"Pork farmers' share of retail value",
      valueStatus:'exact',
-     note:'Pork keeps only ~22¢ of each dollar at the farm — most of the price is packing, processing and retail. So even when production costs change, the shock is diluted before it reaches the case. Same animal economics as beef, very different pass-through.'}
+     note:'Pork keeps only ~22¢ of each dollar at the farm, most of the price is packing, processing and retail. So even when production costs change, the shock is diluted before it reaches the case. Same animal economics as beef, very different pass-through.'}
   ],
   dairy:[
     {name:'Whole milk', x:55, y:72, farm:49.5, fert:'High', feed:'High', pass:'Direct',
@@ -295,7 +295,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:'Whole milk, 1 gallon',
      valueStatus:'rounded',
-     note:'Fluid milk has a high farm share (~50¢ per dollar), so a change in the cost of producing milk shows up at retail fairly directly — there is not much marketing margin to absorb it.'},
+     note:'Fluid milk has a high farm share (~50¢ per dollar), so a change in the cost of producing milk shows up at retail fairly directly, there is not much marketing margin to absorb it.'},
     {name:'Cheddar cheese', x:34, y:70, farm:31.8, fert:'Medium', feed:'High', pass:'Delayed',
      src:'USDA ERS Price Spreads · 2024',
      sourceDataset:'USDA ERS Price Spreads from Farm to Consumer',
@@ -303,7 +303,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:'Cheddar cheese, 1 pound',
      valueStatus:'rounded',
-     note:'It takes about 10 lbs of milk to make 1 lb of cheese. That extra processing step buffers and delays any farm-cost change, and lowers the farm share to ~32¢ — lower than fluid milk.'},
+     note:'It takes about 10 lbs of milk to make 1 lb of cheese. That extra processing step buffers and delays any farm-cost change, and lowers the farm share to ~32¢, lower than fluid milk.'},
     {name:'Butter', x:84, y:82, farm:57.1, fert:'Medium', feed:'High', pass:'Direct',
      src:'USDA ERS Price Spreads · 2024',
      sourceDataset:'USDA ERS Price Spreads from Farm to Consumer',
@@ -311,7 +311,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:'Butter, 1 pound',
      valueStatus:'rounded',
-     note:'Butter has the highest farm share in the whole store — about 57¢ per dollar (ERS, 2024). It is almost entirely cream with very little marketing margin, so a change in milk cost reaches the wrapper almost fully.'}
+     note:'Butter has the highest farm share in the whole store, about 57¢ per dollar (ERS, 2024). It is almost entirely cream with very little marketing margin, so a change in milk cost reaches the wrapper almost fully.'}
   ],
   produce:[
     {name:'Strawberries', x:24, y:78, farm:50.3, fert:'Low', feed:'None', pass:'Uncertain',
@@ -321,7 +321,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:'Fresh strawberries',
      valueStatus:'rounded',
-     note:'Strawberries have a high farm share (~50¢) — the same as beef — but a high farm share does not tell you what <em>drives</em> the farm cost. Berries are mostly picking labor and the cold chain, so the prices that move them are not the same ones that move grain- or feed-linked foods. High farm share is necessary for strong pass-through, but not sufficient.'},
+     note:'Strawberries have a high farm share (~50¢): the same as beef, but a high farm share does not tell you what <em>drives</em> the farm cost. Berries are mostly picking labor and the cold chain, so the prices that move them are not the same ones that move grain- or feed-linked foods. High farm share is necessary for strong pass-through, but not sufficient.'},
     {name:'Tomatoes', x:72, y:67, farm:28.7, fert:'Low', feed:'None', pass:'Muted',
      src:'USDA ERS Price Spreads · 2024',
      sourceDataset:'USDA ERS Price Spreads from Farm to Consumer',
@@ -355,7 +355,7 @@ var ITEMS = {
      sourceYear:'2023',
      sourceItemName:'White pan bread, per pound',
      valueStatus:'rounded',
-     note:'White pan bread has the lowest farm share in the store — under 5¢ of each dollar reaches the farm. Flour is a sliver of the loaf next to baking, packaging and retail, so a change in wheat cost is almost invisible at the shelf.'},
+     note:'White pan bread has the lowest farm share in the store, under 5¢ of each dollar reaches the farm. Flour is a sliver of the loaf next to baking, packaging and retail, so a change in wheat cost is almost invisible at the shelf.'},
     {name:'Flour', x:58, y:62, farm:18.5, fert:'Medium', feed:'None', pass:'Indirect',
      src:'USDA ERS Price Spreads · 2024',
      sourceDataset:'USDA ERS Price Spreads from Farm to Consumer',
@@ -363,7 +363,7 @@ var ITEMS = {
      sourceYear:'2024',
      sourceItemName:'Flour, white, all-purpose, per pound',
      valueStatus:'rounded',
-     note:'Same wheat as bread, far less processing — so flour’s farm share is ~19¢, nearly four times bread’s. A change in the price of wheat reaches a bag of flour much more than a baked loaf: a clean lesson in how processing dilutes a farm-level shock.'},
+     note:'Same wheat as bread, far less processing, so flour’s farm share is ~19¢, nearly four times bread’s. A change in the price of wheat reaches a bag of flour much more than a baked loaf: a clean lesson in how processing dilutes a farm-level shock.'},
     {name:'Sugar', x:66, y:58, farm:26.5, fert:'Medium', feed:'None', pass:'Indirect',
      src:'USDA ERS Price Spreads · 2023',
      sourceDataset:'USDA ERS Price Spreads from Farm to Consumer',
@@ -584,7 +584,7 @@ function showPattern(){
         '<span style="color:#0f6e56">\u25CF Delayed</span>'+
         '<span style="color:#27500a">\u25CF Muted</span>'+
         '<span style="color:#5f5e5a">\u25CF Uncertain</span></div>'+
-      '<div class="farmnote">The bottom items aren\'t cheap to make \u2014 their price is mostly <b>marketing share</b>: processing, packaging, transportation, wholesale, retail, and other post-farm costs. ERS Price Spreads reports retail prices and corresponding farm values; this widget converts those into a farm share and a marketing share. The marketing share is simply the retail value left after the farm value — it is not decomposed here into separate processing, transport, wholesale, or retail pieces. The larger the marketing margin, the more it buffers and delays a farm-level shock.</div>'+
+      '<div class="farmnote">The bottom items aren\'t cheap to make \u2014 their price is mostly <b>marketing share</b>: processing, packaging, transportation, wholesale, retail, and other post-farm costs. ERS Price Spreads reports retail prices and corresponding farm values; this widget converts those into a farm share and a marketing share. The marketing share is simply the retail value left after the farm value, it is not decomposed here into separate processing, transport, wholesale, or retail pieces. The larger the marketing margin, the more it buffers and delays a farm-level shock.</div>'+
       '<div class="lens">'+
         '<div class="lens-head">Advanced lens: farm share ≠ pass-through</div>'+
         '<p>This tool is an intuition-builder. It uses ERS farm-share data to help you form hypotheses about which foods may be more exposed to farm-level shocks. Farm share is not the same as pass-through. Pass-through analysis uses price-transmission theory to explain when farm-level changes do or do not reach retail prices.</p>'+
@@ -676,7 +676,7 @@ function buildTask(){
         '<select id="q-chan"><option>its farm share</option><option>its marketing share</option><option>pass-through timing</option></select></div>'+
       '<div class="task-q"><label>3. Is the effect direct, indirect, delayed, muted, or uncertain?</label>'+
         '<select id="q-eff"><option>direct</option><option>indirect</option><option>delayed</option><option>muted</option><option>uncertain</option></select></div>'+
-      '<div class="task-q"><label>4. Why? (one or two sentences — required)</label>'+
+      '<div class="task-q"><label>4. Why? (one or two sentences, required)</label>'+
         '<textarea id="q-why" placeholder="Explain the supply-chain reasoning in your own words..."></textarea></div>'+
       '<button class="task-copy" id="q-gen">Generate my response</button>'+
       '<div id="q-result"></div>'+
@@ -724,25 +724,25 @@ var QUIZ = {
   meat:[
     {q:'Which sends MORE of each retail dollar to the farm?', choices:['Pork','Choice beef'], ans:1,
      exp:'Choice beef is ~50¢ per dollar vs. ~22¢ for pork (ERS Meat Price Spreads, 2024). Beef’s higher farm share passes more of any farm-cost change through to the shelf.'},
-    {q:'Beef passes a farm-cost change through fairly directly mainly because…', choices:['It is sold fresh','Its farm share is high — little marketing margin sits between the gate and the shelf','It has a long shelf life'], ans:1,
-     exp:'Beef keeps ~50¢ of each retail dollar at the farm, so there is little marketing margin to absorb a change in production cost — it reaches the meat case with little dilution.'}
+    {q:'Beef passes a farm-cost change through fairly directly mainly because…', choices:['It is sold fresh','Its farm share is high, little marketing margin sits between the gate and the shelf','It has a long shelf life'], ans:1,
+     exp:'Beef keeps ~50¢ of each retail dollar at the farm, so there is little marketing margin to absorb a change in production cost, it reaches the meat case with little dilution.'}
   ],
   dairy:[
     {q:'Which dairy item here has the HIGHEST farm share?', choices:['Cheddar cheese','Whole milk','Butter'], ans:2,
-     exp:'Butter is ~57¢ per dollar — the highest in the store. It is almost all cream with little marketing margin, so a change in milk cost reaches it almost fully.'},
+     exp:'Butter is ~57¢ per dollar, the highest in the store. It is almost all cream with little marketing margin, so a change in milk cost reaches it almost fully.'},
     {q:'Why does cheddar pass a farm-cost change through more slowly than milk?', choices:['Cheese is imported','An extra processing step buffers and delays it','Cheese uses no milk'], ans:1,
      exp:'It takes ~10 lbs of milk per lb of cheese; that processing step buffers and delays pass-through, and lowers the farm share to ~32¢ vs. milk’s ~50¢.'}
   ],
   produce:[
-    {q:'Strawberries have about the SAME farm share as beef (~50¢), yet farm-cost changes often reach them weakly because…', choices:['Stores hide the real price','A high farm share only matters if the cost that moves is the farm’s — and berries are mostly labor and the cold chain','They are always imported'], ans:1,
+    {q:'Strawberries have about the SAME farm share as beef (~50¢), yet farm-cost changes often reach them weakly because…', choices:['Stores hide the real price','A high farm share only matters if the cost that moves is the farm’s, and berries are mostly labor and the cold chain','They are always imported'], ans:1,
      exp:'High farm share is necessary, not sufficient. The prices that move strawberries (picking labor, refrigeration) are not the same ones that move grain- or feed-linked foods, so the link can stay weak.'},
-    {q:'For fresh produce like apples and oranges, which moves the retail price MORE than the farm gate?', choices:['Harvest labor, cold storage and refrigerated transport','The farm value itself','Nothing — price is set at the farm'], ans:0,
+    {q:'For fresh produce like apples and oranges, which moves the retail price MORE than the farm gate?', choices:['Harvest labor, cold storage and refrigerated transport','The farm value itself','Nothing: price is set at the farm'], ans:0,
      exp:'Fresh produce sends only a modest share to the farm. Harvest labor, cold storage and refrigerated transport move the retail price far more than what happens at the gate.'}
   ],
   grain:[
     {q:'About how much of each dollar spent on white bread reaches the farm?', choices:['About 5¢','About 19¢','About 50¢'], ans:0,
      exp:'Under 5¢ (ERS Price Spreads, 2024). Baking, packaging and retail dominate the loaf, so a change in wheat cost barely registers at the shelf.'},
-    {q:'A bag of flour has nearly 4× the farm share of a loaf of bread, even though both are mostly wheat. Why?', choices:['Flour is subsidized','Less processing — so more of the price is the wheat itself','Bread contains no wheat'], ans:1,
+    {q:'A bag of flour has nearly 4× the farm share of a loaf of bread, even though both are mostly wheat. Why?', choices:['Flour is subsidized','Less processing: so more of the price is the wheat itself','Bread contains no wheat'], ans:1,
      exp:'Bread adds mixing, baking, slicing and packaging; flour is barely processed. Less processing means a farm-level cost change reaches flour (~19¢) far more than bread (~5¢).'}
   ]
 };

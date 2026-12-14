@@ -586,7 +586,7 @@ h1 { color: #f1e3c6 !important; }
     <div class="eyebrow">Round <span id="roundNum">1</span> of 5</div>
     <h1>Drive-Thru <span class="red">Draft</span></h1>
     <div class="hero-badge">5 spins · 1 tray · no mercy</div>
-    <p class="tag">Five spins. Each one deals you a random chain — draft one item, fill one slot. Build the best tray you can from whatever shows up.</p>
+    <p class="tag">Five spins. Each one deals you a random chain, draft one item, fill one slot. Build the best tray you can from whatever shows up.</p>
   </header>
 
   <!-- TRAY -->
@@ -847,7 +847,7 @@ const OUTAGES = {
   "Bojangles::Cajun Filet Biscuit":  {p:0.28, why:"Out of biscuits 'til the next batch"},
   "Cook Out::Cook Out Milkshake":    {p:0.14, why:"Shake line's backed up"},
   "Zaxby's::Zax Sauce":              {p:0.15, why:"Out of Zax Sauce"},
-  "Taco Bell::Nacho Fries":          {p:0.55, why:"Gone again — limited time only"},
+  "Taco Bell::Nacho Fries":          {p:0.55, why:"Gone again: limited time only"},
   "Burger King::Frozen Fanta":       {p:0.22, why:"Machine's down (shocker)"},
   "Burger King::Onion Rings":        {p:0.15, why:"Fryer's tied up"},
   "KFC::Famous Bowl":                {p:0.20, why:"Out of gravy"},
@@ -875,11 +875,11 @@ function outageFor(chainName,item){
    Rare overall because you only land on any one chain now and then.
    ============================================================ */
 const CHAIN_EVENTS = {
-  "Chick-fil-A":  {type:"closed", p:0.20, msg:"It's Sunday — Chick-fil-A is closed. Spin again. (No skip used.)"},
-  "Krispy Kreme": {type:"hot",    p:0.45, boost:3, msg:"🔥 The HOT light is ON — everything here is elite right now."},
-  "Starbucks":    {type:"treat",  p:0.25, boost:2, msg:"☕ The car ahead paid it forward — your order's on the house. Whatever you pick comes out a little better."},
+  "Chick-fil-A":  {type:"closed", p:0.20, msg:"It's Sunday: Chick-fil-A is closed. Spin again. (No skip used.)"},
+  "Krispy Kreme": {type:"hot",    p:0.45, boost:3, msg:"🔥 The HOT light is ON, everything here is elite right now."},
+  "Starbucks":    {type:"treat",  p:0.25, boost:2, msg:"☕ The car ahead paid it forward, your order's on the house. Whatever you pick comes out a little better."},
   "Taco Bell":    {type:"latenight", p:0.40, boost:2, minRound:4, msg:"🌙 Late-night Taco Bell hits different. The whole menu's a little better right now."},
-  "Sonic":        {type:"happyhour", p:0.35, boost:2, slots:["DRINK"], msg:"🥤 Sonic Happy Hour — drinks are half price and twice as good."},
+  "Sonic":        {type:"happyhour", p:0.35, boost:2, slots:["DRINK"], msg:"🥤 Sonic Happy Hour, drinks are half price and twice as good."},
 };
 
 /* ============================================================
@@ -974,7 +974,7 @@ const DTD_LOG = (function(){
   const sid = () => session_id || (session_id = uuid());
 
   async function initFirebase(){
-    if(!FIREBASE_CONFIG.apiKey) { console.log("[DTD] local mode (no Firebase config) — data kept in-memory; press Shift+D to export CSV"); return; }
+    if(!FIREBASE_CONFIG.apiKey) { console.log("[DTD] local mode (no Firebase config): data kept in-memory; press Shift+D to export CSV"); return; }
     try{
       const appMod = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
       const fsMod  = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js");
@@ -983,7 +983,7 @@ const DTD_LOG = (function(){
       ready = true;
       console.log("[DTD] Firebase logging ON");
       flushQueue();                       // send anything captured before init finished
-    }catch(e){ console.warn("[DTD] Firebase init failed — staying local:", e); }
+    }catch(e){ console.warn("[DTD] Firebase init failed, staying local:", e); }
   }
 
   // ---- write queue: never block the UI on the async Firebase import, and never
@@ -1082,7 +1082,7 @@ function init(){
   buildReel();
   renderTray();
   updateChrome();
-  msgEl.textContent="Pull the lever — see what chain you're stuck with.";
+  msgEl.textContent="Pull the lever: see what chain you're stuck with.";
   spinBtn.disabled=false; skipBtn.disabled=true;
   spinBtn.textContent="Pull up to the window";
   reelEl.style.transition="none";
@@ -1289,8 +1289,8 @@ function landed(chain){
     }
     const downCount=Object.keys(outages).length;
     msgEl.textContent = downCount
-      ? `Everything you needed at ${chain.name} is sold out — free re-spin.`
-      : `${chain.name} can't fill what you've got open — free re-spin.`;
+      ? `Everything you needed at ${chain.name} is sold out, free re-spin.`
+      : `${chain.name} can't fill what you've got open: free re-spin.`;
     spinBtn.disabled=false;
     spinBtn.textContent="Re-spin (free)";
     skipBtn.disabled=true;
@@ -1298,17 +1298,17 @@ function landed(chain){
   }
   if(jackpot){
     msgEl.textContent = hotStreak>=2
-      ? `🔥🔥 HOT STREAK ×${hotStreak}! The light's only getting hotter — +${jackpot} boost.`
+      ? `🔥🔥 HOT STREAK ×${hotStreak}! The light's only getting hotter, +${jackpot} boost.`
       : ev.msg;                            // first HOT light celebration
   }else{
     const downCount=Object.keys(outages).length;
     // "it's BACK!" — hype a seasonal item that's in season right now
     const seasonalItem = chain.items.find(it=> it.season && inSeason(it));
     if(seasonalItem){
-      msgEl.textContent = `🎉 The ${seasonalItem.n} is BACK at ${chain.name} — limited time only!`;
+      msgEl.textContent = `🎉 The ${seasonalItem.n} is BACK at ${chain.name}: limited time only!`;
     }else{
       msgEl.textContent = downCount
-        ? `Dealt: ${chain.name}. Heads up — ${downCount} item${downCount>1?"s":""} sold out today.`
+        ? `Dealt: ${chain.name}. Heads up: ${downCount} item${downCount>1?"s":""} sold out today.`
         : `Dealt: ${chain.name}. Pick one item.`;
     }
   }
@@ -1345,7 +1345,7 @@ function openCounter(chain){
     const p=blocked[0];
     let culprit=null;
     chain.items.forEach((it,i)=>{ if((i in outages)&&it.s.includes(p)&&!culprit) culprit=it.n; });
-    statusHTML += `<span class="st-block">Your <b>${POS_LABEL[p]}</b> slot would've been the <b>${culprit}</b> — but it's sold out today. Take another slot, or spin again.</span>`;
+    statusHTML += `<span class="st-block">Your <b>${POS_LABEL[p]}</b> slot would've been the <b>${culprit}</b>, but it's sold out today. Take another slot, or spin again.</span>`;
   }
   counterStatus.innerHTML=statusHTML;
 
@@ -1506,7 +1506,7 @@ function placeItem(item,pos){
     finish();
   }else{
     msgEl.textContent = wasMisheard
-      ? `🎙️ "…one ${gotName}?" — they misheard you. You ordered the ${wantName}. Spin for your next slot.`
+      ? `🎙️ "…one ${gotName}?", they misheard you. You ordered the ${wantName}. Spin for your next slot.`
       : "Locked in. Spin for your next slot.";
     spinBtn.disabled=false;
     skipBtn.disabled = skips<=0;
@@ -1576,7 +1576,7 @@ function labelFor(){
 const DARES=[
   "Could your tray beat this?",
   "Send this to someone who thinks they know fast food.",
-  "Run it back — beat your own grade.",
+  "Run it back: beat your own grade.",
   "Screenshot it or it didn't happen.",
 ];
 
@@ -1678,7 +1678,7 @@ async function buildShareCanvas(d){
   }
   // receipt header
   x.fillStyle="#2a2018"; x.textAlign="center"; x.font="700 26px 'DM Mono', ui-monospace, monospace";
-  x.fillText("— YOUR TRAY —",cx,ry+40);
+  x.fillText(", YOUR TRAY: ",cx,ry+40);
   let yy=ry+headH+8;
   POSITIONS.forEach(p=>{
     const it=d.tray[p];
@@ -1734,7 +1734,7 @@ async function shareTray(btn,d){
     const file=new File([blob],"drive-thru-draft.png",{type:"image/png"});
     // mobile: native share sheet with the image; desktop: download the PNG
     if(navigator.canShare && navigator.canShare({files:[file]})){
-      try{ await navigator.share({files:[file], title:"Drive-Thru Draft", text:`${d.name} — Grade ${d.grade}. ${d.dare}`}); }
+      try{ await navigator.share({files:[file], title:"Drive-Thru Draft", text:`${d.name}: Grade ${d.grade}. ${d.dare}`}); }
       catch(e){ /* user dismissed */ }
     }else{
       const url=URL.createObjectURL(blob);
@@ -1789,11 +1789,11 @@ function finish(){
     <div class="label-badge">${name}</div>
     <div class="score-line">CROWD SCORE ${total} / 50</div>
     <div class="receipt">
-      <div class="r-head">— YOUR TRAY —</div>
+      <div class="r-head">, YOUR TRAY: </div>
       ${receipt}
       <div class="r-total"><span>TOTAL</span><span>${total}/50 · ${grade}</span></div>
     </div>
-    <div class="vote-note">These stars move with every play — your picks just counted.</div>
+    <div class="vote-note">These stars move with every play, your picks just counted.</div>
     <div class="verdict">${verdicts[grade]}</div>
     <div class="dare">${dare}</div>
     <div class="result-btns">
@@ -1809,7 +1809,7 @@ function finish(){
   $("againBtn").onclick=init;
   $("shareBtn").onclick=()=>{ const b=$("shareBtn"); b.textContent="Building…"; shareTray(b,shareData); };
   $("copyBtn").onclick=()=>{
-    const txt=`${name} — Grade ${grade} (${total}/50)\n`+
+    const txt=`${name}: Grade ${grade} (${total}/50)\n`+
       POSITIONS.map(p=>`${POS_LABEL[p]}: ${tray[p].n} (${tray[p].chain})`).join("\n")+
       `\n${dare} · Drive-Thru Draft`;
     navigator.clipboard?.writeText(txt).then(
