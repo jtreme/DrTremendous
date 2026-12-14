@@ -1,0 +1,1188 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Payoff Doodles · Dr.Tremendous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+/* Layout: one sheet of ruled notebook paper on a desk. Sticky-note tabs pick the game, two doodle creatures stand over the payoff matrix, the right column holds the checklist and margin notes. */
+:root{
+  --desk:#d6dce2; --paper:#fdfdf9; --rule:#c6dbef; --margin:#eba2a9;
+  --pencil:#383c43; --pencil-soft:#6f7580;
+  --inkA:#1c4ec2; --inkB:#14804a; --red:#c62d38; --star:#d29300;
+  --tintA:#dbe5ff; --tintB:#d3f0df; --blush:rgba(255,120,140,.45); --drop:#bfe3ff; --angry:#ffb3a6;
+  --hl:rgba(255,224,60,.55); --hover:rgba(255,224,60,.26); --tape:rgba(255,255,255,.6);
+  --s1:#fff0a3; --s2:#cfe7ff; --s3:#ffd3dc; --s4:#d3f1d8; --s5:#ffe1c2; --s6:#e6dcff;
+  --shadow:rgba(28,38,58,.18);
+  --font-hand:"Caveat","Segoe Print","Bradley Hand",cursive;
+  --font-body:"Patrick Hand","Comic Neue","Segoe Print",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --desk:#111418; --paper:#1c2026; --rule:#2a3847; --margin:#6e3a41;
+    --pencil:#e0e3e8; --pencil-soft:#a0a7b1;
+    --inkA:#8fb2ff; --inkB:#7dd8a6; --red:#ff8089; --star:#ffd04a;
+    --tintA:#24315a; --tintB:#1e3d2c; --blush:rgba(255,120,140,.32); --drop:#2f5a7a; --angry:#6b2b2b;
+    --hl:rgba(255,212,64,.24); --hover:rgba(255,212,64,.12); --tape:rgba(255,255,255,.12);
+    --s1:#47401f; --s2:#21384d; --s3:#4a2a34; --s4:#233f2b; --s5:#4a3522; --s6:#352c4f;
+    --shadow:rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --desk:#111418; --paper:#1c2026; --rule:#2a3847; --margin:#6e3a41;
+  --pencil:#e0e3e8; --pencil-soft:#a0a7b1;
+  --inkA:#8fb2ff; --inkB:#7dd8a6; --red:#ff8089; --star:#ffd04a;
+  --tintA:#24315a; --tintB:#1e3d2c; --blush:rgba(255,120,140,.32); --drop:#2f5a7a; --angry:#6b2b2b;
+  --hl:rgba(255,212,64,.24); --hover:rgba(255,212,64,.12); --tape:rgba(255,255,255,.12);
+  --s1:#47401f; --s2:#21384d; --s3:#4a2a34; --s4:#233f2b; --s5:#4a3522; --s6:#352c4f;
+  --shadow:rgba(0,0,0,.5); color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{
+  background:var(--desk); color:var(--pencil);
+  font-family:var(--font-body); font-size:19px; line-height:1.4;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));
+  padding-right:max(16px, env(safe-area-inset-right, 0px));
+  padding-block:22px 48px;
+}
+.wrap{max-width:1180px; margin:0 auto}
+.masthead h1{font-family:var(--font-hand); font-weight:700; font-size:3.6rem; line-height:1; margin:0}
+.masthead h1 .ink-r{color:var(--red)} .masthead h1 .ink-b{color:var(--inkA)}
+.masthead h1 .ch{display:inline-block; animation:write .3s ease-out both; animation-delay:var(--d)}
+@keyframes write{from{opacity:0; transform:translateY(4px) rotate(-6deg)}to{opacity:1; transform:none}}
+.masthead p{margin:6px 0 0; color:var(--pencil-soft); font-size:1.12rem; max-width:62ch}
+
+.tabs{display:flex; flex-wrap:wrap; gap:6px 10px; margin:20px 0 0; padding-left:8px; position:relative; z-index:0}
+.tab{
+  font-family:var(--font-hand); font-weight:700; font-size:1.35rem; color:var(--pencil);
+  border:none; border-radius:2px 2px 0 0; padding:7px 16px 18px; cursor:pointer;
+  box-shadow:0 3px 8px var(--shadow); transform:translateY(10px) rotate(var(--rot,0deg));
+  transition:transform .15s ease;
+}
+.tab:nth-child(6n+1){background:var(--s1); --rot:-1.2deg}
+.tab:nth-child(6n+2){background:var(--s2); --rot:.8deg}
+.tab:nth-child(6n+3){background:var(--s3); --rot:-.6deg}
+.tab:nth-child(6n+4){background:var(--s4); --rot:1.1deg}
+.tab:nth-child(6n+5){background:var(--s5); --rot:-.9deg}
+.tab:nth-child(6n+6){background:var(--s6); --rot:.5deg}
+.tab:hover{transform:translateY(4px) rotate(var(--rot,0deg))}
+.tab[aria-selected="true"]{transform:translateY(0) rotate(0deg); text-decoration:underline wavy var(--red) 2px; text-underline-offset:5px}
+.tab:focus-visible,.pen-btn:focus-visible,.chip:focus-visible,.check-btn:focus-visible{outline:2px dashed var(--pencil); outline-offset:3px}
+
+.paper{
+  --mx:78px;
+  position:relative; z-index:1; border-radius:3px;
+  background-color:var(--paper);
+  background-image:
+    linear-gradient(90deg, transparent calc(var(--mx) - 1px), var(--margin) calc(var(--mx) - 1px), var(--margin) calc(var(--mx) + 1px), transparent calc(var(--mx) + 1px)),
+    repeating-linear-gradient(180deg, transparent 0 31px, var(--rule) 31px 32px);
+  background-position:0 0, 0 14px;
+  box-shadow:0 12px 32px var(--shadow);
+  padding:30px 30px 44px calc(var(--mx) + 26px);
+}
+.holes{position:absolute; left:24px; top:0; bottom:0; width:26px; display:flex; flex-direction:column; justify-content:space-around}
+.holes span{width:24px; height:24px; border-radius:50%; background:var(--desk); box-shadow:inset 0 2px 4px var(--shadow)}
+.sun{position:absolute; top:12px; right:20px; width:76px; pointer-events:none}
+.sun svg{display:block; width:100%; height:auto}
+.d-sunf{fill:var(--s1); stroke:var(--star); stroke-width:2}
+.d-ray{stroke:var(--star); stroke-width:2.2; fill:none; stroke-linecap:round}
+.d-face{stroke:var(--pencil-soft); fill:none; stroke-width:1.8; stroke-linecap:round}
+.whale{color:var(--inkA); opacity:.72; margin-top:10px; max-width:250px}
+.whale svg{display:block; width:100%; height:auto}
+.d-whale path{fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round}
+.d-eye{fill:currentColor}
+.sheet{display:grid; grid-template-columns:minmax(0,1fr) 290px; gap:36px}
+.work,.notes{min-width:0}
+
+.work h2{font-family:var(--font-hand); font-weight:700; font-size:2.4rem; margin:0; line-height:1.1; padding-right:70px}
+.story{margin:6px 0 10px; max-width:62ch; font-size:1.12rem}
+.legend{display:flex; flex-wrap:wrap; gap:6px 20px; margin:0 0 4px; font-size:1.05rem}
+.legend .a{color:var(--inkA)} .legend .b{color:var(--inkB)}
+.unit{margin:2px 0 18px; color:var(--pencil-soft); font-size:1rem}
+
+.matrix-wrap{overflow-x:auto; max-width:100%}
+#stage svg,#matrix svg{display:block; width:100%; min-width:440px; max-width:720px; height:auto}
+#stage svg{margin-bottom:-6px}
+
+/* creatures */
+#stage .st{stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+#stage .ln{fill:none; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round}
+#stage .ink-a{stroke:var(--inkA)} #stage .ink-b{stroke:var(--inkB)}
+#stage .body-a{fill:var(--tintA)} #stage .body-b{fill:var(--tintB)}
+#stage .fill-a{fill:var(--inkA)} #stage .fill-b{fill:var(--inkB)}
+#stage .hatch-a{stroke:var(--inkA)} #stage .hatch-b{stroke:var(--inkB)}
+#stage .hatch{fill:none; stroke-width:2; opacity:.28; stroke-linecap:round}
+#stage .eyew{fill:var(--paper); stroke-width:2.2}
+#stage .blush{fill:var(--blush)}
+#stage .dropf{fill:var(--drop)}
+#stage .hat1{fill:var(--s1)} #stage .hat3{fill:var(--s3)} #stage .hat4{fill:var(--s4)} #stage .gold{fill:var(--star)}
+#stage .spot{opacity:.35}
+#stage .ground{stroke:var(--pencil-soft); fill:none; stroke-width:2; stroke-linecap:round}
+#stage .critter{animation:bob 3.2s ease-in-out infinite; transform-box:fill-box; transform-origin:center bottom}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#stage .eye{animation:blink 4.8s infinite; transform-box:fill-box; transform-origin:center}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+#stage .popin{animation:popin .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0ms); transform-box:fill-box; transform-origin:center bottom}
+@keyframes popin{from{transform:scale(0)}to{transform:scale(1)}}
+#stage .bubble{transform-box:fill-box}
+#stage .bubble.a{transform-origin:left center} #stage .bubble.b{transform-origin:right center}
+#stage .bubble.new{animation:popin .38s cubic-bezier(.3,1.6,.5,1) both; animation-delay:var(--d,0ms)}
+#stage .bub{fill:var(--paper); stroke:var(--pencil); stroke-width:2.2; stroke-linejoin:round}
+#stage .bub-fill{fill:var(--paper)}
+#stage .bub-line{fill:none; stroke:var(--pencil); stroke-width:2.2; stroke-linejoin:round; stroke-linecap:round}
+#stage .btxt{font-family:var(--font-hand); font-weight:700; font-size:25px; fill:var(--pencil)}
+
+/* matrix */
+#matrix .grid{stroke:var(--pencil); stroke-width:2.3; fill:none; stroke-linecap:round; opacity:.88}
+#matrix .lbl{font-family:var(--font-hand); font-weight:700}
+#matrix .num{font-family:var(--font-body); font-size:38px}
+#matrix .t-a{fill:var(--inkA)} #matrix .t-b{fill:var(--inkB)} #matrix .t-p{fill:var(--pencil)} #matrix .t-r{fill:var(--red)}
+#matrix .mk{fill:none; stroke-width:2.9; stroke-linecap:round; stroke-linejoin:round}
+#matrix .mk.a{stroke:var(--inkA)} #matrix .mk.b{stroke:var(--inkB)} #matrix .mk.r{stroke:var(--red)}
+#matrix .mk.star{stroke:var(--star); fill:var(--hl); stroke-width:2.6}
+#matrix .hl{fill:var(--hl)}
+#matrix .hl.fresh{animation:fadein .6s ease}
+#matrix .dot{transform-box:fill-box; transform-origin:center}
+#matrix .dot.a{fill:var(--inkA)} #matrix .dot.b{fill:var(--inkB)}
+#matrix .dot.fresh{animation:pop .22s ease-out both; animation-delay:var(--d)}
+#matrix .head.fresh{animation:fadein .2s both; animation-delay:var(--d)}
+@keyframes pop{from{opacity:0; transform:scale(0)}to{opacity:1; transform:scale(1)}}
+#matrix .hit{fill:transparent; stroke:var(--pencil-soft); stroke-opacity:.35; stroke-dasharray:3 6; stroke-width:1.5; cursor:pointer}
+#matrix .hit.cellhit{stroke:none}
+#matrix .hit:hover{fill:var(--hover)}
+#matrix .hit:focus{outline:none}
+#matrix .hit:focus-visible{stroke:var(--pencil); stroke-opacity:1; stroke-dasharray:6 5; stroke-width:2}
+#matrix .flash{animation:flash 1.4s ease forwards; pointer-events:none}
+#matrix svg.intro .grid{stroke-dasharray:1; stroke-dashoffset:1; animation:draw .45s ease-out forwards; animation-delay:var(--d)}
+#matrix svg.intro .lbl,#matrix svg.intro .num{animation:ink .5s ease-out both; animation-delay:var(--d)}
+#matrix svg.intro .mk,#matrix svg.intro .hl,#matrix svg.intro .hit{animation:fadein .4s both; animation-delay:1.7s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes ink{from{opacity:0; clip-path:inset(0 100% 0 0)}to{opacity:1; clip-path:inset(0 0 0 0)}}
+@keyframes flash{0%{opacity:0}12%{opacity:1}70%{opacity:1}100%{opacity:0}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+
+.task{
+  position:relative; max-width:680px; margin-top:4px;
+  background:var(--s2); padding:16px 20px 16px; transform:rotate(-.4deg);
+  box-shadow:0 6px 16px var(--shadow);
+}
+.task::before{content:""; position:absolute; top:-11px; left:42%; width:96px; height:22px; background:var(--tape); transform:rotate(-3deg)}
+.task-step{margin:0; font-size:.95rem; color:var(--pencil-soft); letter-spacing:.06em; text-transform:uppercase}
+.task h3{font-family:var(--font-hand); font-weight:700; font-size:1.9rem; margin:0; line-height:1.15; text-wrap:balance}
+.task p{margin:4px 0 0}
+.choices{display:flex; flex-direction:column; gap:8px; margin-top:10px}
+.choices:empty{display:none}
+.qrow{display:flex; flex-wrap:wrap; align-items:center; gap:8px}
+.qrow .who{min-width:0; margin-right:4px}
+.qrow .who.a{color:var(--inkA)} .qrow .who.b{color:var(--inkB)}
+.pen-btn,.chip{
+  font-family:var(--font-body); font-size:1.05rem; color:var(--pencil); background:transparent; cursor:pointer;
+  border:2px solid var(--pencil); padding:3px 14px;
+  border-radius:255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.pen-btn:hover,.chip:hover:not(:disabled){background:var(--hover)}
+.pen-btn[aria-pressed="true"]{background:var(--hl)}
+.chip.right{background:var(--hl)}
+.chip.wrong{color:var(--red); border-color:var(--red); text-decoration:line-through}
+.chip:disabled{cursor:default}
+.note{font-family:var(--font-hand); font-size:1.5rem; line-height:1.15; min-height:2.3em; margin:12px 0 0 !important}
+.note.bad{color:var(--red)}
+.actions{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px}
+.erasers{color:var(--pencil-soft); font-size:1rem; margin-left:auto}
+.modes[hidden]{display:none}
+.modes{display:flex; flex-wrap:wrap; gap:4px 14px; margin:0 0 8px}
+.mode{font-family:var(--font-hand); font-weight:700; font-size:1.35rem; color:var(--pencil-soft); background:transparent; border:none; border-bottom:3px solid transparent; padding:0 4px; cursor:pointer}
+.mode[aria-pressed="true"]{color:var(--pencil); border-bottom-color:var(--red)}
+.mode:focus-visible{outline:2px dashed var(--pencil); outline-offset:3px}
+#matrix [data-row],#matrix [data-col]{transform-box:fill-box; transform-origin:center bottom}
+#matrix .hopper{transform-box:fill-box; transform-origin:center}
+#matrix .splat{animation:fadein .15s both}
+#stage .cw{transform-box:fill-box; transform-origin:center bottom}
+#stage .body-angry{fill:var(--angry)}
+#stage .critter.mad{animation:shake .16s linear infinite}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-2.5px)}75%{transform:translateX(2.5px)}}
+#stage .steam-s{fill:var(--paper); stroke:var(--pencil-soft); stroke-width:1.8; transform-box:fill-box; transform-origin:center; animation:rise 1.1s ease-out infinite}
+#stage .steam-s.s2{animation-delay:.55s}
+@keyframes rise{0%{opacity:0; transform:translateY(6px) scale(.5)}35%{opacity:1}100%{opacity:0; transform:translateY(-18px) scale(1.35)}}
+#matrix .ghost{opacity:.3}
+#matrix .strike{opacity:.75}
+#matrix .lbl.hopper.angry{fill:var(--red)}
+#matrix .cloud{fill:var(--paper); stroke:var(--pencil); stroke-width:2.2; stroke-linejoin:round}
+#matrix .grawlix{font-family:var(--font-hand); font-weight:700; font-size:30px; fill:var(--red)}
+#matrix .limb{fill:none; stroke:var(--pencil); stroke-width:2.6; stroke-linecap:round}
+#matrix .brawl{transform-box:fill-box; transform-origin:center}
+#matrix .steam{fill:var(--paper); stroke:var(--pencil-soft); stroke-width:1.8; transform-box:fill-box; transform-origin:center}
+
+.verdict{max-width:680px; margin-top:26px; padding:14px 20px 16px; border:2.5px solid var(--red); border-radius:255px 18px 225px 18px / 18px 225px 18px 255px}
+.verdict .kind{font-family:var(--font-hand); font-weight:700; font-size:1.9rem; color:var(--red); margin:0; line-height:1.1}
+.verdict p{margin:6px 0 0; max-width:62ch}
+.verdict .pen-btn{margin-top:12px}
+
+.notes-h{font-family:var(--font-hand); font-weight:700; font-size:1.75rem; margin:0 0 4px}
+.checklist{list-style:none; padding:0; margin:0 0 26px}
+.check-btn{display:flex; gap:12px; align-items:flex-start; width:100%; text-align:left; background:none; border:none; padding:4px 0; color:var(--pencil); font-family:var(--font-body); font-size:1.08rem; cursor:pointer}
+.box{flex:none; width:22px; height:22px; margin-top:3px; border:2px solid var(--pencil); border-radius:3px 6px 4px 5px; position:relative}
+.done .box::after{content:"\2713"; position:absolute; left:1px; top:-16px; font-family:var(--font-hand); font-weight:700; font-size:2rem; color:var(--red)}
+.cur .txt{background:linear-gradient(transparent 52%, var(--hl) 52%)}
+.done .txt{color:var(--pencil-soft)}
+.sr{position:absolute; left:-9999px}
+.defs{margin:0}
+.defs dt{font-family:var(--font-hand); font-weight:700; font-size:1.45rem; line-height:1.1; display:inline}
+.defs dd{margin:2px 0 14px; font-size:1.02rem}
+.defs .cur dt{background:linear-gradient(transparent 50%, var(--hl) 50%)}
+
+.ed{margin:4px 0 16px; padding:12px 14px; border:2px dashed var(--pencil-soft); border-radius:6px; max-width:680px}
+.ed-row{display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:10px}
+.ed label{display:flex; flex-direction:column; font-size:.95rem; color:var(--pencil-soft)}
+.ed input,.ed select{font-family:var(--font-body); font-size:1.1rem; color:var(--pencil); background:transparent; border:none; border-bottom:2px solid var(--pencil); padding:2px 4px; min-width:0}
+.ed select{border:2px solid var(--pencil); border-radius:4px}
+.ed-grid-wrap{overflow-x:auto}
+.ed-grid{border-collapse:collapse}
+.ed-grid th,.ed-grid td{padding:4px 6px; border:1.5px solid var(--rule); white-space:nowrap}
+.ed-grid input{width:5.5em}
+.ed-grid td input{width:3.6em; text-align:center}
+.ed-grid .pa,.ed-grid .la{color:var(--inkA); border-color:var(--inkA)}
+.ed-grid .pb,.ed-grid .lb{color:var(--inkB); border-color:var(--inkB)}
+
+@media (max-width:900px){
+  .sheet{grid-template-columns:minmax(0,1fr)}
+  .whale{display:none}
+}
+@media (max-width:620px){
+  .paper{--mx:22px; padding:22px 14px 30px 36px}
+  .holes,.sun{display:none}
+  .work h2{padding-right:0; font-size:2rem}
+  .masthead h1{font-size:2.9rem}
+  .tab{font-size:1.15rem; padding:6px 11px 16px}
+}
+@media (prefers-reduced-motion: reduce){
+  .tab,.tab:hover{transition:none}
+  .masthead h1 .ch,#stage *,#matrix .hl.fresh,#matrix .dot.fresh,#matrix .head.fresh{animation:none !important}
+}
+.home-link{display:inline-block; margin:0 0 10px; font-family:var(--font-body); font-size:1rem; color:var(--pencil-soft); text-decoration:none}
+.home-link:hover{color:var(--pencil); text-decoration:underline}
+</style>
+
+<div class="wrap">
+  <a class="home-link" href="./">&larr; Dr.Tremendous</a>
+  <header class="masthead">
+    <h1 id="title" aria-label="Payoff Doodles">Payoff Doodles</h1>
+    <p>Game theory in the margins. Circle best replies, find dominant strategies, star the Nash equilibrium.</p>
+  </header>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Games"></nav>
+  <main class="paper">
+    <div class="holes" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="sun" id="sun" aria-hidden="true"></div>
+    <div class="sheet">
+      <section class="work">
+        <h2 id="gameTitle"></h2>
+        <p class="story" id="story"></p>
+        <p class="legend" id="legend"></p>
+        <div id="editor" hidden></div>
+        <div class="matrix-wrap"><div id="stage"></div><div id="matrix"></div></div>
+        <p class="unit" id="unit"></p>
+        <div class="task">
+          <div class="modes" id="modes" hidden><button type="button" class="mode" data-mode="br" aria-pressed="true">Best replies</button><button type="button" class="mode" data-mode="sq" aria-pressed="false">Iterated squash</button></div>
+          <p class="task-step" id="taskStep"></p>
+          <h3 id="taskTitle"></h3>
+          <p id="taskHow"></p>
+          <div id="choices" class="choices"></div>
+          <p id="note" class="note" aria-live="polite"></p>
+          <div class="actions">
+            <button id="showBtn" class="pen-btn" type="button">Show me</button>
+            <button id="trailBtn" class="pen-btn" type="button" aria-pressed="false">Trails: off</button>
+            <button id="eraseBtn" class="pen-btn" type="button">Erase page</button>
+            <span id="erasers" class="erasers"></span>
+          </div>
+        </div>
+        <div id="verdict" class="verdict" hidden></div>
+      </section>
+      <aside class="notes">
+        <h3 class="notes-h">Checklist</h3>
+        <ol id="checklist" class="checklist"></ol>
+        <h3 class="notes-h">Margin notes</h3>
+        <dl id="defs" class="defs"></dl>
+        <div class="whale" id="whale" aria-hidden="true"></div>
+      </aside>
+    </div>
+  </main>
+</div>
+
+<script>
+(function(){
+const GAMES=[
+ {id:'herd',tab:'Herd expansion',A:'Hill Ranch',B:'Creek Ranch',rows:['Hold','Expand'],cols:['Hold','Expand'],
+  acc:['horns','strawhat'],hi:['More calves, more money?','Not if we both expand.'],
+  unit:'Payoffs in $ thousands of profit next year.',
+  story:'Two ranches sell feeder calves into the same local auction. Each decides whether to hold its herd steady or expand. More calves means more to sell, but if both expand, the price drops for everyone.',
+  pay:[[[60,60],[20,80]],[[80,20],[40,40]]]},
+ {id:'ads',tab:'Ad war',A:'Big Co-op',B:'Corner Market',rows:['Advertise','No ads'],cols:['Advertise','No ads'],
+  acc:['crown','cap'],hi:['Radio time!','Can we afford that?'],
+  unit:'Payoffs in $ thousands of summer profit.',
+  story:'A large grocery co-op and a small corner market both sell local produce in the same town. Each decides whether to buy a summer radio campaign.',
+  pay:[[[50,20],[80,30]],[[30,50],[60,40]]]},
+ {id:'hogs',tab:'Hog barns (3×3)',A:'Oak Hill Farm',B:'Mill Creek Farm',rows:['1 barn','2 barns','3 barns'],cols:['1 barn','2 barns','3 barns'],
+  acc:['strawhat','glasses'],hi:['Fill all three barns?','Then so will I.'],
+  unit:'Payoffs in $ thousands of profit this year.',
+  story:'Two hog farms sell to the same packing plant. Each decides how many finishing barns to fill this year: 1, 2, or 3. Every extra barn means more hogs to sell, and more hogs push the plant’s price down for both farms.',
+  pay:[[[70,70],[60,120],[50,150]],[[120,60],[100,100],[80,120]],[[150,50],[120,80],[90,90]]]},
+ {id:'crew',tab:'Harvest crew',A:'Ana',B:'Ben',rows:['Corn','Soybeans'],cols:['Corn','Soybeans'],
+  acc:['strawhat','cap'],hi:['Corn header, right?','Or soybeans?'],
+  unit:'Payoffs in $ thousands per farm.',
+  story:'Two neighbors will share one custom harvest crew next fall. The crew brings either a corn header or a soybean header, not both. Each farmer picks a crop this spring, with no contract between them.',
+  pay:[[[50,50],[10,10]],[[10,10],[30,30]]]},
+ {id:'inspect',tab:'The inspector',A:'Inspector',B:'Farmer',rows:['Inspect','Skip'],cols:['Comply','Cut corners'],
+  acc:['glasses','strawhat'],hi:['Records, please.','Define complete.'],
+  unit:'Payoffs in points. Higher is better for that player.',
+  story:'A state inspector decides whether to audit a farm’s pesticide records this season. The farmer decides whether to keep complete records or cut corners.',
+  pay:[[[-1,-1],[2,-4]],[[0,-1],[-2,1]]]},
+ {id:'market',tab:'Berry prices (3×3)',A:'Stand A',B:'Stand B',rows:['$4','$5','$6'],cols:['$4','$5','$6'],
+  acc:['leaf','leaf'],hi:['Six bucks a quart?','Or I undercut you.'],
+  unit:'Payoffs in dollars of profit per Saturday morning.',
+  story:'Two stands sell strawberries side by side at the State Farmers Market. Each sets its price per quart before the market opens.',
+  pay:[[[50,50],[80,40],[80,60]],[[40,80],[100,100],[160,60]],[[60,80],[60,160],[150,150]]]},
+ {id:'elevator',iter:true,tab:'Elevator sites (3×3)',A:'Prairie Co-op',B:'Riverbend Co-op',rows:['North','Central','South'],cols:['North','Central','South'],
+  acc:['cap','strawhat'],hi:['Central looks good.','We’ll see about that.'],
+  unit:'Payoffs in $ thousands of first-year profit. No one has a dominant strategy here. Watch step 3.',
+  story:'Two grain co-ops are each choosing a county for a new elevator. Farmers haul to the closest elevator, so building next to a rival splits the bushels.',
+  pay:[[[40,60],[30,40],[80,30]],[[50,30],[60,50],[60,40]],[[20,20],[20,10],[30,70]]]},
+ {id:'custom',tab:'Make your own',custom:true,iter:true,A:'Upstream',B:'Downstream',rows:['Pump','Wait'],cols:['Pump','Wait'],
+  acc:['antenna','antenna'],hi:['Your game, your rules.','Make it tricky.'],
+  unit:'Edit any name or number above. The page re-solves as you type.',
+  story:'Build any 2×2 or 3×3 game. The starting example: two farms draw from one irrigation pond during a dry week. If both pump, the pond runs dry.',
+  pay:[[[0,0],[4,2]],[[2,4],[3,3]]]}
+];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+const fmt=n=>n<0?'−'+Math.abs(n):String(n);
+const K=(r,c)=>r+','+c;
+const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+let gi=0;
+try{const saved=localStorage.getItem('pd-tab'); const i=GAMES.findIndex(g=>g.id===saved); if(i>=0) gi=i;}catch(e){}
+const ST={};
+let drawn=new Set(), introNext=true;
+const lastSaid={};
+
+function fresh(){return {step:1,circA:new Set(),circB:new Set(),domA:false,domB:false,wrongA:new Set(),wrongB:new Set(),ne:new Set(),neNone:false,neNoneWrong:false,better:null,betterNone:false,betterNoneWrong:false,erasers:0,note:'',noteKind:'',mood:null,trails:false,lastTrail:null,cut:{r:new Set(),c:new Set()},ok:{A:null,B:null},wrong:{A:null,B:null},mode:'br',gone:{r:new Set(),c:new Set()},sqLog:[],sqStuck:false};}
+const st=g=>ST[g.id]||(ST[g.id]=fresh());
+
+/* ---------- solver ---------- */
+function solve(g){
+  const n=g.rows.length,m=g.cols.length,P=g.pay;
+  const brA=[],brB=[];
+  for(let c=0;c<m;c++){let mx=-Infinity;for(let r=0;r<n;r++)mx=Math.max(mx,P[r][c][0]);brA[c]=[];for(let r=0;r<n;r++)if(P[r][c][0]===mx)brA[c].push(r);}
+  for(let r=0;r<n;r++){let mx=-Infinity;for(let c=0;c<m;c++)mx=Math.max(mx,P[r][c][1]);brB[r]=[];for(let c=0;c<m;c++)if(P[r][c][1]===mx)brB[r].push(c);}
+  const candA=[];for(let r=0;r<n;r++)if(brA.every(s=>s.includes(r)))candA.push(r);
+  const candB=[];for(let c=0;c<m;c++)if(brB.every(s=>s.includes(c)))candB.push(c);
+  const domA=candA.length===1?candA[0]:null, domB=candB.length===1?candB[0]:null;
+  const ne=[];for(let r=0;r<n;r++)for(let c=0;c<m;c++)if(brA[c].includes(r)&&brB[r].includes(c))ne.push([r,c]);
+  const better=[];
+  for(let r=0;r<n;r++)for(let c=0;c<m;c++){
+    const k=ne.findIndex(([r0,c0])=>P[r][c][0]>P[r0][c0][0]&&P[r][c][1]>P[r0][c0][1]);
+    if(k>=0)better.push([r,c,k]);
+  }
+  const tA=new Set(),tB=new Set();
+  brA.forEach((rs,c)=>rs.forEach(r=>tA.add(K(r,c))));
+  brB.forEach((cs,r)=>cs.forEach(c=>tB.add(K(r,c))));
+  return {brA,brB,domA,domB,ne,better,tA,tB};
+}
+const keyCut=(s,k)=>{const [r,c]=k.split(',').map(Number);return s.cut.r.has(r)||s.cut.c.has(c);};
+function stepDone(i,s,sol){
+  if(i===1)return [...sol.tA].every(k=>keyCut(s,k)||s.circA.has(k));
+  if(i===2)return [...sol.tB].every(k=>keyCut(s,k)||s.circB.has(k));
+  if(i===3){const g=GAMES[gi];return pDone(g,s,'A')&&pDone(g,s,'B')&&!anyIter(g,s);}
+  if(i===4)return sol.ne.length?sol.ne.every(([r,c])=>s.ne.has(K(r,c))):s.neNone;
+  if(i===5)return !sol.ne.length||s.better!==null||s.betterNone;
+  return true;
+}
+function advance(s,sol){
+  if(!stepDone(s.step,s,sol))return false;
+  const nx=[1,2,3,4,5].find(i=>!stepDone(i,s,sol));
+  s.step=nx||6; return true;
+}
+const cellName=(g,[r,c])=>`${g.rows[r]} / ${g.cols[c]}`;
+function devInfo(sol,r,c){
+  if(!sol.brA[c].includes(r))return {who:'a',to:sol.brA[c][0]};
+  if(!sol.brB[r].includes(c))return {who:'b',to:sol.brB[r][0]};
+  return null;
+}
+function deviator(g,sol,r,c){
+  const d=devInfo(sol,r,c);if(!d)return null;
+  if(d.who==='a')return `${g.A} would switch to ${g.rows[d.to]} (${fmt(g.pay[d.to][c][0])} beats ${fmt(g.pay[r][c][0])})`;
+  return `${g.B} would switch to ${g.cols[d.to]} (${fmt(g.pay[r][d.to][1])} beats ${fmt(g.pay[r][c][1])})`;
+}
+
+/* ---------- moods ---------- */
+const moodOf=(g,s)=>s.mood||{A:{m:'happy',say:g.hi[0]},B:{m:'happy',say:g.hi[1]}};
+function setMood(s,a,b){s.mood={A:a,B:b};}
+function setOne(g,s,who,o){const m=moodOf(g,s);s.mood=Object.assign({},m,{[who]:o});}
+function setTrail(s,r,c,d){s.lastTrail={who:d.who,r,c,to:d.to};[...drawn].forEach(k=>{if(k[0]==='L')drawn.delete(k);});}
+function endMood(g,s,sol){
+  if(!sol.ne.length)return setMood(s,{m:'think',say:'Guess I flip a coin.'},{m:'think',say:'Me too.'});
+  if(sol.domA!==null&&sol.domB!==null&&sol.better.length){const [r,c]=sol.better[0];return setMood(s,{m:'sweat',say:`We could have had ${fmt(g.pay[r][c][0])}.`},{m:'sad',say:'Next season?'});}
+  if(sol.ne.length>1)return setMood(s,{m:'think',say:'Call me first next time?'},{m:'happy',say:'Deal.'});
+  if(sol.better.length)return setMood(s,{m:'sweat',say:'So close.'},{m:'sad',say:'So close.'});
+  return setMood(s,{m:'smug',say:'Fair enough.'},{m:'smug',say:'Fair.'});
+}
+
+/* ---------- hand-drawn geometry ---------- */
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return (h>>>0)||1;}
+function rng(seed){let x=seed;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+const f=n=>n.toFixed(1);
+function wob(x1,y1,x2,y2,key,j){
+  const R=rng(hash(key)),J=()=>(R()-.5)*2*j,dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,px=-dy/L,py=dx/L;
+  const w1=J()*1.6,w2=J()*1.6;
+  return `M${f(x1+J())} ${f(y1+J())}C${f(x1+dx*.3+px*w1)} ${f(y1+dy*.3+py*w1)} ${f(x1+dx*.7+px*w2)} ${f(y1+dy*.7+py*w2)} ${f(x2+J())} ${f(y2+J())}`;
+}
+const line=(x1,y1,x2,y2,key)=>wob(x1,y1,x2,y2,key+'a',1.8)+wob(x1,y1,x2,y2,key+'b',1.1);
+function loop(cx,cy,rx,ry,key){
+  const R=rng(hash(key)),a0=R()*Math.PI*2,turn=Math.PI*2*(1.08+R()*.1),p1=R()*6,p2=R()*6,N=46;let d='';
+  for(let i=0;i<=N;i++){const t=i/N,a=a0+turn*t,k=1+.045*Math.sin(2*a+p1)+.03*Math.sin(3*a+p2)+.07*(t-.5);
+    d+=(i?'L':'M')+f(cx+Math.cos(a)*rx*k)+' '+f(cy+Math.sin(a)*ry*k);}
+  return d;
+}
+function star(cx,cy,R0,key){
+  const R=rng(hash(key)),pts=[];
+  for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rad=(i%2?R0*.45:R0)*(1+(R()-.5)*.12);pts.push([cx+Math.cos(a)*rad,cy+Math.sin(a)*rad]);}
+  return 'M'+pts.map(p=>f(p[0])+' '+f(p[1])).join('L')+'L'+f(pts[0][0]+1.5)+' '+f(pts[0][1]+1)+'L'+f(pts[1][0])+' '+f(pts[1][1]);
+}
+function quad(x,y,w,h,key){
+  const R=rng(hash(key)),J=()=>(R()-.5)*8;
+  return `M${f(x+J())} ${f(y+J())}L${f(x+w+J())} ${f(y+J())}L${f(x+w+J())} ${f(y+h+J())}L${f(x+J())} ${f(y+h+J())}Z`;
+}
+
+/* ---------- creatures ---------- */
+function critter(x,y,w,acc,mood,key){
+  const ink='ink-'+w,P=[],m=mood.m,side=w==='a'?1:-1;
+  const look=m==='think'?[.4*side,-1]:m==='sad'?[0,1]:m==='sweat'?[-side,0]:[side,.3];
+  const up=m==='happy'||m==='smug'||m==='angry';
+  for(const s of [-1,1]){const ex=up?x+s*60:x+s*56,ey=up?y-18:y+22;P.push(`<path class="ln ${ink}" d="${wob(x+s*40,y+4,ex,ey,key+'arm'+s,1)}"/>`);}
+  P.push(`<path class="ln ${ink}" d="M${x-18} ${y+37}q-3 10 -14 11M${x+18} ${y+37}q3 10 14 11"/>`);
+  P.push(`<path class="st ${ink} ${m==='angry'?'body-angry':'body-'+w}" d="${loop(x,y,44,40,key+'body')}"/>`);
+  for(let k=0;k<4;k++){const yy=y+10+k*7,half=44*Math.sqrt(Math.max(0,1-Math.pow((yy-y)/40,2)))*.72;
+    P.push(`<path class="hatch hatch-${w}" d="${wob(x-half,yy+4,x+half,yy-4,key+'h'+k,1)}"/>`);}
+  if(acc==='horns')P.push(`<path class="st ${ink} fill-${w} spot" d="${loop(x+20,y+12,7,5,key+'sp1')}"/><path class="st ${ink} fill-${w} spot" d="${loop(x-24,y-2,5,4,key+'sp2')}"/>`);
+  P.push(`<ellipse class="blush" cx="${x-27}" cy="${y+8}" rx="6" ry="3.5"/><ellipse class="blush" cx="${x+27}" cy="${y+8}" rx="6" ry="3.5"/>`);
+  const t=performance.now()/1000,blink=((t+(w==='b'?2.1:0))%4.8).toFixed(2);
+  for(const s of [-1,1]){const ex=x+s*14,ey=y-8;
+    if(m==='happy'){P.push(`<path class="ln ${ink}" d="M${ex-7} ${ey+3}Q${ex} ${ey-8} ${ex+7} ${ey+3}"/>`);continue;}
+    P.push(`<g class="eye" style="animation-delay:-${blink}s"><circle class="eyew ${ink}" cx="${ex}" cy="${ey}" r="9"/><circle class="fill-${w}" cx="${f(ex+look[0]*3.5)}" cy="${f(ey+look[1]*3.5)}" r="4"/></g>`);
+    if(m==='smug')P.push(`<path class="st ${ink} body-${w}" d="M${ex-9.6} ${ey-1}A9.6 9.6 0 0 1 ${ex+9.6} ${ey-1}Z"/>`);
+    if(m==='sad'||m==='sweat')P.push(`<path class="ln ${ink}" d="M${ex-8} ${ey+(s<0?-13:-17)}L${ex+8} ${ey+(s<0?-17:-13)}"/>`);
+    if(m==='angry')P.push(`<path class="ln ${ink}" d="M${ex-9} ${ey+(s<0?-18:-11)}L${ex+9} ${ey+(s<0?-11:-18)}"/>`);
+    if(m==='think'&&s===side)P.push(`<path class="ln ${ink}" d="M${ex-8} ${ey-15}Q${ex} ${ey-21} ${ex+8} ${ey-15}"/>`);
+  }
+  const my=y+15;
+  const mouth={happy:`M${x-12} ${my-2}Q${x} ${my+12} ${x+12} ${my-2}`,smug:`M${x-11} ${my+1}Q${x+2} ${my+7} ${x+13} ${my-5}`,
+    sad:`M${x-11} ${my+7}Q${x} ${my-3} ${x+11} ${my+7}`,sweat:`M${x-12} ${my+3}q3 -5 6 0q3 5 6 0q3 -5 6 0q3 5 6 0`,
+    neutral:`M${x-8} ${my+3}L${x+8} ${my+3}`}[m];
+  if(m==='think')P.push(`<circle class="ln ${ink}" cx="${x+3}" cy="${my+3}" r="3.8"/>`);
+  else if(m==='angry')P.push(`<rect class="st ${ink} eyew" x="${x-12}" y="${my-4}" width="24" height="11" rx="3"/><path class="ln ${ink}" d="M${x-12} ${my+1.5}L${x+12} ${my+1.5}M${x-4} ${my-4}L${x-4} ${my+7}M${x+4} ${my-4}L${x+4} ${my+7}"/>`);
+  else P.push(`<path class="ln ${ink}" d="${mouth}"/>`);
+  if(m==='sweat'){const dx=x-side*32;P.push(`<path class="st ${ink} dropf" d="M${dx} ${y-30}q-7 11 0 14q7 -3 0 -14Z"/>`);}
+  if(m==='angry')P.push(`<path class="steam-s" d="${loop(x-50,y-50,9,7,key+'st1')}"/><path class="steam-s s2" d="${loop(x+50,y-50,9,7,key+'st2')}"/>`);
+  const ty=y-38;
+  if(acc==='horns')P.push(`<path class="ln ${ink}" d="M${x-24} ${ty+4}q-12 -12 -4 -22M${x+24} ${ty+4}q12 -12 4 -22"/>`);
+  if(acc==='strawhat')P.push(`<path class="st ${ink} hat1" d="M${x-20} ${ty+2}q1 -22 20 -22q19 0 20 22Z"/><path class="st ${ink} hat1" d="${loop(x,ty+3,42,7,key+'brim')}"/><path class="ln ${ink}" d="M${x-19} ${ty-4}L${x+19} ${ty-4}"/>`);
+  if(acc==='crown')P.push(`<path class="st ${ink} gold" d="M${x-20} ${ty+4}L${x-21} ${ty-16}L${x-10} ${ty-5}L${x} ${ty-21}L${x+10} ${ty-5}L${x+21} ${ty-16}L${x+20} ${ty+4}Z"/>`);
+  if(acc==='cap')P.push(`<path class="st ${ink} hat3" d="M${x-26} ${ty+8}q0 -26 26 -26q26 0 26 26Z"/><path class="st ${ink} hat3" d="M${x+side*18} ${ty+7}q${side*18} -3 ${side*32} 5q${-side*14} 4 ${-side*32} 1Z"/>`);
+  if(acc==='glasses')P.push(`<circle class="ln ${ink}" cx="${x-14}" cy="${y-8}" r="12"/><circle class="ln ${ink}" cx="${x+14}" cy="${y-8}" r="12"/><path class="ln ${ink}" d="M${x-3} ${y-9}L${x+3} ${y-9}"/><path class="st ${ink} hat4" d="M${x-24} ${ty+6}L${x+24} ${ty+6}L${x+20} ${ty-10}L${x-20} ${ty-10}Z"/>`);
+  if(acc==='leaf')P.push(`<path class="st ${ink} hat4" d="M${x} ${ty+3}C${x-18} ${ty-4} ${x-18} ${ty-20} ${x-3} ${ty-17}C${x-2} ${ty-9} ${x} ${ty-3} ${x} ${ty+3}Z"/><path class="st ${ink} hat4" d="M${x} ${ty+3}C${x+18} ${ty-4} ${x+18} ${ty-20} ${x+3} ${ty-17}C${x+2} ${ty-9} ${x} ${ty-3} ${x} ${ty+3}Z"/>`);
+  if(acc==='antenna')P.push(`<path class="ln ${ink}" d="M${x-10} ${ty+3}L${x-18} ${ty-18}M${x+10} ${ty+3}L${x+18} ${ty-18}"/><circle class="st ${ink} gold" cx="${x-18}" cy="${ty-21}" r="5"/><circle class="st ${ink} gold" cx="${x+18}" cy="${ty-21}" r="5"/>`);
+  const bob=((t+(w==='b'?1.6:0))%3.2).toFixed(2);
+  return `<g class="critter ${w}${m==='angry'?' mad':''}" style="animation-delay:-${bob}s">${P.join('')}</g>`;
+}
+function wrapText(t){const words=t.split(' '),lines=[];let cur='';for(const wd of words){const nx=(cur+' '+wd).trim();if(nx.length>22&&cur){lines.push(cur);cur=wd;}else cur=nx;}if(cur)lines.push(cur);return lines.slice(0,2);}
+function bubble(w,x0,y0,bw,h,lines,nw,delay,key){
+  const R=rng(hash(key)),J=()=>(R()-.5)*2.4,r=14,x1=x0+bw,y1=y0+h;
+  const d=`M${f(x0+r)} ${f(y0+J())}L${f(x1-r)} ${f(y0+J())}Q${x1} ${y0} ${f(x1+J())} ${y0+r}L${f(x1+J())} ${y1-r}Q${x1} ${y1} ${x1-r} ${f(y1+J())}L${x0+r} ${f(y1+J())}Q${x0} ${y1} ${f(x0+J())} ${y1-r}L${f(x0+J())} ${y0+r}Q${x0} ${y0} ${x0+r} ${y0}Z`;
+  const my=y0+Math.min(h/2,28),bx=w==='a'?x0:x1,dir=w==='a'?-1:1;
+  const tail=`M${bx-dir*2} ${my-8}L${bx+dir*18} ${my+10}L${bx-dir*2} ${my+8}`;
+  const txt=lines.map((l,i)=>`<text class="btxt" x="${x0+bw/2}" y="${y0+30+i*26}" text-anchor="middle">${esc(l)}</text>`).join('');
+  return `<g class="bubble ${w}${nw?' new':''}" style="--d:${delay}ms"><path class="bub" d="${d}"/><path class="bub-fill" d="${tail}Z"/><path class="bub-line" d="${tail}"/>${txt}</g>`;
+}
+function renderStage(g,s,intro){
+  const md=moodOf(g,s),P=[];
+  P.push(`<path class="ground" d="${line(20,162,700,162,'ground'+g.id)}"/>`);
+  [44,170,236,318,402,488,560,690].forEach(tx=>P.push(`<path class="ground" d="M${tx} 162l3 -9M${tx+5} 162l1 -12M${tx+9} 162l-2 -8"/>`));
+  [['a',96,md.A,g.acc[0]],['b',624,md.B,g.acc[1]]].forEach(([w,x,mo,acc],i)=>{
+    const body=`<g class="cw cw-${w}">${critter(x,112,w,acc,mo,g.id+w)}</g>`;
+    P.push(intro?`<g class="popin" style="--d:${1450+i*200}ms">${body}</g>`:body);
+  });
+  const isNew=(w,t)=>{const k=g.id+w,n=lastSaid[k]!==t;lastSaid[k]=t;return n||intro;};
+  const bw=ls=>Math.min(290,Math.max(84,Math.max(...ls.map(l=>l.length))*11.5+30));
+  let aBox=null;
+  if(md.A.say){const ls=wrapText(md.A.say),w=bw(ls),h=20+ls.length*26;aBox=[152,18,w,h];
+    P.push(bubble('a',152,18,w,h,ls,isNew('a',md.A.say),intro?1900:0,g.id+'a'+md.A.say));}
+  else lastSaid[g.id+'a']='';
+  if(md.B.say){const ls=wrapText(md.B.say),w=bw(ls),h=20+ls.length*26,x0=568-w;let y0=18;
+    if(aBox&&x0<aBox[0]+aBox[2]+10)y0=aBox[1]+aBox[3]+8;
+    P.push(bubble('b',x0,y0,w,h,ls,isNew('b',md.B.say),intro?2300:0,g.id+'b'+md.B.say));}
+  else lastSaid[g.id+'b']='';
+  const label=`${g.A}${md.A.say?' says: '+md.A.say:''}. ${g.B}${md.B.say?' says: '+md.B.say:''}.`;
+  $('stage').innerHTML=`<svg viewBox="0 0 720 180" role="img" aria-label="${esc(label)}">${P.join('')}</svg>`;
+}
+
+/* ---------- layout ---------- */
+function layout(g){
+  const n=g.rows.length,m=g.cols.length,maxL=Math.max(...g.rows.map(s=>s.length));
+  const LW=Math.max(150,Math.min(260,74+maxL*14)),TH=108,CW=190,CH=120;
+  return {n,m,LW,TH,CW,CH,W:LW+m*CW+24,H:TH+n*CH+26};
+}
+const ctr=(L,r,c)=>[L.LW+c*L.CW+L.CW/2, L.TH+r*L.CH+L.CH/2+4];
+const numW=v=>Math.max(1,fmt(v).length)*17+6;
+
+/* ---------- trails ---------- */
+function trailGeom(L,w,r,c,to){
+  if(w==='a'){const [cx,cyR]=ctr(L,r,c),[,cyT]=ctr(L,to,c),x=cx-46,dir=to>r?1:-1;
+    const p0=[x,cyR+dir*32],p1=[x,cyT-dir*32];return {p0,p1,q:[x-14-24*Math.abs(to-r),(p0[1]+p1[1])/2]};}
+  const [cxC,cy]=ctr(L,r,c),[cxT]=ctr(L,r,to),dir=to>c?1:-1;
+  const p0=[cxC+46+dir*34,cy-22],p1=[cxT+46-dir*34,cy-24];
+  return {p0,p1,q:[(p0[0]+p1[0])/2,cy-60-14*(Math.abs(to-c)-1)]};
+}
+function drawTrail(tr,w,nw,base){
+  const {p0,p1,q}=tr,len=Math.hypot(q[0]-p0[0],q[1]-p0[1])+Math.hypot(p1[0]-q[0],p1[1]-q[1]),n=Math.max(3,Math.round(len/12));
+  let out='';
+  for(let i=0;i<n;i++){const t=i/n,u=1-t,x=u*u*p0[0]+2*u*t*q[0]+t*t*p1[0],y=u*u*p0[1]+2*u*t*q[1]+t*t*p1[1];
+    out+=`<circle class="dot ${w}${nw?' fresh':''}" style="--d:${base+i*30}ms" cx="${f(x)}" cy="${f(y)}" r="2.7"/>`;}
+  const ang=Math.atan2(p1[1]-q[1],p1[0]-q[0]);
+  const h1=[p1[0]-13*Math.cos(ang-.55),p1[1]-13*Math.sin(ang-.55)],h2=[p1[0]-13*Math.cos(ang+.55),p1[1]-13*Math.sin(ang+.55)];
+  return out+`<path class="mk ${w} head${nw?' fresh':''}" style="--d:${base+n*30}ms" d="M${f(h1[0])} ${f(h1[1])}L${f(p1[0])} ${f(p1[1])}L${f(h2[0])} ${f(h2[1])}"/>`;
+}
+
+/* ---------- render matrix ---------- */
+let curPos=null;
+function renderMatrix(g,s,sol,animate,intro){
+  const full=s.step>=5,isCut=(r,c)=>s.cut.r.has(r)||s.cut.c.has(c);
+  const R=g.rows.map((_,i)=>i).filter(i=>full||!s.cut.r.has(i)),C=g.cols.map((_,j)=>j).filter(j=>full||!s.cut.c.has(j));
+  const vr=new Map(R.map((r,i)=>[r,i])),vc=new Map(C.map((c,j)=>[c,j])),vis=(r,c)=>vr.has(r)&&vc.has(c);
+  const L=layout({rows:R.map(i=>g.rows[i]),cols:C.map(j=>g.cols[j])}),P=g.pay,parts=[],marks=[],hls=[],hits=[];
+  const pos=(r,c)=>ctr(L,vr.get(r),vc.get(c)),X=c=>L.LW+vc.get(c)*L.CW,Y=r=>L.TH+vr.get(r)*L.CH;
+  curPos=pos;
+  const isFresh=key=>{const nw=animate&&!drawn.has(key);drawn.add(key);return nw;};
+  const ds=intro?(ms=>` style="--d:${ms}ms"`):(()=>'');
+  const tag=g.id+R.join('')+'x'+C.join('');
+  s.ne.forEach(k=>{const [r,c]=k.split(',').map(Number);if(!vis(r,c))return;const key='h'+k;const nw=isFresh(key);
+    hls.push(`<path class="hl${nw?' fresh':''}" d="${quad(X(c)+12,Y(r)+12,L.CW-24,L.CH-24,key)}"/>`);});
+  for(let i=0;i<=L.n;i++){const y=L.TH+i*L.CH;parts.push(`<path class="grid" pathLength="1"${ds(i*90)} d="${line(L.LW-(i===0?22:14),y,L.LW+L.m*L.CW+8,y,'h'+i+tag)}"/>`);}
+  for(let j=0;j<=L.m;j++){const x=L.LW+j*L.CW;parts.push(`<path class="grid" pathLength="1"${ds((L.n+1+j)*90)} d="${line(x,L.TH-(j===0?22:14),x,L.TH+L.n*L.CH+8,'v'+j+tag)}"/>`);}
+  const fB=Math.min(36,(L.m*L.CW+70)/(g.B.length*.5)),fA=Math.min(36,(L.n*L.CH+40)/(g.A.length*.5));
+  parts.push(`<text class="lbl t-b"${ds(520)} x="${L.LW+L.m*L.CW/2}" y="40" font-size="${f(fB)}" text-anchor="middle">${esc(g.B)}</text>`);
+  C.forEach((j,vj)=>{const gh=s.cut.c.has(j),x=L.LW+vj*L.CW+L.CW/2;
+    parts.push(`<text class="lbl t-b${gh?' ghost':''}" data-col="${j}"${ds(620+vj*80)} x="${x}" y="${L.TH-18}" font-size="30" text-anchor="middle">${esc(g.cols[j])}</text>`);
+    if(gh)parts.push(`<path class="mk r strike" d="${wob(x-g.cols[j].length*8-6,L.TH-28,x+g.cols[j].length*8+6,L.TH-30,'stc'+j+g.id,1.5)}"/>`);});
+  const ay=L.TH+L.n*L.CH/2;
+  parts.push(`<text class="lbl t-a"${ds(660)} x="30" y="${ay}" font-size="${f(fA)}" text-anchor="middle" transform="rotate(-90 30 ${ay})">${esc(g.A)}</text>`);
+  R.forEach((i,vi)=>{const gh=s.cut.r.has(i),y=L.TH+vi*L.CH+L.CH/2+10;
+    parts.push(`<text class="lbl t-a${gh?' ghost':''}" data-row="${i}"${ds(720+vi*80)} x="${L.LW-18}" y="${y}" font-size="30" text-anchor="end">${esc(g.rows[i])}</text>`);
+    if(gh)parts.push(`<path class="mk r strike" d="${wob(L.LW-24-g.rows[i].length*15,y-10,L.LW-12,y-12,'str'+i+g.id,1.5)}"/>`);});
+  R.forEach(r=>C.forEach(c=>{const [cx,cy]=pos(r,c),d=ds(900+(vr.get(r)*L.m+vc.get(c))*90),gh=isCut(r,c)?' ghost':'',at=`data-row="${r}" data-col="${c}"`;
+    parts.push(`<text class="num t-a${gh}" ${at}${d} x="${cx-46}" y="${cy+12}" text-anchor="middle">${fmt(P[r][c][0])}</text>`);
+    parts.push(`<text class="num t-p${gh}" ${at}${d} x="${cx}" y="${cy+12}" text-anchor="middle">,</text>`);
+    parts.push(`<text class="num t-b${gh}" ${at}${d} x="${cx+46}" y="${cy+12}" text-anchor="middle">${fmt(P[r][c][1])}</text>`);}));
+  const trails=[];
+  if(s.trails){
+    sol.brA.forEach((rs,c)=>{if(!vc.has(c))return;R.forEach(r=>{if(!rs.includes(r)&&vis(rs[0],c)&&!isCut(r,c)&&!isCut(rs[0],c))trails.push(['t','a',r,c,rs[0]]);});});
+    sol.brB.forEach((cs,r)=>{if(!vr.has(r))return;C.forEach(c=>{if(!cs.includes(c)&&vis(r,cs[0])&&!isCut(r,c)&&!isCut(r,cs[0]))trails.push(['t','b',r,c,cs[0]]);});});
+  }
+  if(s.lastTrail){const t=s.lastTrail,okv=vis(t.r,t.c)&&(t.who==='a'?vis(t.to,t.c):vis(t.r,t.to));
+    if(okv&&!trails.some(x=>x[1]===t.who&&x[2]===t.r&&x[3]===t.c))trails.push(['L',t.who,t.r,t.c,t.to]);}
+  let tk=0;
+  trails.forEach(([p,w,r,c,to])=>{const nw=isFresh(p+w+r+c+to+g.id);marks.push(drawTrail(trailGeom(L,w,vr.get(r),vc.get(c),w==='a'?vr.get(to):vc.get(to)),w,nw,nw?(tk++)*140:0));});
+  const circ=(set,who,dx,idx)=>set.forEach(k=>{const [r,c]=k.split(',').map(Number);if(!vis(r,c))return;const [cx,cy]=pos(r,c);const key=who+k+g.id;const nw=isFresh(key);
+    const w=numW(P[r][c][idx]);marks.push(`<path class="mk ${who}${isCut(r,c)?' ghost':''}" data-row="${r}" data-col="${c}" ${nw?'data-anim="1"':''} d="${loop(cx+dx,cy,w/2+11,26,key)}"/>`);});
+  circ(s.circA,'a',-46,0); circ(s.circB,'b',46,1);
+  s.ne.forEach(k=>{const [r,c]=k.split(',').map(Number);if(!vis(r,c))return;const key='s'+k+g.id;const nw=isFresh(key);
+    marks.push(`<path class="mk star" ${nw?'data-anim="1"':''} d="${star(X(c)+L.CW-28,Y(r)+26,15,key)}"/>`);});
+  if(s.better&&vis(s.better[0],s.better[1])){
+    const [r,c,k]=s.better,[r0,c0]=sol.ne[k];let [x1,y1]=pos(r0,c0),[x2,y2]=pos(r,c);
+    if(Math.abs(y2-y1)<1){y1+=40;y2+=40;}
+    const dx=x2-x1,dy=y2-y1,D=Math.hypot(dx,dy)||1,ux=dx/D,uy=dy/D;
+    const sx=x1+ux*48,sy=y1+uy*48,ex=x2-ux*48,ey=y2-uy*48,qx=(sx+ex)/2-uy*46,qy=(sy+ey)/2+ux*46;
+    const ang=Math.atan2(ey-qy,ex-qx),h1=[ex-16*Math.cos(ang-.5),ey-16*Math.sin(ang-.5)],h2=[ex-16*Math.cos(ang+.5),ey-16*Math.sin(ang+.5)];
+    const key='arrow'+g.id+s.better.join(',');const nw=isFresh(key);
+    marks.push(`<path class="mk r" ${nw?'data-anim="1"':''} d="M${f(sx)} ${f(sy)}Q${f(qx)} ${f(qy)} ${f(ex)} ${f(ey)}M${f(h1[0])} ${f(h1[1])}L${f(ex)} ${f(ey)}L${f(h2[0])} ${f(h2[1])}"/>`);
+    marks.push(`<text class="lbl t-r" x="${f(x2)}" y="${Y(r)+30}" font-size="26" text-anchor="middle">both better off</text>`);
+  }
+  const step=s.step;
+  if(step===1||step===2){
+    const dx=step===1?-46:46,idx=step===1?0:1,who=step===1?g.A:g.B;
+    R.forEach(r=>C.forEach(c=>{if(isCut(r,c))return;const [cx,cy]=pos(r,c);const w=numW(P[r][c][idx])+26;
+      hits.push(`<rect class="hit" tabindex="0" role="button" aria-label="Circle ${esc(who)}'s ${fmt(P[r][c][idx])} at ${esc(g.rows[r])} / ${esc(g.cols[c])}" data-act="${step===1?'a':'b'}" data-r="${r}" data-c="${c}" x="${cx+dx-w/2}" y="${cy-28}" width="${w}" height="54" rx="22"/>`);}));
+  } else if(step===3&&iterPhase(g,s)){
+    if(R.length>1)R.forEach(i=>hits.push(`<rect class="hit" tabindex="0" role="button" aria-label="Squash ${esc(g.A)}'s ${esc(g.rows[i])}" data-act="isq" data-r="${i}" data-c="a" x="52" y="${Y(i)+16}" width="${L.LW-60}" height="${L.CH-32}" rx="18"/>`));
+    if(C.length>1)C.forEach(j=>hits.push(`<rect class="hit" tabindex="0" role="button" aria-label="Squash ${esc(g.B)}'s ${esc(g.cols[j])}" data-act="isq" data-r="${j}" data-c="b" x="${X(j)+16}" y="${L.TH-58}" width="${L.CW-32}" height="50" rx="18"/>`));
+  } else if(step===4||step===5){
+    R.forEach(r=>C.forEach(c=>{if(step===4&&isCut(r,c))return;
+      hits.push(`<rect class="hit cellhit" tabindex="0" role="button" aria-label="Pick cell ${esc(g.rows[r])} / ${esc(g.cols[c])}" data-act="cell" data-r="${r}" data-c="${c}" x="${X(c)+3}" y="${Y(r)+3}" width="${L.CW-6}" height="${L.CH-6}"/>`);}));
+  }
+  const kk=L.W/layout(g).W,sz=`width:${f(kk*100)}%;min-width:${Math.round(440*kk)}px;max-width:${Math.round(720*kk)}px;overflow:visible`;
+  const svg=`<svg class="${intro?'intro':''}" style="${sz}" viewBox="0 0 ${L.W} ${L.H}" role="group" aria-label="Payoff matrix. ${esc(g.A)} chooses a row, ${esc(g.B)} chooses a column. Each cell lists ${esc(g.A)}'s payoff, then ${esc(g.B)}'s.">${hls.join('')}${parts.join('')}${marks.join('')}<g id="fx"></g>${hits.join('')}</svg>`;
+  mount(svg);
+}
+function mount(svg){
+  const host=$('matrix'),ae=document.activeElement,focusKey=ae&&ae.dataset&&ae.dataset.act?(ae.dataset.act+ae.dataset.r+ae.dataset.c):null;
+  host.innerHTML=svg;
+  if(focusKey){const el=[...host.querySelectorAll('[data-act]')].find(e=>e.dataset.act+e.dataset.r+e.dataset.c===focusKey);if(el)el.focus({preventScroll:true});}
+  host.querySelectorAll('[data-anim]').forEach(p=>{
+    if(reduce)return;
+    const len=p.getTotalLength();p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.getBoundingClientRect();
+    p.style.transition='stroke-dashoffset .5s ease-out';p.style.strokeDashoffset='0';
+  });
+}
+function flashX(g,r,c,dx){
+  if(!curPos)return;const [cx,cy]=curPos(r,c),x=cx+(dx||0),fx=document.getElementById('fx');if(!fx)return;
+  const p=document.createElementNS('http://www.w3.org/2000/svg','path'),key='x'+Date.now();
+  p.setAttribute('d',wob(x-20,cy-20,x+20,cy+20,key+'1',2)+wob(x+20,cy-20,x-20,cy+20,key+'2',2));
+  p.setAttribute('class','mk r flash');fx.appendChild(p);setTimeout(()=>p.remove(),1400);
+}
+
+/* ---------- squash mode (iterated elimination) ---------- */
+let busy=false;
+function remaining(g,s){const R=[],C=[];g.rows.forEach((_,i)=>{if(!s.gone.r.has(i))R.push(i);});g.cols.forEach((_,j)=>{if(!s.gone.c.has(j))C.push(j);});return {R,C};}
+function domRow(g,R,C,r){let best=-1,bm=-Infinity;for(const r2 of R){if(r2===r)continue;if(C.every(c=>g.pay[r2][c][0]>g.pay[r][c][0])){const m=Math.min(...C.map(c=>g.pay[r2][c][0]-g.pay[r][c][0]));if(m>bm){bm=m;best=r2;}}}return best;}
+function domCol(g,R,C,c){let best=-1,bm=-Infinity;for(const c2 of C){if(c2===c)continue;if(R.every(r=>g.pay[r][c2][1]>g.pay[r][c][1])){const m=Math.min(...R.map(r=>g.pay[r][c2][1]-g.pay[r][c][1]));if(m>bm){bm=m;best=c2;}}}return best;}
+function anySquash(g,s){const {R,C}=remaining(g,s);
+  for(const r of R){const d=domRow(g,R,C,r);if(d>=0)return {who:'a',i:r,by:d};}
+  for(const c of C){const d=domCol(g,R,C,c);if(d>=0)return {who:'b',i:c,by:d};}
+  return null;}
+function whyNot(g,R,C,who,i){
+  if(who==='a'){let pick=null,sc=-1;for(const r2 of R){if(r2===i)continue;const k=C.filter(c=>g.pay[r2][c][0]>g.pay[i][c][0]).length;if(k>sc){sc=k;pick=r2;}}
+    if(pick===null)return `${g.rows[i]} is ${g.A}'s only option left.`;
+    const c=C.find(c=>g.pay[i][c][0]>=g.pay[pick][c][0]);
+    return `Nothing beats ${g.rows[i]} everywhere. If ${g.B} plays ${g.cols[c]}, ${g.rows[i]} pays ${g.A} ${fmt(g.pay[i][c][0])} and ${g.rows[pick]} pays ${fmt(g.pay[pick][c][0])}.`;}
+  let pick=null,sc=-1;for(const c2 of C){if(c2===i)continue;const k=R.filter(r=>g.pay[r][c2][1]>g.pay[r][i][1]).length;if(k>sc){sc=k;pick=c2;}}
+  if(pick===null)return `${g.cols[i]} is ${g.B}'s only option left.`;
+  const r=R.find(r=>g.pay[r][i][1]>=g.pay[r][pick][1]);
+  return `Nothing beats ${g.cols[i]} everywhere. If ${g.A} plays ${g.rows[r]}, ${g.cols[i]} pays ${g.B} ${fmt(g.pay[r][i][1])} and ${g.cols[pick]} pays ${fmt(g.pay[r][pick][1])}.`;
+}
+function renderSquash(g,s,intro,animate){
+  const {R,C}=remaining(g,s),L=layout({rows:R.map(i=>g.rows[i]),cols:C.map(j=>g.cols[j])}),P=g.pay,parts=[],hits=[];
+  const ds=intro?(ms=>` style="--d:${ms}ms"`):(()=>'');
+  const one=R.length*C.length===1,active=!one&&!s.sqStuck,tag=g.id+R.join('')+'x'+C.join('');
+  for(let i=0;i<=L.n;i++){const y=L.TH+i*L.CH;parts.push(`<path class="grid" pathLength="1"${ds(i*90)} d="${line(L.LW-(i===0?22:14),y,L.LW+L.m*L.CW+8,y,'sh'+i+tag)}"/>`);}
+  for(let j=0;j<=L.m;j++){const x=L.LW+j*L.CW;parts.push(`<path class="grid" pathLength="1"${ds((L.n+1+j)*90)} d="${line(x,L.TH-(j===0?22:14),x,L.TH+L.n*L.CH+8,'sv'+j+tag)}"/>`);}
+  const fB=Math.min(36,(L.m*L.CW+70)/(g.B.length*.5)),fA=Math.min(36,(L.n*L.CH+40)/(g.A.length*.5));
+  parts.push(`<text class="lbl t-b"${ds(520)} x="${L.LW+L.m*L.CW/2}" y="40" font-size="${f(fB)}" text-anchor="middle">${esc(g.B)}</text>`);
+  C.forEach((j,vj)=>parts.push(`<text class="lbl t-b" data-col="${j}"${ds(620+vj*80)} x="${L.LW+vj*L.CW+L.CW/2}" y="${L.TH-18}" font-size="30" text-anchor="middle">${esc(g.cols[j])}</text>`));
+  const ay=L.TH+L.n*L.CH/2;
+  parts.push(`<text class="lbl t-a"${ds(660)} x="30" y="${ay}" font-size="${f(fA)}" text-anchor="middle" transform="rotate(-90 30 ${ay})">${esc(g.A)}</text>`);
+  R.forEach((i,vi)=>parts.push(`<text class="lbl t-a" data-row="${i}"${ds(720+vi*80)} x="${L.LW-18}" y="${L.TH+vi*L.CH+L.CH/2+10}" font-size="30" text-anchor="end">${esc(g.rows[i])}</text>`));
+  R.forEach((i,vi)=>C.forEach((j,vj)=>{const [cx,cy]=ctr(L,vi,vj),d=ds(900+(vi*L.m+vj)*90),at=`data-row="${i}" data-col="${j}"`;
+    parts.push(`<text class="num t-a" ${at}${d} x="${cx-46}" y="${cy+12}" text-anchor="middle">${fmt(P[i][j][0])}</text>`);
+    parts.push(`<text class="num t-p" ${at}${d} x="${cx}" y="${cy+12}" text-anchor="middle">,</text>`);
+    parts.push(`<text class="num t-b" ${at}${d} x="${cx+46}" y="${cy+12}" text-anchor="middle">${fmt(P[i][j][1])}</text>`);}));
+  let hl='',mk='';
+  if(one){const k1='sqh'+g.id,k2='sqs'+g.id,n1=animate&&!drawn.has(k1),n2=animate&&!drawn.has(k2);drawn.add(k1);drawn.add(k2);
+    hl=`<path class="hl${n1?' fresh':''}" d="${quad(L.LW+12,L.TH+12,L.CW-24,L.CH-24,k1)}"/>`;
+    mk=`<path class="mk star" ${n2?'data-anim="1"':''} d="${star(L.LW+L.CW-28,L.TH+26,15,k2)}"/>`;}
+  if(active){
+    R.forEach((i,vi)=>hits.push(`<rect class="hit" tabindex="0" role="button" aria-label="Squash ${esc(g.A)}'s ${esc(g.rows[i])}" data-act="sq" data-r="${i}" data-c="a" x="52" y="${L.TH+vi*L.CH+16}" width="${L.LW-60}" height="${L.CH-32}" rx="18"/>`));
+    C.forEach((j,vj)=>hits.push(`<rect class="hit" tabindex="0" role="button" aria-label="Squash ${esc(g.B)}'s ${esc(g.cols[j])}" data-act="sq" data-r="${j}" data-c="b" x="${L.LW+vj*L.CW+16}" y="${L.TH-58}" width="${L.CW-32}" height="50" rx="18"/>`));
+  }
+  const k=L.W/layout(g).W,sz=`width:${f(k*100)}%;min-width:${Math.round(440*k)}px;max-width:${Math.round(720*k)}px;overflow:visible`;
+  mount(`<svg class="${intro?'intro':''}" style="${sz}" viewBox="0 0 ${L.W} ${L.H}" role="group" aria-label="Payoff matrix with ${R.length} rows and ${C.length} columns left. Click a row or column label to squash it.">${hl}${parts.join('')}${mk}<g id="fx"></g>${hits.join('')}</svg>`);
+}
+const NS='http://www.w3.org/2000/svg';
+function remMain(g,s){return {R:g.rows.map((_,i)=>i).filter(i=>!s.cut.r.has(i)),C:g.cols.map((_,j)=>j).filter(j=>!s.cut.c.has(j))};}
+function strictDomRow(g,R,C){for(const r of R){if(R.length>1&&R.every(r2=>r2===r||C.every(c=>g.pay[r][c][0]>g.pay[r2][c][0])))return r;}return null;}
+function strictDomCol(g,R,C){for(const c of C){if(C.length>1&&C.every(c2=>c2===c||R.every(r=>g.pay[r][c][1]>g.pay[r][c2][1])))return c;}return null;}
+const sigOf=s=>[...s.cut.r].sort().join('.')+'|'+[...s.cut.c].sort().join('.');
+const fullDom=(g,W)=>{const AR=g.rows.map((_,i)=>i),AC=g.cols.map((_,j)=>j);return W==='A'?strictDomRow(g,AR,AC):strictDomCol(g,AR,AC);};
+function pDone(g,s,W){
+  const {R,C}=remMain(g,s),n=W==='A'?R.length:C.length;if(n<=1)return true;
+  return fullDom(g,W)===null&&!!s.ok[W];
+}
+function fight(g,s,sol,W,ans,after){
+  const isA=W==='A',{R,C}=remMain(g,s),names=isA?g.rows:g.cols,victims=(isA?R:C).filter(x=>x!==ans);
+  const who=isA?g.A:g.B,other=isA?g.B:g.A,O=isA?'B':'A',vName=victims.map(v=>names[v]).join(' and ');
+  const AR=g.rows.map((_,i)=>i),AC=g.cols.map((_,j)=>j),iter=(isA?strictDomRow(g,AR,AC):strictDomCol(g,AR,AC))!==ans,oLeft=(isA?C:R).map(x=>(isA?g.cols:g.rows)[x]).join(' or ');
+  const mad={m:'angry',say:victims.length===1?`Out of my way, ${names[victims[0]]}!`:'Out of my way!'},scared={m:'sweat',say:'Yikes.'};
+  if(isA)setMood(s,mad,scared);else setMood(s,scared,mad);
+  setNote(s,esc(iter?`${names[ans]} wins in what's left for ${who}. Here it comes...`:`${names[ans]} is dominant for ${who}. Here it comes...`),'good');
+  $('note').innerHTML=s.note;$('note').className='note';
+  renderStage(g,s,false);busy=true;
+  animateFight({who:isA?'a':'b',by:ans,victims},()=>{
+    victims.forEach(v=>(isA?s.cut.r:s.cut.c).add(v));s.lastTrail=null;
+    const calm=iter?{m:'smug',say:`${names[ans]}, given what's left.`}:{m:'smug',say:`${names[ans]}. Always.`},know=iter?{m:'think',say:'Fair enough.'}:{m:'think',say:`So ${names[ans]} for sure.`};
+    if(isA)setMood(s,calm,know);else setMood(s,know,calm);
+    busy=false;
+    if(after){after();return;}
+    let msg=iter?`Squashed! ${names[ans]} is not dominant in the full game. But with ${other} down to ${oLeft}, ${names[ans]} beats ${vName} for ${who}. That is iterated elimination: some strategies only lose after an earlier squash.`:`Squashed! ${names[ans]} beats ${vName} no matter what ${other} does, so ${other} can count on ${who} playing ${names[ans]}.`;
+    if(!pDone(g,s,O)&&s.ok[O])msg+=` That changes the game for ${other}. Look again.`;
+    setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+  });
+}
+function anyIter(g,s){if(!g.iter)return null;const {R,C}=remMain(g,s);
+  for(const r of R){const d=domRow(g,R,C,r);if(d>=0)return {who:'a',i:r,by:d};}
+  for(const c of C){const d=domCol(g,R,C,c);if(d>=0)return {who:'b',i:c,by:d};}
+  return null;}
+const domPhaseDone=(g,s)=>pDone(g,s,'A')&&pDone(g,s,'B');
+const iterPhase=(g,s)=>domPhaseDone(g,s)&&!!anyIter(g,s);
+function iesds(g){const s0={cut:{r:new Set(),c:new Set()}};let n=0,sq;while((sq=anyIter(g,s0))){(sq.who==='a'?s0.cut.r:s0.cut.c).add(sq.i);n++;}const {R,C}=remMain(g,s0);return {rounds:n,solved:R.length*C.length===1};}
+function iterFight(g,s,sol,sq,after){
+  const isA=sq.who==='a',names=isA?g.rows:g.cols,owner=isA?g.A:g.B,other=isA?g.B:g.A;
+  const AR=g.rows.map((_,i)=>i),AC=g.cols.map((_,j)=>j),fullDomd=(isA?domRow(g,AR,AC,sq.i):domCol(g,AR,AC,sq.i))>=0;
+  const mad={m:'angry',say:`Out of my way, ${names[sq.i]}!`},scared={m:'sweat',say:'Yikes.'};
+  if(isA)setMood(s,mad,scared);else setMood(s,scared,mad);
+  renderStage(g,s,false);busy=true;
+  animateFight({who:sq.who,by:sq.by,victims:[sq.i]},()=>{
+    (isA?s.cut.r:s.cut.c).add(sq.i);s.lastTrail=null;
+    const lose={m:'sad',say:`Fine, no ${names[sq.i]}.`},know={m:'think',say:`No ${names[sq.i]}? Noted.`};
+    if(isA)setMood(s,lose,know);else setMood(s,know,lose);
+    busy=false;
+    if(after){after();return;}
+    let msg=fullDomd?`Squashed! ${names[sq.by]} isn't dominant, but it always beats ${names[sq.i]} for ${owner}, so ${other} knows ${owner} will never play ${names[sq.i]}.`
+      :`Squashed! In the full game, ${names[sq.i]} could still win for ${owner}. Given what's left, ${names[sq.by]} always beats it. That is an iterated squash: it only works because of the squashes before it.`;
+    if(!anyIter(g,s))msg+=' Nothing left to squash.';
+    setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+  });
+}
+function iterClick(el){
+  if(busy)return;
+  const g=GAMES[gi],s=st(g),sol=solve(g),who=el.dataset.c,i=+el.dataset.r,{R,C}=remMain(g,s);
+  const by=who==='a'?domRow(g,R,C,i):domCol(g,R,C,i);
+  if(by>=0){iterFight(g,s,sol,{who,i,by},null);return;}
+  s.erasers++;const nm=who==='a'?g.rows[i]:g.cols[i];
+  setOne(g,s,who==='a'?'A':'B',{m:'smug',say:`${nm} still has a shot.`});
+  setNote(s,esc(whyNot(g,R,C,who,i)),'bad');render(true);wiggle(who,i);
+}
+function autoStep3(g,s,sol,msgs){
+  for(const W of ['A','B']){
+    if(pDone(g,s,W))continue;
+    const ans=fullDom(g,W),who=W==='A'?g.A:g.B;
+    if(ans===null){s.ok[W]=sigOf(s);setOne(g,s,W,{m:'think',say:'Depends on you.'});msgs.push(`${who} has no dominant strategy.`);continue;}
+    msgs.push(`${(W==='A'?g.rows:g.cols)[ans]} squashed the rest for ${who}.`);
+    fight(g,s,sol,W,ans,()=>autoStep3(g,s,sol,msgs));return;
+  }
+  const sq=anyIter(g,s);
+  if(sq){msgs.push(`${sq.who==='a'?g.A:g.B}'s ${(sq.who==='a'?g.rows:g.cols)[sq.i]} got squashed.`);iterFight(g,s,sol,sq,()=>autoStep3(g,s,sol,msgs));return;}
+  setNote(s,esc(afterAction(g,s,sol,msgs.join(' ')||'Nothing to squash.')),'good');render(true);
+}
+function animateFight(sq,done){
+  const svg=$('matrix').querySelector('svg');
+  if(reduce||!svg||!svg.animate){done();return;}
+  const sel=sq.who==='a'?'row':'col',fx=svg.querySelector('#fx');
+  const from=svg.querySelector(`.lbl[data-${sel}="${sq.by}"]`);
+  if(!from||!fx){done();return;}
+  const fb=from.getBBox();
+  const clone=from.cloneNode(true);clone.removeAttribute('data-'+sel);clone.removeAttribute('style');
+  clone.setAttribute('class',from.getAttribute('class').replace(' ghost','')+' hopper angry');fx.appendChild(clone);from.style.opacity='0';
+  const puff=(x,y,delay)=>{const p=document.createElementNS(NS,'path');p.setAttribute('d',loop(x,y,7,5,'pf'+x+y+delay));p.setAttribute('class','steam');fx.appendChild(p);
+    p.animate([{transform:'translate(0px,0px) scale(.4)',opacity:0},{transform:'translate(0px,-10px) scale(1)',opacity:.95,offset:.3},{transform:'translate(0px,-36px) scale(1.4)',opacity:0}],{duration:900,delay,fill:'both'});};
+  const mx=fb.x+fb.width/2;
+  [[-16,0],[16,120],[0,240],[-12,380],[12,520]].forEach(([d,dl])=>puff(mx+d,fb.y-2,dl));
+  const rage=clone.animate([{transform:'scale(1) rotate(0deg)'},{transform:'scale(1.25) rotate(-5deg)'},{transform:'scale(1.3) rotate(5deg)'},{transform:'scale(1.3) rotate(-5deg)'},{transform:'scale(1.3) rotate(5deg)'},{transform:'scale(1.3) rotate(0deg)'}],{duration:800,easing:'ease-in-out',fill:'forwards'});
+  let cur={x:0,y:0};const victims=[...sq.victims];
+  const next=()=>{
+    if(!victims.length){setTimeout(done,380);return;}
+    const vi=victims.shift(),to=svg.querySelector(`.lbl[data-${sel}="${vi}"]`);if(!to){next();return;}
+    const tb=to.getBBox(),dx=(tb.x+tb.width/2)-mx,dy=(tb.y-tb.height*.7)-fb.y,peak=Math.min(cur.y,dy)-75;
+    const hop=clone.animate([{transform:`translate(${f(cur.x)}px,${f(cur.y)}px) scale(1.3)`},{transform:`translate(${f((cur.x+dx)/2)}px,${f(peak)}px) scale(1.3) rotate(${sq.who==='a'?-25:25}deg)`},{transform:`translate(${f(dx)}px,${f(dy)}px) scale(1.3)`}],{duration:600,easing:'ease-in-out',fill:'forwards'});
+    cur={x:dx,y:dy};
+    hop.onfinish=()=>{
+      const ccx=tb.x+tb.width/2,ccy=tb.y+tb.height/2-10,R0=rng(hash('cloud'+sel+vi));
+      const g0=document.createElementNS(NS,'g');g0.setAttribute('class','brawl');
+      let d='';for(let k=0;k<9;k++){const a=k/9*Math.PI*2,rr=32+R0()*10;d+=loop(ccx+Math.cos(a)*rr*1.4,ccy+Math.sin(a)*rr*.8,20+R0()*8,15+R0()*6,'cl'+k+sel+vi);}
+      d+=loop(ccx,ccy,56,32,'clc'+sel+vi);
+      for(let k=0;k<4;k++){const a=R0()*Math.PI*2;const l=document.createElementNS(NS,'path');
+        l.setAttribute('d',wob(ccx+Math.cos(a)*60,ccy+Math.sin(a)*34,ccx+Math.cos(a)*86,ccy+Math.sin(a)*52,'lb'+k+sel+vi,1.5));l.setAttribute('class','limb');g0.appendChild(l);}
+      const cl=document.createElementNS(NS,'path');cl.setAttribute('d',d);cl.setAttribute('class','cloud');g0.appendChild(cl);
+      ['#','@','!','*','%'].forEach((ch,k)=>{const t=document.createElementNS(NS,'text');t.textContent=ch;const a=-Math.PI*.95+k*Math.PI*.47;
+        t.setAttribute('x',f(ccx+Math.cos(a)*88));t.setAttribute('y',f(ccy+Math.sin(a)*54+9));t.setAttribute('class','grawlix');t.setAttribute('text-anchor','middle');g0.appendChild(t);});
+      fx.appendChild(g0);clone.style.opacity='0';
+      g0.animate([{transform:'scale(.3)',opacity:0},{transform:'scale(1.06) rotate(-3deg)',opacity:1,offset:.15},{transform:'scale(.95) rotate(3deg)',offset:.35},{transform:'scale(1.07) rotate(-2deg)',offset:.55},{transform:'scale(.96) rotate(2deg)',offset:.75},{transform:'scale(1) rotate(0deg)',opacity:1}],{duration:950,fill:'forwards'});
+      setTimeout(()=>{
+        svg.querySelectorAll(`[data-${sel}="${vi}"]`).forEach(el=>{if(el.animate)el.animate([{transform:'scale(1.3,.08)',opacity:.45},{transform:'scale(1.3,.08)',opacity:.45}],{duration:10,fill:'forwards'});});
+        const R1=rng(hash('splat'+sel+vi));let sd='';
+        for(let k=0;k<8;k++){const a=k*Math.PI/4+R1()*.4,r1=18+R1()*6,r2=34+R1()*12;sd+=wob(ccx+Math.cos(a)*r1,ccy+10+Math.sin(a)*r1*.6,ccx+Math.cos(a)*r2,ccy+10+Math.sin(a)*r2*.6,'sp'+k,1.2);}
+        const sp=document.createElementNS(NS,'path');sp.setAttribute('d',sd);sp.setAttribute('class','mk r splat');fx.insertBefore(sp,fx.firstChild);
+        g0.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(1.25)'}],{duration:240,fill:'forwards'}).onfinish=()=>g0.remove();
+        clone.style.opacity='1';
+        clone.animate([{transform:`translate(${f(dx)}px,${f(dy)}px) scale(1.3)`},{transform:`translate(${f(dx)}px,${f(dy-16)}px) scale(1.3)`},{transform:`translate(${f(dx)}px,${f(dy)}px) scale(1.3)`}],{duration:300,fill:'forwards'}).onfinish=next;
+      },950);
+    };
+  };
+  rage.onfinish=next;
+}
+function doSquash(g,s,sq){
+  busy=true;
+  const names=sq.who==='a'?g.rows:g.cols,owner=sq.who==='a'?g.A:g.B,other=sq.who==='a'?g.B:g.A;
+  animateFight({who:sq.who,by:sq.by,victims:[sq.i]},()=>{
+    (sq.who==='a'?s.gone.r:s.gone.c).add(sq.i);s.sqLog.push(sq);
+    const {R,C}=remaining(g,s);
+    let msg=`Squashed. ${names[sq.by]} beats ${names[sq.i]} for ${owner} no matter what, so ${other} can count on ${owner} never playing it.`;
+    if(R.length*C.length===1){msg+=` One box left: ${g.rows[R[0]]} / ${g.cols[C[0]]}.`;setMood(s,{m:'smug',say:'That’s the one.'},{m:'smug',say:'Agreed.'});}
+    else{const lose={m:'sad',say:`Fine, no ${names[sq.i]}.`},know={m:'think',say:`No ${names[sq.i]}? Noted.`};if(sq.who==='a')setMood(s,lose,know);else setMood(s,know,lose);}
+    setNote(s,esc(msg),'good');busy=false;render(true);
+  });
+}
+function wiggle(who,i){
+  if(reduce)return;const svg=$('matrix').querySelector('svg');if(!svg)return;
+  svg.querySelectorAll(`[data-${who==='a'?'row':'col'}="${i}"]`).forEach(el=>el.animate&&el.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(6px)'},{transform:'translateX(-4px)'},{transform:'translateX(0)'}],{duration:380}));
+}
+function sqClick(el){
+  if(busy)return;
+  const g=GAMES[gi],s=st(g),who=el.dataset.c,i=+el.dataset.r,{R,C}=remaining(g,s);
+  const by=who==='a'?domRow(g,R,C,i):domCol(g,R,C,i);
+  if(by>=0){const nm=who==='a'?g.rows[i]:g.cols[i],mad={m:'angry',say:`Out of my way, ${nm}!`},sc={m:'sweat',say:'Yikes.'};if(who==='a')setMood(s,mad,sc);else setMood(s,sc,mad);renderStage(g,s,false);doSquash(g,s,{who,i,by});}
+  else{
+    s.erasers++;const nm=who==='a'?g.rows[i]:g.cols[i];
+    setOne(g,s,who==='a'?'A':'B',{m:'smug',say:`${nm} still has a shot.`});
+    setNote(s,esc(whyNot(g,R,C,who,i)),'bad');render(true);wiggle(who,i);
+  }
+}
+function sqNone(){
+  const g=GAMES[gi],s=st(g),sq=anySquash(g,s);
+  if(!sq){s.sqStuck=true;setMood(s,{m:'think',say:'Now what?'},{m:'think',say:'Best replies?'});setNote(s,esc('Right. Every remaining option wins somewhere, so squashing stops here.'),'good');}
+  else{s.erasers++;setNote(s,esc(`There is still one. Check ${sq.who==='a'?g.A+'’s rows':g.B+'’s columns'}.`),'bad');}
+  render(true);
+}
+function sqShowMe(){
+  if(busy)return;const g=GAMES[gi],s=st(g),sq=anySquash(g,s);
+  if(sq){const nm=sq.who==='a'?g.rows[sq.i]:g.cols[sq.i],mad={m:'angry',say:`Out of my way, ${nm}!`},sc={m:'sweat',say:'Yikes.'};if(sq.who==='a')setMood(s,mad,sc);else setMood(s,sc,mad);renderStage(g,s,false);doSquash(g,s,sq);}
+  else sqNone();
+}
+function sqVerdict(g,s){
+  const {R,C}=remaining(g,s);
+  if(R.length*C.length===1){
+    const RR=g.rows.map((_,i)=>i),CC=g.cols.map((_,j)=>j);
+    const iter=s.sqLog.filter(e=>(e.who==='a'?domRow(g,RR,CC,e.i):domCol(g,RR,CC,e.i))<0);
+    let b=`Squashing leaves one box: ${g.rows[R[0]]} / ${g.cols[C[0]]}. That is the Nash equilibrium, the same cell best replies find.`;
+    if(iter.length){const e=iter[0];b+=` Notice that ${e.who==='a'?g.A+'’s '+g.rows[e.i]:g.B+'’s '+g.cols[e.i]} couldn’t be squashed in the full game. It only lost after an earlier squash. That is the iterated part: each player knows the other won’t play a squashed strategy.`;}
+    return ['Solved by squashing',b,true];
+  }
+  return ['Squashing stops here',`${R.length*C.length} boxes are left and every remaining option wins somewhere. Switch to best replies to finish.`,false];
+}
+function renderSquashPage(g,s,intro,animate){
+  renderSquash(g,s,intro,animate);
+  const {R,C}=remaining(g,s),one=R.length*C.length===1,done=one||s.sqStuck;
+  $('taskStep').textContent=done?'Done':`Round ${s.sqLog.length+1}`;
+  $('taskTitle').textContent=one?'One box left':s.sqStuck?'Nothing left to squash':'Squash a dominated strategy';
+  $('taskHow').textContent=done?'Read the verdict below. Erase the page to squash again.':'Click a row or column label that loses to another option for the same player, no matter what the other player does. It gets squashed and the game shrinks. Keep going until one box is left or nothing can be squashed.';
+  $('showBtn').hidden=done;$('trailBtn').hidden=true;
+  $('choices').innerHTML=done?'':'<div class="qrow"><button type="button" class="chip" data-q="sqnone">Nothing left to squash</button></div>';
+  const note=$('note');note.innerHTML=s.note;note.className='note'+(s.noteKind==='bad'?' bad':'');
+  $('erasers').textContent=s.erasers?`Eraser marks: ${s.erasers}`:'';
+  const li=(cls,txt)=>`<li class="${cls}"><span class="check-btn"><span class="box" aria-hidden="true"></span><span class="txt">${txt}</span></span></li>`;
+  const items=s.sqLog.map(e=>li('done',`${esc(e.who==='a'?g.A:g.B)} squashed ${esc(e.who==='a'?g.rows[e.i]:g.cols[e.i])}<span class="sr"> (done)</span>`));
+  items.push(done?li('done cur',one?'One box left':'Stuck: switch to best replies'):li('cur','Find the next squash'));
+  $('checklist').innerHTML=items.join('');
+  $('defs').innerHTML=DEFS.map(d=>`<div class="${d.steps.includes('sq')?'cur':''}"><dt>${esc(d.t)}</dt><dd>${esc(d.d)}</dd></div>`).join('');
+  const v=$('verdict');
+  if(done){const [k,b,solved]=sqVerdict(g,s);v.hidden=false;
+    v.innerHTML=`<p class="kind">${esc(k)}</p><p>${esc(b)}</p>`+(solved?`<button type="button" class="pen-btn" id="nextGame">${gi<GAMES.length-1?'Next game: '+esc(GAMES[gi+1].tab):'Back to the first game'}</button>`:'<button type="button" class="pen-btn" id="switchBr">Switch to best replies</button>');}
+  else{v.hidden=true;v.innerHTML='';}
+}
+
+/* ---------- text panels ---------- */
+function stepInfo(g,i){
+  return [null,
+    {short:`Circle ${g.A}'s best replies`,how:`Go column by column. In each column, click the biggest blue number. That is ${g.A}'s best move if ${g.B} plays that column.`},
+    {short:`Circle ${g.B}'s best replies`,how:`Now go row by row. In each row, click the biggest green number. That is ${g.B}'s best move if ${g.A} plays that row.`},
+    {short:g.iter?'Squash: dominant, then iterated':'Find dominant strategies and squash',how:'A dominant strategy beats every other option no matter what the other player does. Name it and it squashes the competition. A player with no dominant strategy keeps every option.'},
+    {short:'Star the Nash equilibrium',how:'Click every cell where both numbers are circled. If no cell has two circles, say so. Stuck? Turn on trails: the equilibrium is the cell no trail leaves.'},
+    {short:'Look for a better deal',how:'Is there a cell where both players earn more than at a starred cell? Click it, or say there isn’t one.'}
+  ][i];
+}
+const DEFS=[
+  {t:'Payoff matrix',d:'Rows are the row player’s choices, columns are the column player’s. Each cell lists (row payoff, column payoff).',steps:[]},
+  {t:'Best response',d:'Your best move, holding the other player’s choice fixed. Read down a column for the row player, across a row for the column player.',steps:[1,2]},
+  {t:'Dominant strategy',d:'A move that is your best response no matter what the other player does. All of your circles land in one row (or one column). Once you find one, it squashes your other options.',steps:[3]},
+  {t:'Nash equilibrium',d:'A cell where both payoffs are circled. Neither player can gain by switching alone. With trails on, it is the cell no trail leaves.',steps:[4]},
+  {t:'Prisoner’s dilemma',d:'Both players have a dominant strategy, and following it leaves both worse off than a cell they could reach by cooperating.',steps:[5]},
+  {t:'Iterated elimination',d:'Squash any strategy that loses to another one no matter what. The other player knows it won’t be played, so the game shrinks. Repeat until one box is left or nothing loses everywhere.',steps:['sq']}
+];
+function verdict(g,sol){
+  const {ne,better,domA,domB}=sol,cn=x=>cellName(g,x);
+  if(!ne.length)return ['No pure-strategy equilibrium','In every cell, one player wants to switch. Each side does best by keeping the other guessing, which is where mixed strategies come in.'];
+  if(domA!==null&&domB!==null&&better.length)return ['Prisoner’s dilemma',`Both players have a dominant strategy (${g.rows[domA]} and ${g.cols[domB]}), and following it lands them at ${cn(ne[0])}. ${cn(better[0])} pays both more, but at that cell ${deviator(g,sol,better[0][0],better[0][1])}. A binding agreement, repeated play, or policy is what changes the outcome.`];
+  if(ne.length>1){
+    const top=better.find(([r,c])=>ne.some(([a,b])=>a===r&&b===c));
+    let t=`Best replies narrow the game to ${ne.length} equilibria (${ne.map(cn).join(' and ')}), but the matrix alone can’t say which one happens.`;
+    t+=top?` ${cn(top)} is better for both, so a conversation, a contract, or local custom can steer them there.`:' Each player prefers a different one, so whoever commits first has the advantage.';
+    return ['More than one equilibrium',t];
+  }
+  if(better.length)return ['An equilibrium that leaves money on the table',`The only equilibrium is ${cn(ne[0])}. ${cn(better[0])} pays both players more, but it isn’t stable: ${deviator(g,sol,better[0][0],better[0][1])}.`];
+  if(domA!==null&&domB!==null)return ['Dominant strategies on both sides',`${g.A} plays ${g.rows[domA]} and ${g.B} plays ${g.cols[domB]} no matter what, which pins down ${cn(ne[0])}. No other cell is better for both.`];
+  if(domA!==null||domB!==null){
+    const w=domA!==null?[g.A,g.rows[domA],g.B]:[g.B,g.cols[domB],g.A];
+    const reply=domA!==null?g.cols[sol.brB[domA][0]]:g.rows[sol.brA[domB][0]];
+    if(iesds(g).solved)return ['One dominant strategy, then an iterated squash',`${w[0]} plays ${w[1]} no matter what, so ${w[1]} squashes the rest of ${w[0]}'s options. ${w[2]} has no dominant strategy. But once ${w[0]} is locked into ${w[1]}, ${reply} always beats the rest for ${w[2]}, so an iterated squash finishes the job: ${cn(ne[0])}. No other cell is better for both.`];
+    return ['One dominant strategy',`${w[0]} plays ${w[1]} no matter what, so ${w[1]} squashes the rest of ${w[0]}'s options. ${w[2]} just picks the best reply to ${w[1]}, which is ${reply}. That pins down ${cn(ne[0])}. No other cell is better for both.`];
+  }
+  const it=iesds(g);
+  if(it.solved&&it.rounds)return ['Solved by iterated squashing',`No one has a dominant strategy here. But squashing whatever is always worse, round by round (${it.rounds} squashes), leaves one box: ${cn(ne[0])}. That is the Nash equilibrium, and no other cell is better for both.`];
+  return ['A single equilibrium',`Best replies alone find it: ${cn(ne[0])}. No other cell is better for both players.`];
+}
+function renderChoices(g,s,sol){
+  const box=$('choices');
+  if(s.step===3){
+    if(domPhaseDone(g,s)){box.innerHTML='';return;}
+    const {R,C}=remMain(g,s),sig=sigOf(s);
+    const row=W=>{const isA=W==='A',who=isA?g.A:g.B,cls=isA?'a':'b',opts=isA?R:C,names=isA?g.rows:g.cols;
+      if(opts.length<=1)return `<div class="qrow"><span class="who ${cls}">${esc(who)}:</span><button type="button" class="chip right" disabled>${esc(names[opts[0]])} (only option left)</button></div>`;
+      const done=pDone(g,s,W),stale=false,ws=s.wrong[W]&&s.wrong[W].sig===sig?s.wrong[W].set:new Set();
+      const chips=[...opts.map(i=>[String(i),names[i]]),['none','None']].map(([v,l])=>{const right=done&&v==='none',wr=ws.has(v);
+        return `<button type="button" class="chip${right?' right':''}${wr?' wrong':''}" data-q="${W}" data-v="${v}" ${done||wr||busy?'disabled':''}>${esc(l)}</button>`;}).join('');
+      return `<div class="qrow"><span class="who ${cls}">${stale?'Look again, ':''}${esc(who)}:</span>${chips}</div>`;};
+    box.innerHTML=row('A')+row('B');
+  } else if(s.step===4){
+    box.innerHTML=`<div class="qrow"><button type="button" class="chip${s.neNoneWrong?' wrong':''}" data-q="ne" ${s.neNoneWrong?'disabled':''}>No equilibrium here</button></div>`;
+  } else if(s.step===5){
+    box.innerHTML=`<div class="qrow"><button type="button" class="chip${s.betterNoneWrong?' wrong':''}" data-q="better" ${s.betterNoneWrong?'disabled':''}>No such cell</button></div>`;
+  } else box.innerHTML='';
+}
+
+function render(animate){
+  const g=GAMES[gi],s=st(g),sol=solve(g),intro=introNext&&!reduce;introNext=false;
+  document.querySelectorAll('.tab').forEach((t,i)=>t.setAttribute('aria-selected',i===gi?'true':'false'));
+  $('gameTitle').textContent=g.tab;
+  $('story').textContent=g.story;
+  $('legend').innerHTML=`<span class="a">${esc(g.A)} picks a row (blue ink)</span><span class="b">${esc(g.B)} picks a column (green ink)</span>`;
+  $('unit').textContent=g.unit;
+  $('editor').hidden=!g.custom;
+  document.querySelectorAll('.mode').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===s.mode?'true':'false'));
+  renderStage(g,s,intro);
+  if(s.mode==='sq'){renderSquashPage(g,s,intro,animate);return;}
+  $('trailBtn').hidden=false;
+  renderMatrix(g,s,sol,animate,intro);
+  if(s.step<=5){
+    const info=stepInfo(g,s.step);
+    $('taskStep').textContent=`Step ${s.step} of 5`;
+    const ip=s.step===3&&iterPhase(g,s);
+    $('taskTitle').textContent=ip?'Iterated squash':info.short;
+    $('taskHow').textContent=ip?'Look at what’s left. Is any option now always worse than another option for the same player? Click its row or column label to squash it.':(s.step===5&&(s.cut.r.size||s.cut.c.size))?'The squashed options are back in faint pencil. Is there any cell, squashed or not, where both players earn more than at the star? Click it, or say there isn’t one.':info.how;
+    $('showBtn').hidden=false;
+  } else {
+    $('taskStep').textContent='Page complete';
+    $('taskTitle').textContent='Every step is checked off';
+    $('taskHow').textContent='Read the verdict below, then try another game or erase this page and do it again.';
+    $('showBtn').hidden=true;
+  }
+  const tb=$('trailBtn');tb.textContent=`Trails: ${s.trails?'on':'off'}`;tb.setAttribute('aria-pressed',s.trails?'true':'false');
+  renderChoices(g,s,sol);
+  const note=$('note');note.innerHTML=s.note;note.className='note'+(s.noteKind==='bad'?' bad':'');
+  $('erasers').textContent=s.erasers?`Eraser marks: ${s.erasers}`:'';
+  $('checklist').innerHTML=[1,2,3,4,5].map(i=>{const d=stepDone(i,s,sol),c=s.step===i;
+    return `<li class="${d?'done':''} ${c?'cur':''}"><button type="button" class="check-btn" data-step="${i}" aria-current="${c?'step':'false'}"><span class="box" aria-hidden="true"></span><span class="txt">${esc(stepInfo(g,i).short)}${d?'<span class="sr"> (done)</span>':''}</span></button></li>`;}).join('');
+  $('defs').innerHTML=DEFS.map(d=>`<div class="${d.steps.includes(s.step)?'cur':''}"><dt>${esc(d.t)}</dt><dd>${esc(d.d)}</dd></div>`).join('');
+  const v=$('verdict');
+  if(s.step===6){const [k,b]=verdict(g,sol);v.hidden=false;
+    v.innerHTML=`<p class="kind">${esc(k)}</p><p>${esc(b)}</p><button type="button" class="pen-btn" id="nextGame">${gi<GAMES.length-1?'Next game: '+esc(GAMES[gi+1].tab):'Back to the first game'}</button>`;}
+  else {v.hidden=true;v.innerHTML='';}
+}
+
+function setNote(s,html,kind){s.note=html;s.noteKind=kind||'';}
+function afterAction(g,s,sol,msg){
+  const before=s.step;
+  if(advance(s,sol)){
+    if(s.step===6){msg+=' That finishes the page.';endMood(g,s,sol);}
+    else if(s.step!==before)msg+=` Next: ${stepInfo(g,s.step).short.toLowerCase()}.`;
+  }
+  if(s.step===3&&!s.iterAnnounced&&iterPhase(g,s)){s.iterAnnounced=true;msg+=' Now look at what’s left: can anything else be squashed? Click its label.';}
+  return msg;
+}
+
+/* ---------- interactions ---------- */
+function act(el){
+  if(busy)return;
+  if(el.dataset.act==='sq'){sqClick(el);return;}
+  if(el.dataset.act==='isq'){iterClick(el);return;}
+  const g=GAMES[gi],s=st(g),sol=solve(g),a=el.dataset.act,r=+el.dataset.r,c=+el.dataset.c,k=K(r,c),P=g.pay;
+  s.lastTrail=null;
+  if(a==='a'||a==='b'){
+    const isA=a==='a',T=isA?sol.tA:sol.tB,S=isA?s.circA:s.circB,who=isA?g.A:g.B,W=isA?'A':'B';
+    if(S.has(k)){setNote(s,'Already circled.');render(true);return;}
+    const val=P[r][c][isA?0:1];
+    if(T.has(k)){
+      S.add(k);
+      setOne(g,s,W,{m:'happy',say:isA?`${g.rows[r]} if you pick ${g.cols[c]}.`:`${g.cols[c]} if you pick ${g.rows[r]}.`});
+      let msg=isA?`Yes. If ${g.B} plays ${g.cols[c]}, ${g.A}'s best reply is ${g.rows[r]}.`:`Yes. If ${g.A} plays ${g.rows[r]}, ${g.B}'s best reply is ${g.cols[c]}.`;
+      const left=[...T].filter(x=>!S.has(x)).length;
+      if(left)msg+=` ${left} more to find.`;else msg=`All of ${who}'s best replies are circled.`;
+      setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+    } else {
+      s.erasers++;
+      setOne(g,s,W,{m:'sad',say:`${fmt(val)}? I can do better.`});
+      const list=isA?g.rows.map((_,i)=>fmt(P[i][c][0])).join(' vs '):g.cols.map((_,j)=>fmt(P[r][j][1])).join(' vs ');
+      setNote(s,esc(isA?`Not the biggest. Read down the ${g.cols[c]} column: ${list}.`:`Not the biggest. Read across the ${g.rows[r]} row: ${list}.`),'bad');
+      render(true);flashX(g,r,c,isA?-46:46);
+    }
+    return;
+  }
+  if(a==='cell'&&s.step===4){
+    if(s.ne.has(k)){setNote(s,'Already starred.');render(true);return;}
+    if(sol.ne.some(([x,y])=>x===r&&y===c)){
+      s.ne.add(k);
+      setMood(s,{m:'smug',say:'Not moving.'},{m:'smug',say:'Me neither.'});
+      let msg=`Both circled. At ${cellName(g,[r,c])}, neither player gains by switching alone.`;
+      const left=sol.ne.length-s.ne.size;if(left)msg+=` ${left} more equilibrium${left>1?'s':''} to find.`;
+      setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+    } else {
+      s.erasers++;
+      const d=devInfo(sol,r,c);setTrail(s,r,c,d);
+      const to=d.who==='a'?g.rows[d.to]:g.cols[d.to];
+      if(d.who==='a')setMood(s,{m:'happy',say:`I'd switch to ${to}!`},{m:'sad',say:'Hey!'});
+      else setMood(s,{m:'sad',say:'Hey!'},{m:'happy',say:`I'd switch to ${to}!`});
+      setNote(s,esc(`Not stable: ${deviator(g,sol,r,c)}. Follow the dotted trail.`),'bad');render(true);
+    }
+    return;
+  }
+  if(a==='cell'&&s.step===5){
+    const b=sol.better.find(([x,y])=>x===r&&y===c);
+    if(b){
+      s.better=b;const [r0,c0]=sol.ne[b[2]];
+      let msg=`Yes. ${cellName(g,[r,c])} pays both more than ${cellName(g,[r0,c0])}.`;
+      const d=devInfo(sol,r,c);
+      if(d){
+        setTrail(s,r,c,d);msg+=` But it isn't stable: ${deviator(g,sol,r,c)}.`;
+        const tempt={m:'sweat',say:'So tempting to switch...'},deal={m:'happy',say:'Shake on it?'};
+        if(d.who==='a')setMood(s,tempt,deal);else setMood(s,deal,tempt);
+      } else {
+        msg+=' It is also an equilibrium, so a quick conversation could get them there.';
+        setMood(s,{m:'happy',say:'Let’s both do that.'},{m:'happy',say:'Deal.'});
+      }
+      setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+    } else {
+      s.erasers++;const [r0,c0]=sol.ne[0];
+      setOne(g,s,'A',{m:'think',say:'We both need more.'});
+      setNote(s,esc(`Compare with the starred cell. ${g.A}: ${fmt(P[r][c][0])} vs ${fmt(P[r0][c0][0])}. ${g.B}: ${fmt(P[r][c][1])} vs ${fmt(P[r0][c0][1])}. Both need to be higher.`),'bad');
+      render(true);flashX(g,r,c,0);
+    }
+  }
+}
+function choose(btn){
+  if(busy)return;
+  if(btn.dataset.q==='sqnone'){sqNone();return;}
+  const g=GAMES[gi],s=st(g),sol=solve(g),q=btn.dataset.q,v=btn.dataset.v;
+  s.lastTrail=null;
+  if(q==='A'||q==='B'){
+    const R=g.rows.map((_,i)=>i),C=g.cols.map((_,j)=>j),isA=q==='A',ans=fullDom(g,q),who=isA?g.A:g.B,other=isA?g.B:g.A,names=isA?g.rows:g.cols,sig=sigOf(s);
+    if(String(ans===null?'none':ans)===v){
+      if(ans===null){s.ok[q]=sig;setOne(g,s,q,{m:'think',say:'Depends on you.'});
+        setNote(s,esc(afterAction(g,s,sol,`Right. ${who}'s best reply depends on what ${other} does, so there is nothing to squash.`)),'good');render(true);}
+      else fight(g,s,sol,q,ans,null);
+      return;
+    }
+    s.erasers++;if(!s.wrong[q]||s.wrong[q].sig!==sig)s.wrong[q]={sig,set:new Set()};s.wrong[q].set.add(v);
+    setOne(g,s,q,{m:'think',say:v==='none'?'Look at my options.':'Not always...'});
+    let msg='Not quite.';
+    if(v==='none'){const others=(isA?R:C).filter(x=>x!==ans).map(x=>names[x]).join(' and ');msg=`Look again. ${names[ans]} beats ${others} for ${who} in every ${isA?'column':'row'}.`;}
+    else{const i=+v;let best=null;
+      if(isA){for(const r2 of R){if(r2===i)continue;for(const c of C){const gap=g.pay[r2][c][0]-g.pay[i][c][0];if(gap>=0&&(!best||gap>best.gap))best={gap,alt:r2,c};}}
+        if(best)msg=`Not quite. If ${g.B} plays ${g.cols[best.c]}, ${g.A} does at least as well with ${g.rows[best.alt]} (${fmt(g.pay[best.alt][best.c][0])} vs ${fmt(g.pay[i][best.c][0])}).`;}
+      else{for(const c2 of C){if(c2===i)continue;for(const r of R){const gap=g.pay[r][c2][1]-g.pay[r][i][1];if(gap>=0&&(!best||gap>best.gap))best={gap,alt:c2,r};}}
+        if(best)msg=`Not quite. If ${g.A} plays ${g.rows[best.r]}, ${g.B} does at least as well with ${g.cols[best.alt]} (${fmt(g.pay[best.r][best.alt][1])} vs ${fmt(g.pay[best.r][i][1])}).`;}
+    }
+    setNote(s,esc(msg),'bad');render(true);return;
+  }
+  if(q==='ne'){
+    if(!sol.ne.length){s.neNone=true;setMood(s,{m:'think',say:'Can’t pin me down.'},{m:'think',say:'Same here.'});setNote(s,esc(afterAction(g,s,sol,'Right. In every cell somebody wants to switch, so there is no pure-strategy equilibrium.')),'good');}
+    else{s.erasers++;s.neNoneWrong=true;setNote(s,esc('There is at least one. Look for a cell with a blue circle and a green circle.'),'bad');}
+    render(true);return;
+  }
+  if(q==='better'){
+    if(!sol.better.length){s.betterNone=true;setMood(s,{m:'neutral',say:'Best we can do.'},{m:'neutral',say:'Agreed.'});setNote(s,esc(afterAction(g,s,sol,'Right. Every other cell makes at least one player worse off than the equilibrium.')),'good');}
+    else{s.erasers++;s.betterNoneWrong=true;setNote(s,esc('There is one. Find a cell where both numbers beat the starred cell’s numbers.'),'bad');}
+    render(true);
+  }
+}
+function showMe(){
+  if(st(GAMES[gi]).mode==='sq'){sqShowMe();return;}
+  if(busy)return;
+  const g=GAMES[gi],s=st(g),sol=solve(g);let msg='';
+  s.lastTrail=null;
+  if(s.step===1){sol.tA.forEach(k=>s.circA.add(k));setOne(g,s,'A',{m:'smug',say:'Those are my picks.'});msg=`Here are ${g.A}'s best replies, one per column.`;}
+  else if(s.step===2){sol.tB.forEach(k=>s.circB.add(k));setOne(g,s,'B',{m:'smug',say:'Those are my picks.'});msg=`Here are ${g.B}'s best replies, one per row.`;}
+  else if(s.step===3){autoStep3(g,s,sol,[]);return;}
+  else if(s.step===4){
+    if(sol.ne.length){sol.ne.forEach(([r,c])=>s.ne.add(K(r,c)));setMood(s,{m:'smug',say:'Not moving.'},{m:'smug',say:'Me neither.'});msg=`Starred: ${sol.ne.map(x=>cellName(g,x)).join(' and ')}. Each has two circles.`;}
+    else{s.neNone=true;setMood(s,{m:'think',say:'Can’t pin me down.'},{m:'think',say:'Same here.'});msg='No cell has two circles, so there is no pure-strategy equilibrium.';}}
+  else if(s.step===5){
+    if(sol.better.length){const b=sol.better[0];s.better=b;const d=devInfo(sol,b[0],b[1]);
+      if(d){setTrail(s,b[0],b[1],d);const tempt={m:'sweat',say:'So tempting to switch...'},deal={m:'happy',say:'Shake on it?'};if(d.who==='a')setMood(s,tempt,deal);else setMood(s,deal,tempt);}
+      msg=`${cellName(g,b)} beats the equilibrium for both players.`;}
+    else{s.betterNone=true;setMood(s,{m:'neutral',say:'Best we can do.'},{m:'neutral',say:'Agreed.'});msg='No cell beats the equilibrium for both players.';}}
+  setNote(s,esc(afterAction(g,s,sol,msg)),'good');render(true);
+}
+
+/* ---------- custom editor ---------- */
+function buildEditor(){
+  const g=GAMES.find(x=>x.custom),n=g.rows.length,m=g.cols.length;
+  let h=`<div class="ed"><div class="ed-row">
+    <label for="edA">Row player<input id="edA" maxlength="16" value="${esc(g.A)}"></label>
+    <label for="edB">Column player<input id="edB" maxlength="16" value="${esc(g.B)}"></label>
+    <label for="edSize">Size<select id="edSize"><option value="2"${n===2?' selected':''}>2 × 2</option><option value="3"${n===3?' selected':''}>3 × 3</option></select></label>
+  </div><div class="ed-grid-wrap"><table class="ed-grid"><thead><tr><th></th>`;
+  for(let j=0;j<m;j++)h+=`<th><input id="edC${j}" class="lb" maxlength="14" aria-label="Column choice ${j+1}" value="${esc(g.cols[j])}"></th>`;
+  h+='</tr></thead><tbody>';
+  for(let i=0;i<n;i++){h+=`<tr><th><input id="edR${i}" class="la" maxlength="14" aria-label="Row choice ${i+1}" value="${esc(g.rows[i])}"></th>`;
+    for(let j=0;j<m;j++)h+=`<td><input id="edP${i}_${j}_0" class="pa" type="number" step="any" aria-label="Row payoff, row ${i+1} column ${j+1}" value="${g.pay[i][j][0]}"> , <input id="edP${i}_${j}_1" class="pb" type="number" step="any" aria-label="Column payoff, row ${i+1} column ${j+1}" value="${g.pay[i][j][1]}"></td>`;
+    h+='</tr>';}
+  h+='</tbody></table></div></div>';
+  $('editor').innerHTML=h;
+}
+function readEditor(){
+  const g=GAMES.find(x=>x.custom),n=g.rows.length,m=g.cols.length,val=id=>{const el=$(id);return el?el.value:'';};
+  g.A=val('edA').trim()||'Row player';g.B=val('edB').trim()||'Column player';
+  for(let j=0;j<m;j++)g.cols[j]=val('edC'+j).trim()||'Option '+(j+1);
+  for(let i=0;i<n;i++){g.rows[i]=val('edR'+i).trim()||'Option '+(i+1);
+    for(let j=0;j<m;j++)for(let p=0;p<2;p++){const x=parseFloat(val(`edP${i}_${j}_${p}`));g.pay[i][j][p]=isNaN(x)?0:x;}}
+  const old=ST[g.id];ST[g.id]=fresh();if(old){ST[g.id].trails=old.trails;ST[g.id].mood=old.mood;ST[g.id].mode=old.mode;}drawn=new Set();
+}
+function resize(n){
+  const g=GAMES.find(x=>x.custom);
+  while(g.rows.length<n){g.rows.push('Option '+(g.rows.length+1));g.cols.push('Option '+(g.cols.length+1));}
+  g.rows.length=n;g.cols.length=n;
+  const P=[];for(let i=0;i<n;i++){P[i]=[];for(let j=0;j<n;j++)P[i][j]=(g.pay[i]&&g.pay[i][j])?g.pay[i][j]:[0,0];}
+  const m=st(g).mode;g.pay=P;ST[g.id]=fresh();ST[g.id].mode=m;drawn=new Set();buildEditor();introNext=true;render(false);
+}
+
+/* ---------- doodles ---------- */
+(function(){
+  const h=$('title');let i=0;
+  h.innerHTML=[['Payoff','ink-r'],['Doodles','ink-b']].map(([w,cl])=>`<span class="${cl}" aria-hidden="true">${[...w].map(ch=>`<span class="ch" style="--d:${(i++)*70}ms">${ch}</span>`).join('')}</span>`).join('<span aria-hidden="true"> </span>');
+  $('sun').innerHTML=`<svg viewBox="0 0 80 80"><path class="d-sunf" d="${loop(40,40,15,15,'sun')}"/>${[...Array(8)].map((_,k)=>{const a=k*Math.PI/4+.2;return `<path class="d-ray" d="${wob(40+Math.cos(a)*21,40+Math.sin(a)*21,40+Math.cos(a)*31,40+Math.sin(a)*31,'ray'+k,1)}"/>`;}).join('')}<path class="d-face" d="M33 38q3 3 6 0M41 38q3 3 6 0M35 45q5 4 10 0"/></svg>`;
+  $('whale').innerHTML=`<svg viewBox="0 0 260 150"><g class="d-whale"><path d="${loop(112,96,80,32,'whale')}"/><path d="M188 90C206 82 216 70 230 60M190 96C210 100 222 110 236 120M230 60C224 80 226 100 236 120"/><path d="M44 104q16 9 34 3"/><path d="M100 66C98 52 103 40 99 24M99 24q-16 -6 -26 5M99 24q-6 -14 -20 -15M99 24q8 -14 23 -12M99 24q16 -2 25 11"/><path d="${wob(40,138,90,136,'w1',1.5)}${wob(110,140,170,138,'w2',1.5)}${wob(185,137,230,139,'w3',1.5)}"/></g><circle class="d-eye" cx="62" cy="92" r="3"/></svg>`;
+})();
+
+/* ---------- wiring ---------- */
+$('tabs').innerHTML=GAMES.map((g,i)=>`<button type="button" class="tab" role="tab" data-i="${i}" aria-selected="false">${esc(g.tab)}</button>`).join('');
+function go(i){if(busy)return;gi=i;drawn=new Set();introNext=true;try{localStorage.setItem('pd-tab',GAMES[i].id);}catch(e){}if(GAMES[i].custom)buildEditor();render(false);}
+$('tabs').addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)go(+b.dataset.i);});
+$('matrix').addEventListener('click',e=>{const el=e.target.closest('[data-act]');if(el)act(el);});
+$('matrix').addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const el=e.target.closest('[data-act]');if(el){e.preventDefault();act(el);}});
+$('choices').addEventListener('click',e=>{const b=e.target.closest('.chip');if(b&&!b.disabled)choose(b);});
+$('showBtn').addEventListener('click',showMe);
+$('trailBtn').addEventListener('click',()=>{
+  const g=GAMES[gi],s=st(g);s.trails=!s.trails;
+  if(s.trails){setMood(s,{m:'think',say:'Follow my blue trails.'},{m:'think',say:'Green ones are mine.'});
+    setNote(s,esc('Each trail runs from a worse payoff to a better one for that player. The equilibrium is the cell no trail leaves.'),'');}
+  else drawn=new Set([...drawn].filter(k=>k[0]!=='t'));
+  render(true);
+});
+$('eraseBtn').addEventListener('click',()=>{if(busy)return;const g=GAMES[gi],m=st(g).mode;ST[g.id]=fresh();ST[g.id].mode=m;drawn=new Set();introNext=true;render(false);});
+$('modes').addEventListener('click',e=>{
+  const b=e.target.closest('.mode');if(!b||busy)return;const g=GAMES[gi],s=st(g);if(s.mode===b.dataset.mode)return;
+  s.mode=b.dataset.mode;s.lastTrail=null;
+  if(s.mode==='sq'&&!s.sqLog.length&&!s.sqStuck)setMood(s,{m:'think',say:'Anything I’d never play?'},{m:'think',say:'Squash it if so.'});
+  setNote(s,'');drawn=new Set();introNext=true;render(false);
+});
+$('checklist').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(!b)return;const s=st(GAMES[gi]);s.step=+b.dataset.step;s.lastTrail=null;setNote(s,'');render(false);});
+$('verdict').addEventListener('click',e=>{
+  if(e.target.id==='nextGame')go((gi+1)%GAMES.length);
+  if(e.target.id==='switchBr'){const s=st(GAMES[gi]);s.mode='br';setNote(s,'');drawn=new Set();introNext=true;render(false);}
+});
+$('editor').addEventListener('input',e=>{if(e.target.id==='edSize')return;readEditor();render(false);});
+$('editor').addEventListener('change',e=>{if(e.target.id==='edSize')resize(+e.target.value);});
+
+if(GAMES[gi].custom)buildEditor();
+let started=false;const start=()=>{if(started)return;started=true;render(false);};
+if(document.fonts&&document.fonts.ready){document.fonts.ready.then(start);setTimeout(start,1500);}else start();
+})();
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script>
+<script data-goatcounter="https://jtreme.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body></html>
