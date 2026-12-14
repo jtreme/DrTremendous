@@ -507,6 +507,46 @@
   .philosophy-sign { margin: 22px 0 40px; }
   .sign-name { font-size: 23px; }
   @media (max-width: 900px) { .philosophy-sign { margin: 18px 0 30px; } .sign-name { font-size: 20px; } }
+  /* --- phones only (any phone under 640px wide, iPhone or Android) --- */
+  .nowrap { white-space: nowrap; }
+  .show-all { display: none; }
+  @media (max-width: 640px) {
+    /* menu: one even row, bigger tap targets */
+    .nav-links { justify-content: center; gap: 22px; flex-wrap: nowrap; }
+    .nav-links a { white-space: nowrap; font-size: 12px; padding: 12px 0; letter-spacing: .06em; }
+    .nav-links a .long { display: none; }
+    /* no forced line breaks on small screens */
+    .hero-lede br, .tool-title br { display: none; }
+    .hero-lede { padding: 0 6px; }
+    /* numbers in one row */
+    .stats { flex-wrap: nowrap; gap: 12px; justify-content: space-between; }
+    .stat { flex: 1 1 0; min-width: 0; }
+    .stat b { font-size: 30px; }
+    .stat span { font-size: 11px; letter-spacing: .04em; line-height: 1.35; }
+    /* compact cards */
+    .tool { padding: 22px 20px 18px; min-height: 0; }
+    .tool-preview { margin: -22px -20px 16px; aspect-ratio: 2.2 / 1; }
+    .tool-top { margin-bottom: 12px; }
+    .tool-title { font-size: 23px; margin-bottom: 8px; }
+    .tool-desc { font-size: 15px; line-height: 1.55; margin-bottom: 12px; }
+    .tool-use { margin: -2px 0 12px; font-size: 13px; }
+    .tool-principle { display: none; }
+    .tool-foot { padding-top: 12px; gap: 12px; }
+    .tool-course { font-size: 11px; line-height: 1.35; }
+    .tool-launch { padding: 10px 14px; flex-shrink: 0; }
+    .tools-live, .tool-group .tools-live { gap: 16px; }
+    /* filters: one row that scrolls sideways */
+    .filter-pills { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-right: -24px; padding-right: 24px; }
+    .filter-pills::-webkit-scrollbar { display: none; }
+    .pill { flex: 0 0 auto; white-space: nowrap; }
+    /* full collection: first 6, then a button */
+    #grid.collapsed > a.tool:nth-of-type(n+7) { display: none; }
+    .show-all { display: block; width: 100%; margin: 18px 0 0; padding: 14px; border: 1px solid var(--navy); background: transparent; color: var(--navy);
+      font: 700 13px 'Space Mono', monospace; letter-spacing: .08em; text-transform: uppercase; border-radius: 2px; cursor: pointer; }
+    .show-all[hidden] { display: none; }
+    /* footer links easier to tap */
+    .footer-col a { display: block; padding: 9px 0; }
+  }
 </style>
 </head>
 <body>
@@ -517,7 +557,7 @@
     <div class="nav-links">
       <a href="#collection">The Collection</a>
       <a href="about.html">About</a>
-      <a href="faculty.html">Faculty &amp; Department</a>
+      <a href="faculty.html"><span class="long">Faculty &amp; </span>Department</a>
     </div>
   </nav>
 
@@ -550,7 +590,7 @@
     <div class="philosophy-sign">
       <div class="sign-name">Julianne Treme</div>
       <div class="sign-title">Teaching Professor &amp; Director of Undergraduate Programs</div>
-      <div class="sign-title">Agricultural and Resource Economics · NC State University</div>
+      <div class="sign-title">Agricultural and Resource Economics · <span class="nowrap">NC State University</span></div>
     </div>
     <div class="stats">
       <div class="stat"><b id="statTools">22</b><span>Educational projects</span></div>
@@ -573,7 +613,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">Aisle<br>Economics</div>
+          <div class="tool-title">Aisle <br>Economics</div>
           <div class="tool-desc">
             A walkable grocery store that turns prices, substitutes, and shocks into something you can see on a shelf.
           </div>
@@ -594,7 +634,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">The Drowning<br>Skyline</div>
+          <div class="tool-title">The Drowning <br>Skyline</div>
           <div class="tool-desc">
             Each tower is a firm, and its height is its productivity. Raise the water and watch the least productive firms go under. Industry productivity rises even though no surviving firm improved.
           </div>
@@ -615,7 +655,7 @@
           <div class="tool-top">
             <div class="tool-tag">Sound Toy · Live</div>
           </div>
-          <div class="tool-title">The Sound of<br>a Market</div>
+          <div class="tool-title">The Sound of <br>a Market</div>
           <div class="tool-desc">
             Drag the price and hear the market respond. Shortage sounds anxious, surplus sounds heavy, equilibrium resolves to a calm chord. Learn to hear disequilibrium before you read the graph.
           </div>
@@ -655,7 +695,7 @@
           <div class="tool-top">
             <div class="tool-tag">Advising · Live</div>
           </div>
-          <div class="tool-title">ABM<br>World</div>
+          <div class="tool-title">ABM <br>World</div>
           <div class="tool-desc">
             A degree is only part of college. ABM World helps students explore clubs, competitions, internships, research, and study abroad, and see what they can add to their own four years.
           </div>
@@ -695,7 +735,7 @@
           <div class="tool-top">
             <div class="tool-tag">Job board · Live</div>
           </div>
-          <div class="tool-title">Your Next Move:<br>ABM Job Board</div>
+          <div class="tool-title">Your Next Move: <br>ABM Job Board</div>
           <div class="tool-desc">
             Internships, full-time jobs, scholarships, and programs for ABM students, all in one place. Listings are updated twice a week, with application deadlines up front.
           </div>
@@ -715,7 +755,7 @@
           <div class="tool-top">
             <div class="tool-tag">Trainer · Live</div>
           </div>
-          <div class="tool-title">Quiz Bowl<br>Trainer</div>
+          <div class="tool-title">Quiz Bowl <br>Trainer</div>
           <div class="tool-desc">
             Our NC State Quiz Bowl team practices timed questions, revisits missed material, and tracks performance as students prepare for competition. Built around retrieval, not rereading.
           </div>
@@ -735,7 +775,7 @@
           <div class="tool-top">
             <div class="tool-tag">Holiday · Live</div>
           </div>
-          <div class="tool-title">ABM Snow<br>Globe</div>
+          <div class="tool-title">ABM Snow <br>Globe</div>
           <div class="tool-desc">
             A 3D snow globe of Nelson Hall, built as an end-of-semester surprise for ABM students. Answer a few questions about your college year and get a personalized holiday song and a recap of your year.
           </div>
@@ -785,7 +825,7 @@
           <div class="tool-top">
             <div class="tool-tag">Tutor · Live</div>
           </div>
-          <div class="tool-title">Dr. Tremendous<br>Analytics Tutor</div>
+          <div class="tool-title">Dr. Tremendous <br>Analytics Tutor</div>
           <div class="tool-desc">
             A tutor that won’t hand over the answer. It helps students figure out what went wrong, one question at a time.
           </div>
@@ -805,7 +845,7 @@
           <div class="tool-top">
             <div class="tool-tag">Tutor + practice · Live</div>
           </div>
-          <div class="tool-title">ARE 201<br>Study Tools</div>
+          <div class="tool-title">ARE 201 <br>Study Tools</div>
           <div class="tool-desc">
             Students practice with adaptive quizzes, explain their reasoning, find mistakes, and move supply and demand curves themselves, all built around the way economics is taught in ARE 201.
           </div>
@@ -824,7 +864,7 @@
           <div class="tool-top">
             <div class="tool-tag">Game · Live</div>
           </div>
-          <div class="tool-title">The NC State<br>Agriculture Game</div>
+          <div class="tool-title">The NC State <br>Agriculture Game</div>
           <div class="tool-desc">
             Draft five North Carolina commodities and guess where the state ranks nationally. Then explore commodity rankings, county-level agriculture, and a myth-or-fact quiz, all from USDA data.
           </div>
@@ -844,7 +884,7 @@
           <div class="tool-top">
             <div class="tool-tag">Visualizer · Live</div>
           </div>
-          <div class="tool-title">The Sorting<br>Machine</div>
+          <div class="tool-title">The Sorting <br>Machine</div>
           <div class="tool-desc">
             Change the correlation between predictors and draw new samples. Watch the regression coefficients swing and even flip sign while R² holds steady.
           </div>
@@ -863,7 +903,7 @@
           <div class="tool-top">
             <div class="tool-tag">Practice · Live</div>
           </div>
-          <div class="tool-title">Supply &amp; Demand<br>Practice</div>
+          <div class="tool-title">Supply &amp; Demand <br>Practice</div>
           <div class="tool-desc">
             Five levels of practice, from identifying curve shifts to simultaneous shocks and real news events. Move the curves and check your reasoning.
           </div>
@@ -882,7 +922,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">The Whisper<br>Market</div>
+          <div class="tool-title">The Whisper <br>Market</div>
           <div class="tool-desc">
             Five towns, one rumor. Tell a trader a drought is coming and watch prices respond before you've even decided whether the drought is real.
           </div>
@@ -902,7 +942,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">Every Tab<br>for Itself</div>
+          <div class="tool-title">Every Tab <br>for Itself</div>
           <div class="tool-desc">
             Open several browser tabs, each a fishing boat on the same pond. Fish freely, watch the stock collapse, and find out whether a catch limit can save it. The tragedy of the commons, played across your own browser. <b>Best on a laptop with a few tabs open.</b>
           </div>
@@ -921,7 +961,7 @@
           <div class="tool-top">
             <div class="tool-tag">Interactive · Live</div>
           </div>
-          <div class="tool-title">The Economic<br>Profit Lab</div>
+          <div class="tool-title">The Economic <br>Profit Lab</div>
           <div class="tool-desc">
             A business can make an accounting profit and still be a bad investment. Sort the costs, calculate both kinds of profit, and see whether the owner would be better off doing something else.
           </div>
@@ -940,7 +980,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">The Quick Fix<br>Simulator</div>
+          <div class="tool-title">The Quick Fix <br>Simulator</div>
           <div class="tool-desc">
             A bridge is out and costs are climbing. Interview four AI stakeholders, examine the evidence, and write a policy memo. Get feedback on the economic reasoning behind your recommendation.
           </div>
@@ -980,7 +1020,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">The Standing<br>Committee</div>
+          <div class="tool-title">The Standing <br>Committee</div>
           <div class="tool-desc">
             Brief a four-person advisory panel on an ag policy fight. Question their positions, explore their disagreements, and see how competing interests shape a recommendation.
           </div>
@@ -1000,7 +1040,7 @@
           <div class="tool-top">
             <div class="tool-tag">Calculator · Live</div>
           </div>
-          <div class="tool-title">Crop Budget<br>Builder</div>
+          <div class="tool-title">Crop Budget <br>Builder</div>
           <div class="tool-desc">
             Build a per-acre budget for corn, soybeans, or wheat. Change prices, yields, and costs to see what happens to profit. Starts with NC State enterprise-budget numbers.
           </div>
@@ -1019,7 +1059,7 @@
           <div class="tool-top">
             <div class="tool-tag">Game Board · Live</div>
           </div>
-          <div class="tool-title">Quiz Bowl<br>Jeopardy</div>
+          <div class="tool-title">Quiz Bowl <br>Jeopardy</div>
           <div class="tool-desc">
             A classroom-ready game board with twelve rounds, timed buzz-ins, a live scoreboard, and explanations for every clue. Project it and play.
           </div>
@@ -1038,7 +1078,7 @@
           <div class="tool-top">
             <div class="tool-tag">Simulation · Live</div>
           </div>
-          <div class="tool-title">The Grain<br>Throne</div>
+          <div class="tool-title">The Grain <br>Throne</div>
           <div class="tool-desc">
             You're a senator on the Senate Agriculture Committee. Amend the farm bill, build a coalition, respond to budget estimates, and try to get your bill through a vote.
           </div>
@@ -1108,7 +1148,7 @@
           <div class="tool-top">
             <div class="tool-tag">Game · Live</div>
           </div>
-          <div class="tool-title">Drive-Thru<br>Draft</div>
+          <div class="tool-title">Drive-Thru <br>Draft</div>
           <div class="tool-desc">
             Spin five fast-food chains, draft one item per slot, and dodge the sold-out machine, then get graded and share your tray. Secretly, it's the economist's optimal-stopping problem, with fries.
           </div>
@@ -1126,7 +1166,7 @@
           <div class="tool-top">
             <div class="tool-tag">Fan Dashboard · Live</div>
           </div>
-          <div class="tool-title">Fever<br>Meter</div>
+          <div class="tool-title">Fever <br>Meter</div>
           <div class="tool-desc">
             An unofficial fan-made rewatch dashboard: part box score, part vibe check, part Caitlin Clark assist audit. The formula is on the page, because of course it is.
           </div>
@@ -1188,11 +1228,19 @@
   var el=document.getElementById('statTools');
   if(el) el.textContent=n;
   var grid=document.getElementById('grid');
+  var showAll=document.createElement('button');
+  showAll.type='button'; showAll.className='show-all';
+  var nAll=grid.querySelectorAll('a.tool').length;
+  showAll.textContent='Show all '+nAll+' tools';
+  grid.insertAdjacentElement('afterend', showAll);
+  if (nAll>6) grid.classList.add('collapsed'); else showAll.hidden=true;
+  showAll.addEventListener('click',function(){ grid.classList.remove('collapsed'); showAll.hidden=true; });
   document.querySelectorAll('#pills .pill').forEach(function(btn){
     btn.addEventListener('click',function(){
       document.querySelectorAll('#pills .pill').forEach(function(b){b.classList.remove('active');});
       btn.classList.add('active');
       var f=btn.dataset.f;
+      if (f!=='all'){ grid.classList.remove('collapsed'); showAll.hidden=true; }
       grid.querySelectorAll('a.tool').forEach(function(c){
         c.classList.toggle('hide', f!=='all' && c.dataset.cat!==f);
       });
