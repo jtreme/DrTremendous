@@ -4,131 +4,65 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="dark">
-<title>The Sound of a Market — supply &amp; demand</title>
+<title>The Sound of a Market · Supply &amp; Demand</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html, body { height: 100%; overflow: hidden; background: #07070c; color: #f0eef8;
-    font-family: -apple-system, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
-  #glcanvas { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 0; display: block; }
-  #ui { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column; }
-  header { padding: 16px 24px 6px; display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  h1 { font-size: 16px; font-weight: 600; letter-spacing: 0.02em; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
-  .state { font-size: 18px; font-weight: 700; padding: 7px 22px; border-radius: 999px;
-    letter-spacing: 0.06em; text-transform: uppercase; text-shadow: none;
-    transition: background 0.3s, color 0.3s; box-shadow: 0 2px 12px rgba(0,0,0,0.35); }
-  .state.eq { background: #2bbf6e; color: #042c1a; }
-  .state.short { background: #bdf2ff; color: #073a47; }
-  .state.surp { background: #ffe08a; color: #4a3306; }
-  #main { flex: 1; display: flex; gap: 0; min-height: 0; }
-  #graphwrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 4px 12px 10px; min-width: 0; }
-  svg { width: 100%; height: 100%; touch-action: none; display: block; }
-  .axis { stroke: rgba(255,255,255,0.3); stroke-width: 2; }
-  .axislab { fill: #ffffff; font-size: 22px; font-weight: 700; }
-  .curve { stroke-width: 4; fill: none; }
-  .curvecase { stroke: rgba(10,10,16,0.7); stroke-width: 8; fill: none; }
-  .curvelab { font-size: 18px; font-weight: 600; }
-  .priceline { stroke: #fff; stroke-width: 3; stroke-dasharray: 8 6; cursor: ns-resize; }
-  .pricehandle { cursor: ns-resize; }
-  .gapline { stroke-width: 9; opacity: 0.6; stroke-linecap: round; }
-  .qlabel { font-size: 17px; font-weight: 600; }
-  .gapletter { font-size: 19px; font-weight: 700; text-anchor: middle; }
-  #cards { width: 250px; flex-shrink: 0; padding: 10px 16px 14px 0; overflow: hidden; display: flex; flex-direction: column; gap: 7px; }
-  .card { border-radius: 10px; padding: 10px 13px; font-size: 13px; line-height: 1.4;
-    border-left: 3px solid; animation: pop 0.35s ease;
-    background: rgba(18,16,28,0.86); box-shadow: 0 2px 10px rgba(0,0,0,0.4); }
-  @keyframes pop { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
-  .card.consumer { border-color: #e8884a; color: #ffd2b8; }
-  .card.producer { border-color: #5b9bdd; color: #c2dbff; }
-  .card .who { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; margin-bottom: 2px; }
-  footer { padding: 8px 24px 18px; display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
-  .ctrl { display: flex; align-items: center; gap: 8px; }
-  .ctrl label { font-size: 11px; color: rgba(255,255,255,0.55); }
-  .readout-card {
-    background: #ffffff; border-radius: 10px; padding: 9px 16px;
-    display: flex; flex-direction: column; gap: 1px;
-    box-shadow: 0 2px 14px rgba(0,0,0,0.45); min-width: 0;
-  }
-  .ro-headline { font-size: 16px; font-weight: 700; color: #15151f; letter-spacing: 0.01em; line-height: 1.2; }
-  .ro-detail { font-size: 12px; color: #5a5868; line-height: 1.3; }
-  #start { position: fixed; inset: 0; z-index: 50; background: rgba(7,7,12,0.95);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; padding: 24px; }
-  #start h2 { font-size: 24px; font-weight: 600; color: #f4f3f8; }
-  #start p { font-size: 14px; color: #d4d2dc; max-width: 400px; line-height: 1.6; }
-  #start button { margin-top: 6px; background: #1d7a52; color: #ffffff; border: 1px solid rgba(255,255,255,0.18);
-    border-radius: 999px; padding: 12px 32px; font-size: 15px; font-weight: 600; cursor: pointer; }
-  #start button:hover { background: #25996a; }
+:root{color-scheme:dark;--bg:#101514;--panel:#171d1c;--ink:#f5f3eb;--muted:#a8b4ae;--line:#343e39;--accent:#a5e5bb;--demand:#ff9b72;--supply:#8ebfff;--gold:#e4b56d;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}body[data-regime=short]{--accent:#ffab79;background:#1b1511}body[data-regime=surp]{--accent:#96c7ff;background:#111923}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible,svg:focus-visible{outline:2px solid var(--gold);outline-offset:4px}button:disabled{opacity:.6;cursor:wait}#glcanvas{position:fixed;inset:0;width:100%;height:100%;opacity:.38;pointer-events:none}#ui{position:relative;z-index:1;max-width:1420px;margin:auto;padding:0 36px 22px}.topbar{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff20;padding:19px 0;gap:12px}.brand{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:21px;color:var(--ink);text-decoration:none;white-space:nowrap}.brand span{color:var(--gold)}.series,.eyebrow,.kicker,.metric-label,.who,.legend,.control-label{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}.series,.eyebrow,.kicker,.metric-label,.control-label{color:var(--muted)}.hero{display:flex;align-items:end;justify-content:space-between;gap:24px;padding:22px 0 21px}.hero h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:clamp(35px,4.1vw,59px);line-height:1.1;letter-spacing:-.035em;margin:6px 0 8px}.hero p{color:#c1c8c3;font-size:14px;margin:0;line-height:1.5}.sound-controls{display:flex;align-items:center;gap:14px;flex-shrink:0}.sound-button,.small-button{border:1px solid #ffffff36;color:var(--ink);background:#252f2b;border-radius:8px;padding:10px 14px;font-weight:700;font-size:13px;white-space:nowrap}.sound-button{display:flex;align-items:center;gap:8px;background:var(--ink);color:#19231e;border-color:transparent}.sound-button svg{width:17px;height:17px}.sound-button[aria-pressed=true]{background:var(--accent)}.volume{display:flex;flex-direction:column;gap:3px;min-width:90px}.volume input{width:100px}.volume label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}input[type=range]{accent-color:var(--accent);cursor:pointer;margin:0;min-height:22px}.workspace{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(300px,1fr);gap:16px;align-items:stretch}.panel{background:rgba(20,26,25,.93);border:1px solid #ffffff24;border-radius:15px;overflow:hidden}.chart-panel{display:flex;flex-direction:column}.panel-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:19px 23px 0}.panel-header h2,.side h2{font-size:17px;line-height:1.2;margin:0;font-weight:700}.legend{display:flex;gap:13px;letter-spacing:.025em;color:var(--muted);font-size:11px;text-transform:none}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:17px;height:3px;border-radius:2px;display:inline-block}.swatch.d{background:var(--demand)}.swatch.s{background:var(--supply)}#graphwrap{display:flex;align-items:center;justify-content:center;min-width:0;padding:0 15px;flex:1}#graph{display:block;width:100%;max-height: min(49vh,480px);aspect-ratio:560/460;touch-action:none;overflow:visible;cursor:ns-resize}.axis{stroke:#85918a;stroke-width:1.5}.gridline{stroke:#ffffff13;stroke-width:1}.axislab{fill:#c7d0ca;font-size:14px;font-weight:700;letter-spacing:.035em}.tick{fill:#a6b0aa;font-size:12px;font-variant-numeric:tabular-nums}.curve{stroke-width:3.8;fill:none;stroke-linecap:round}.curvecase{stroke:#121817;stroke-width:7;fill:none}.curvelab{font-size:15px;font-weight:750}.priceline{stroke:#f7f4eb;stroke-width:2;stroke-dasharray:5 5;opacity:.86;cursor:ns-resize}.pricehandle{cursor:ns-resize;stroke:#111816;stroke-width:2}.gapline{stroke-width:12;opacity:.9;stroke-linecap:round}.qlabel{font-size:15px;font-weight:750;paint-order:stroke;stroke:#151c19;stroke-width:3;stroke-linejoin:round}.gapletter{font-size:15px;font-weight:800;text-anchor:middle}.projection{stroke-width:1.5;stroke-dasharray:3 5;opacity:.65}.price-tag{fill:#f5f2e9}.price-value{fill:#151b18;font-size:13px;font-weight:800;text-anchor:middle;dominant-baseline:middle}.chart-controls{padding:13px 23px 16px;border-top:1px solid #ffffff15;display:grid;grid-template-columns:1fr auto;gap:7px 16px;align-items:center}.slider-row{display:flex;align-items:center;gap:12px;grid-column:1/-1}.slider-row input{flex:1;width:100%;min-width:0}.slider-row span{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.price-display{color:var(--ink);font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:0;font-size:15px}.small-button{padding:6px 10px;font-size:11px;background:transparent}.side{display:flex;flex-direction:column;gap:14px;min-width:0}.state-panel{padding:21px 22px 18px}.statusline{display:flex;justify-content:space-between;align-items:center;gap:10px}.state{color:var(--accent);display:inline-flex;align-items:center;gap:8px;font-size:12px;text-transform:uppercase;letter-spacing:.095em;font-weight:800}.state:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 12px currentColor}.readout-card{margin-top:13px;display:flex;flex-direction:column;gap:5px}.ro-headline{font-size:clamp(23px,2.4vw,34px);line-height:1.12;letter-spacing:-.035em;font-weight:750;color:var(--ink)}.ro-detail{font-size:12px;color:var(--muted);line-height:1.45;min-height:34px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-block:1px solid #ffffff19;margin:12px 0 14px;padding:13px 0}.metric{padding:0 10px;border-left:1px solid #ffffff1b}.metric:first-child{padding-left:0;border-left:0}.metric-label{letter-spacing:.04em;font-size:10px;display:block;white-space:nowrap}.metric strong{display:block;font-size:29px;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.04em}.metric.supply strong{color:var(--supply)}.metric.demand strong{color:var(--demand)}.metric.gap strong{color:var(--accent)}.pressure-head{display:flex;justify-content:space-between;gap:6px;align-items:center}.pressure-head span:last-child{font-size:12px;font-weight:700;color:var(--accent)}.meter{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin:8px 0 10px}.meter i{display:block;height:6px;border-radius:2px;background:#ffffff15}.meter i.on{background:var(--accent)}.signal{display:flex;align-items:center;gap:10px;font-size:12px;line-height:1.35;color:#c5cec8;min-height:36px}.signal-wave{width:62px;height:30px;flex-shrink:0;color:var(--accent)}.signal-wave path{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.voices{display:flex;flex-direction:column;flex:1;min-height:170px;padding:17px 22px 15px}.voices-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:11px}.live{font-size:10px;letter-spacing:.1em;font-weight:700;color:var(--muted);text-transform:uppercase}.live:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-right:5px}#cards{display:flex;flex-direction:column;gap:7px;overflow:auto;max-height:168px;min-height:70px;scrollbar-width:thin}.card{border-left:2px solid var(--accent);padding:8px 10px;background:#ffffff06;border-radius:0 5px 5px 0;color:#e8e9e2;font-size:13px;line-height:1.35;animation:pop .25s ease}.card.consumer{border-color:var(--demand)}.card.producer{border-color:var(--supply)}.card .who{color:var(--muted);font-size:9px;margin-bottom:3px}.empty-voices{color:var(--muted);font-size:13px;line-height:1.55;padding:12px 0;display:flex;gap:10px;align-items:flex-start}.empty-voices:before{content:"";width:8px;height:8px;flex-shrink:0;border:1px solid var(--accent);border-radius:50%;margin-top:6px}.voice-note{color:var(--muted);font-size:11px;margin:10px 0 0}.market-footer{display:flex;justify-content:space-between;gap:12px;color:var(--muted);font-size:11px;margin:14px 0 0;line-height:1.5}.market-footer strong{color:var(--ink);font-weight:650}.audio-error{font-size:12px;color:var(--gold);margin:8px 0 0;text-align:right}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@keyframes pop{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:1000px) and (min-height:850px){#ui{padding-top:12px}.hero{padding:26px 0 22px}.state-panel{padding:25px}.voices{padding:22px 25px}#cards{max-height:240px}#graph{max-height:460px}}
+@media(max-width:900px){#ui{padding:0 20px 18px}.workspace{grid-template-columns:minmax(0,1.35fr) minmax(290px,1fr);gap:10px}.hero{align-items:start}.panel-header,.chart-controls{padding-left:15px;padding-right:15px}.state-panel,.voices{padding-left:15px;padding-right:15px}.hero p{max-width:390px}.sound-controls{gap:9px}.volume input{width:75px}.volume{min-width:75px}.metric{padding:0 7px}}
+@media(max-width:700px){#ui{padding:0 13px 20px}.topbar{padding:12px 2px}.brand{font-size:19px}.series{font-size:9px}.hero{display:block;padding:17px 2px 14px}.hero h1{font-size:36px;margin:5px 0 6px}.hero p{font-size:13px}.sound-controls{margin-top:13px;justify-content:space-between}.volume{flex-direction:row;align-items:center;gap:8px}.volume input{width:90px}.sound-button{padding:8px 11px}.workspace{display:flex;flex-direction:column;gap:10px}.panel{border-radius:12px}.panel-header{padding-top:14px}.panel-header h2{font-size:15px}.legend{gap:9px;font-size:10px}#graphwrap{padding:0 7px}#graph{max-height:none}.chart-controls{padding:10px 15px 12px}.side{gap:10px}.state-panel{padding:15px}.ro-headline{font-size:28px}.ro-detail{min-height:0}.metric strong{font-size:27px}.voices{min-height:130px;padding:15px}.market-footer{flex-direction:column;gap:3px}.audio-error{text-align:left}.axislab{font-size:17px}.tick{font-size:15px}.curvelab,.qlabel{font-size:17px}.gapletter{font-size:17px}.price-value{font-size:15px}}
+@media(prefers-reduced-motion:reduce){#glcanvas{display:none}.card{animation:none}*{scroll-behavior:auto!important}}
 
-  @media (max-width: 760px) {
-    #main { flex-direction: column; }
-    #graphwrap { padding: 2px 6px 4px; flex: 1 1 auto; min-height: 0; }
-    #cards {
-      width: 100%; flex-shrink: 0; flex-direction: row; flex-wrap: nowrap;
-      overflow-x: auto; overflow-y: hidden; padding: 4px 10px 6px;
-      gap: 6px; max-height: 88px;
-    }
-    #cards .card {
-      flex: 0 0 auto; max-width: 200px; min-width: 150px;
-      font-size: 12px; padding: 7px 10px;
-    }
-    header { padding: 8px 14px 2px; }
-    h1 { font-size: 14px; }
-    .state { font-size: 15px; padding: 5px 16px; }
-    footer { padding: 5px 14px 10px; gap: 12px; }
-    .ro-headline { font-size: 15px; }
-    .ro-detail { font-size: 11px; }
-    /* bigger graph elements so they read on a small screen */
-    .axislab { font-size: 26px; }
-    .curvelab { font-size: 22px; }
-    .qlabel { font-size: 21px; }
-    .gapletter { font-size: 24px; }
-    .curve { stroke-width: 5; }
-    .priceline { stroke-width: 4; }
-    .gapline { stroke-width: 11; }
-  }
+/* Stronger cold-side response, with a visible intensity gradient even without WebGL. */
+body[data-regime=surp]{--accent:#b5e5ff;background:radial-gradient(ellipse at 70% 30%,rgb(48 160 240 / var(--surplus-glow,0)),transparent 78%),#111923;background-attachment:fixed}
+body[data-regime=surp] #glcanvas{opacity:.58}
+body[data-regime=surp] .state-panel{background:linear-gradient(135deg,rgb(43 150 228 / var(--surplus-panel,0)),transparent 95%),rgba(20,26,25,.93);border-color:rgb(124 211 255 / var(--surplus-border,.2))}
+body[data-regime=surp] .meter i.on{background:#a6e5ff;box-shadow:0 0 9px rgb(90 192 255 / var(--surplus-glow,0))}
+.voice-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.voice-toggle{display:inline-flex;align-items:center;gap:7px;border:1px solid #ffffff38;border-radius:7px;background:#ffffff08;padding:7px 10px;color:var(--ink);font-size:12px;font-weight:650}
+.voice-toggle[aria-pressed=true]{background:var(--accent);color:#101a20;border-color:transparent}
+.voice-toggle:disabled{opacity:.5;cursor:default}.voice-toggle svg{width:15px;height:15px;flex-shrink:0}
+.voice-status{font-size:10px;color:var(--muted)}
+.voice-settings{display:flex;align-items:center;gap:7px;margin:0 0 10px;min-width:0}.voice-settings label{font-size:10px;color:var(--muted);white-space:nowrap}.voice-settings select{min-width:0;flex:1;width:100%;font:inherit;font-size:11px;color:var(--ink);background:#242b2c;border:1px solid #ffffff30;border-radius:6px;padding:6px}.voice-settings button{white-space:nowrap}.voice-settings select:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.card{flex-shrink:0}#cards{-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}.card.speaking{outline:1px solid var(--accent);outline-offset:-1px;background:#ffffff12}
 </style>
 </head>
 <body>
-<canvas id="glcanvas"></canvas>
+<canvas id="glcanvas" aria-hidden="true"></canvas>
 <div id="ui">
-  <header>
-    <div style="display:flex; align-items:baseline; gap:16px; flex-wrap:wrap;">
-      <a href="https://drtremendous.netlify.app/" style="font-family:'Playfair Display',Georgia,serif; font-weight:700; font-size:18px; letter-spacing:-0.01em; text-decoration:none; text-shadow:0 1px 6px rgba(0,0,0,0.6); white-space:nowrap;">
-        <span style="color:#f0eef8;">Dr.Treme</span><span style="color:#d8a249;">ndous</span>
-      </a>
-      <h1 style="opacity:0.85;">The Sound of a Market</h1>
-    </div>
-    <div class="state eq" id="stateBadge">equilibrium</div>
+  <div class="topbar"><a class="brand" href="https://drtremendous.netlify.app/">Dr.Treme<span>ndous</span></a><span class="series">Economics / Interactive lab</span></div>
+  <header class="hero">
+    <div><div class="eyebrow">Supply &amp; demand · A listening experiment</div><h1>The Sound of a Market</h1><p>Move the price. Watch the market respond. Hear what happens when supply and demand fall out of balance.</p></div>
+    <div><div class="sound-controls"><button class="sound-button" id="startBtn" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span id="soundText">Turn on sound</span></button><div class="volume"><label for="vol">Volume</label><input type="range" id="vol" min="0" max="100" value="55" aria-label="Volume"></div></div><p class="audio-error" id="audioError" hidden></p></div>
   </header>
-  <div id="main">
-    <div id="graphwrap">
-      <svg id="graph" viewBox="0 0 560 460" preserveAspectRatio="xMidYMid meet"></svg>
-    </div>
-    <div id="cards"></div>
-  </div>
-  <footer>
-    <div class="readout-card" id="readoutCard">
-      <span class="ro-headline" id="roHeadline">Drag the price line</span>
-      <span class="ro-detail" id="roDetail">up and down to find the equilibrium</span>
-    </div>
-    <div class="ctrl"><label>volume</label><input type="range" id="vol" min="0" max="100" value="55"></div>
-  </footer>
-</div>
-<div id="start">
-  <h2>The Sound of a Market</h2>
-  <p>Drag the white price line on the graph. Watch the space between Qs and Qd: D's show excess demand (a shortage), S's show excess supply (a surplus). You'll hear it too — shortage climbs, anxious and rising; surplus sinks, heavy and sagging. Find the equilibrium and the market resolves into a calm chord.</p>
-  <button id="startBtn">Turn on sound</button>
-  <p style="font-size:12px;opacity:0.6;">Headphones recommended.</p>
+  <main class="workspace">
+    <section class="panel chart-panel" aria-labelledby="graphTitle">
+      <div class="panel-header"><h2 id="graphTitle">The market</h2><div class="legend"><span><i class="swatch d"></i>Demand</span><span><i class="swatch s"></i>Supply</span></div></div>
+      <div id="graphwrap"><svg id="graph" viewBox="0 0 560 460" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Supply and demand graph. Drag the price line or use the price slider below."></svg></div>
+      <div class="chart-controls"><label class="control-label" for="priceSlider">Adjust price <span class="price-display" id="priceDisplay">5</span></label><button class="small-button" id="resetBtn">Reset price</button><div class="slider-row"><span>0</span><input id="priceSlider" type="range" min="0" max="10" step="0.5" value="5" aria-label="Market price"><span>10</span></div></div>
+    </section>
+    <aside class="side">
+      <section class="panel state-panel" aria-labelledby="statusTitle"><div class="statusline"><h2 id="statusTitle">Market condition</h2><div class="state eq" id="stateBadge">equilibrium</div></div>
+        <div class="readout-card" id="readoutCard" aria-live="polite"><span class="ro-headline" id="roHeadline">Market clears at P = 5</span><span class="ro-detail" id="roDetail">Quantity supplied equals quantity demanded.</span></div>
+        <div class="metrics"><div class="metric supply"><span class="metric-label">Supplied · Qs</span><strong id="metricQs">5</strong></div><div class="metric demand"><span class="metric-label">Demanded · Qd</span><strong id="metricQd">5</strong></div><div class="metric gap"><span class="metric-label">Gap · units</span><strong id="metricGap">0</strong></div></div>
+        <div class="pressure-head"><span class="kicker">Market imbalance</span><span id="pressureText">Balanced</span></div><div class="meter" id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="signal"><svg class="signal-wave" viewBox="0 0 62 30" aria-hidden="true"><path id="wavePath" d="M1 15 Q8 7 15 15 T29 15 T43 15 T57 15 L61 15"/></svg><span id="signalText">A calm chord. No excess demand or supply.</span></div>
+      </section>
+      <section class="panel voices"><div class="voices-head"><h2>Voices from the market</h2><span class="live">Simulated reactions</span></div><div class="voice-actions"><button class="voice-toggle" id="voiceBtn" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg><span id="voiceText">Read comments aloud</span></button><span class="voice-status" id="voiceStatus">Off</span></div><div class="voice-settings"><label for="voiceSelect">Voice</label><select id="voiceSelect"><option value="">Automatic · British preferred</option></select><button class="small-button" id="voicePreview" type="button">Preview</button></div><div id="cards"></div><p class="voice-note">As the gap widens, reactions arrive more frequently. Spoken reactions are occasional and never repeat during this visit.</p></section>
+    </aside>
+  </main>
+  <footer class="market-footer"><span><strong>Try it:</strong> Drag the white line or use the price slider. D = excess demand; S = excess supply.</span><span>Headphones recommended · Sound is optional</span></footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+<script async src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 <script>
 (function () {
   // ── Graph geometry ──
   var VB = 560, VH = 460;
-  var X0 = 56, X1 = 540, Y0 = 410, Y1 = 24;  // plot box (Y inverted) — fills more of viewBox
+  var X0 = 64, X1 = 505, Y0 = 401, Y1 = 33;  // plot box (Y inverted) — fills more of viewBox
   var Pmin = 0, Pmax = 10;   // price axis
   var Qmin = 0, Qmax = 10;   // quantity axis
 
@@ -151,49 +85,62 @@
     return e;
   }
 
+  // Reference grid
+  [0,2,4,6,8,10].forEach(function(v){
+    svg.appendChild(mk("line",{class:"gridline",x1:X0,x2:X1,y1:py(v),y2:py(v)}));
+    svg.appendChild(mk("line",{class:"gridline",x1:px(v),x2:px(v),y1:Y1,y2:Y0}));
+  });
   // Static axes + curves
   svg.appendChild(mk("line", { class: "axis", x1: X0, y1: Y1, x2: X0, y2: Y0 }));
   svg.appendChild(mk("line", { class: "axis", x1: X0, y1: Y0, x2: X1, y2: Y0 }));
-  var yl = mk("text", { class: "axislab", x: 20, y: (Y0 + Y1) / 2, transform: "rotate(-90 20 " + ((Y0 + Y1) / 2) + ")", "text-anchor": "middle" });
+  var yl = mk("text", { class: "axislab", x: 19, y: (Y0 + Y1) / 2, transform: "rotate(-90 19 " + ((Y0 + Y1) / 2) + ")", "text-anchor": "middle" });
   yl.textContent = "Price"; svg.appendChild(yl);
-  var xl = mk("text", { class: "axislab", x: (X0 + X1) / 2, y: Y0 + 34, "text-anchor": "middle" });
+  var xl = mk("text", { class: "axislab", x: (X0 + X1) / 2, y: Y0 + 42, "text-anchor": "middle" });
   xl.textContent = "Quantity"; svg.appendChild(xl);
 
   // Tick labels: 0, 5, 10 on each axis
-  [0, 5, 10].forEach(function(v) {
-    var tp = mk("text", { x: X0 - 6, y: py(v) + 5, "text-anchor": "end",
-      fill: "rgba(255,255,255,0.35)", "font-size": "13", "font-weight": "500" });
+  [0, 2, 4, 6, 8, 10].forEach(function(v) {
+    var tp = mk("text", { x: X0 - 11, y: py(v) + 5, "text-anchor": "end",
+      class: "tick" });
     tp.textContent = v; svg.appendChild(tp);
-    var tq = mk("text", { x: px(v), y: Y0 + 16, "text-anchor": "middle",
-      fill: "rgba(255,255,255,0.35)", "font-size": "13", "font-weight": "500" });
+    var tq = mk("text", { x: px(v), y: Y0 + 20, "text-anchor": "middle",
+      class: "tick" });
     tq.textContent = v; svg.appendChild(tq);
   });
 
   // Demand curve (P=10-Q): from (Q=0,P=10) to (Q=10,P=0) — dark casing + bright curve
   svg.appendChild(mk("line", { class: "curvecase", x1: px(0), y1: py(10), x2: px(10), y2: py(0) }));
-  svg.appendChild(mk("line", { class: "curve", stroke: "#ff5a2c", x1: px(0), y1: py(10), x2: px(10), y2: py(0) }));
-  var dlab = mk("text", { class: "curvelab", fill: "#ffffff", stroke: "rgba(10,10,16,0.9)", "stroke-width": "0.8", "paint-order": "stroke", x: px(9.7), y: py(3.4), "text-anchor": "end" }); dlab.textContent = "Demand"; svg.appendChild(dlab);
+  svg.appendChild(mk("line", { class: "curve", stroke: "#ff9b72", x1: px(0), y1: py(10), x2: px(10), y2: py(0) }));
+  var dlab = mk("text", { class: "curvelab", fill: "#ff9b72", stroke: "rgba(10,10,16,0.9)", "stroke-width": "0.8", "paint-order": "stroke", x: px(9.7), y: py(1.5), "text-anchor": "end" }); dlab.textContent = "Demand"; svg.appendChild(dlab);
   // Supply curve (P=Q): from (Q=0,P=0) to (Q=10,P=10) — dark casing + curve
   svg.appendChild(mk("line", { class: "curvecase", x1: px(0), y1: py(0), x2: px(10), y2: py(10) }));
-  svg.appendChild(mk("line", { class: "curve", stroke: "#5b9bdd", x1: px(0), y1: py(0), x2: px(10), y2: py(10) }));
-  var slab = mk("text", { class: "curvelab", fill: "#ffffff", stroke: "rgba(10,10,16,0.9)", "stroke-width": "0.8", "paint-order": "stroke", x: px(9.7), y: py(7.2), "text-anchor": "end" }); slab.textContent = "Supply"; svg.appendChild(slab);
+  svg.appendChild(mk("line", { class: "curve", stroke: "#8ebfff", x1: px(0), y1: py(0), x2: px(10), y2: py(10) }));
+  var slab = mk("text", { class: "curvelab", fill: "#8ebfff", stroke: "rgba(10,10,16,0.9)", "stroke-width": "0.8", "paint-order": "stroke", x: px(9.7), y: py(8.6), "text-anchor": "end" }); slab.textContent = "Supply"; svg.appendChild(slab);
 
   // Equilibrium dot
   svg.appendChild(mk("circle", { cx: px(5), cy: py(5), r: 5, fill: "rgba(159,240,187,0.9)" }));
 
+  var eqLabel = mk("text",{x:px(5)+9,y:py(5)-12,fill:"#a5e5bb","font-size":"12","font-weight":"650", "paint-order":"stroke",stroke:"#151c19","stroke-width":"3"});eqLabel.textContent="E";svg.appendChild(eqLabel);
+  var qsProject = mk("line",{class:"projection",stroke:"#8ebfff",y2:Y0});svg.appendChild(qsProject);
+  var qdProject = mk("line",{class:"projection",stroke:"#ff9b72",y2:Y0});svg.appendChild(qdProject);
   // Dynamic: gap line (between Qs and Qd at current price), price line, handle, q labels
   var gapLine = mk("line", { class: "gapline", stroke: "#fff" }); svg.appendChild(gapLine);
   var gapLetters = mk("g", {}); svg.appendChild(gapLetters);
   var priceLine = mk("line", { class: "priceline", x1: X0, x2: X1 }); svg.appendChild(priceLine);
-  var handle = mk("circle", { class: "pricehandle", r: 12, fill: "#fff", cx: X1 }); svg.appendChild(handle);
-  var qsLabel = mk("text", { class: "qlabel", fill: "#aec4ff", "text-anchor": "middle" }); svg.appendChild(qsLabel);
-  var qdLabel = mk("text", { class: "qlabel", fill: "#ffc89a", "text-anchor": "middle" }); svg.appendChild(qdLabel);
+  var handle = mk("circle", { class: "pricehandle", r: 8, fill: "#fff", cx: X1 }); svg.appendChild(handle);
+  var qsDot=mk("circle",{r:5,fill:"#8ebfff",stroke:"#151c19","stroke-width":1.5});svg.appendChild(qsDot);
+  var qdDot=mk("circle",{r:5,fill:"#ff9b72",stroke:"#151c19","stroke-width":1.5});svg.appendChild(qdDot);
+  var priceTag=mk("rect",{class:"price-tag",x:X1+12,width:38,height:23,rx:5});svg.appendChild(priceTag);
+  var priceValue=mk("text",{class:"price-value",x:X1+31});svg.appendChild(priceValue);
+  var qsLabel = mk("text", { class: "qlabel", fill: "#8ebfff", "text-anchor": "middle" }); svg.appendChild(qsLabel);
+  var qdLabel = mk("text", { class: "qlabel", fill: "#ff9b72", "text-anchor": "middle" }); svg.appendChild(qdLabel);
 
   // ── State ──
   var price = 5;
   var started = false;
 
   // ── Audio ──
+  var audioReady=false, nativeCtx=null, nativeMaster=null;
   var master, reverb, padA, shortSynth, surpSynth, shortLoop, surpLoop, pulseRate = 0.5;
   function initAudio() {
     master = new Tone.Gain(0.55).toDestination();
@@ -218,7 +165,7 @@
   var lastPad = 0;
   function playPad() {
     var now = Tone.now();
-    if (now - lastPad < 3.2) return;
+    if (lastPad && now - lastPad < 3.2) return;
     lastPad = now;
     // C major triad
     try { padA.triggerAttackRelease([261.6, 329.6, 392.0], "1n"); } catch (e) {}
@@ -228,6 +175,7 @@
   var pulseAcc = 0;
   function audioTick(dt, regime, gap) {
     if (!started) return;
+    if(nativeCtx){nativeTick(dt,regime,gap);return;}
     var g = Math.min(1, gap / 8); // normalize gap 0..1 (max practical gap ~8)
     if (regime === "eq") { playPad(); pulseAcc = 0; return; }
     // pulse interval shrinks as gap grows (faster = more urgent)
@@ -255,7 +203,13 @@
     ["Buyer", "I'd pay more if I could even find one."],
     ["Buyer", "Shelves are empty by 9am."],
     ["Buyer", "Scalpers are reselling these at double."],
-    ["Buyer", "Why can't anyone keep these in stock?"]
+    ["Buyer", "Why can't anyone keep these in stock?"],
+    ["Buyer", "I got here early and still missed out."],
+    ["Buyer", "They're limiting us to one per customer."],
+    ["Buyer", "I'll have to find a substitute."],
+    ["Buyer", "I wish they would bring in another shipment."],
+    ["Buyer", "I waited in line for nothing."],
+    ["Buyer", "Every shop seems to be running out."]
   ];
   var SURP_CARDS = [
     ["Seller", "Warehouse is full. Nobody's buying."],
@@ -263,32 +217,107 @@
     ["Seller", "Cutting production next quarter."],
     ["Seller", "Inventory's just sitting there."],
     ["Seller", "Had to rent a second storage unit."],
-    ["Seller", "These are about to expire unsold."]
+    ["Seller", "These are about to expire unsold."],
+    ["Seller", "We've ordered too much for this price."],
+    ["Seller", "We could sell more if we lowered the price."],
+    ["Seller", "I can't keep paying for storage."],
+    ["Seller", "The next delivery will have to wait."],
+    ["Seller", "We have more stock than customers."],
+    ["Seller", "I need to clear these shelves before next week."]
   ];
   var cardsEl = document.getElementById("cards");
   var lastCard = 0;
-  var eqSince = 0;
-  function maybeCard(regime, gap, now) {
-    if (regime === "eq") {
-      // market clears — stop adding, and clear lingering complaints after a brief grace
-      if (cardsEl.children.length > 0) {
-        if (!eqSince) eqSince = now;
-        else if (now - eqSince > 600) clearCards();
-      }
-      return;
+  var cardRegime = null;
+  var voiceEnabled=false, voiceCount=0, lastSpoken=-Infinity, activeSpeech=null;
+  // The history survives price changes, reset, and toggling speech off and on.
+  var spokenQuotes=new Set();
+  var speechAvailable=typeof window.speechSynthesis!=="undefined" && typeof window.SpeechSynthesisUtterance!=="undefined";
+  var voiceBtn=document.getElementById("voiceBtn"), voiceStatus=document.getElementById("voiceStatus");
+  var voiceSelect=document.getElementById("voiceSelect"), voicePreview=document.getElementById("voicePreview");
+  var englishVoices=[];
+  function voiceScore(v){
+    var n=v.name.toLowerCase(), lang=v.lang.toLowerCase().replace(/_/g,"-");
+    var british=lang==="en-gb" || /united kingdom|british|uk english/.test(n);
+    var premium=/natural|neural|premium|enhanced|online/.test(n);
+    return (premium?100:0)+(british?80:0)+(/google/.test(n)?45:0)+(/daniel|serena|kate|oliver|martha|arthur/.test(n)&&british?25:0)+(v.default?2:0);
+  }
+  function refreshVoices(){
+    if(!speechAvailable)return;
+    var chosen=voiceSelect.value;
+    englishVoices=window.speechSynthesis.getVoices().filter(function(v){return /^en(?:[-_]|$)/i.test(v.lang);}).sort(function(a,b){return voiceScore(b)-voiceScore(a)||a.name.localeCompare(b.name);});
+    voiceSelect.replaceChildren(new Option("Automatic · British preferred", ""));
+    englishVoices.forEach(function(v){voiceSelect.add(new Option(v.name+" ("+v.lang+")",v.voiceURI));});
+    if(englishVoices.some(function(v){return v.voiceURI===chosen;}))voiceSelect.value=chosen;
+  }
+  function makeSpeech(text){
+    var speech=new SpeechSynthesisUtterance(text);
+    var voice=englishVoices.find(function(v){return v.voiceURI===voiceSelect.value;})||englishVoices[0];
+    if(voice){speech.voice=voice;speech.lang=voice.lang;}else{speech.lang="en-GB";}
+    // Neutral pitch and a near-conversational rate avoid the cartoon-like sound.
+    speech.rate=.98;speech.pitch=1;
+    speech.volume=Number(document.getElementById("vol").value)/100;
+    return speech;
+  }
+  function statusText(){return voiceEnabled?(voiceCount>=3?"On · three reactions played":"On · occasional voices"):"Off";}
+  function stopSpeech(){
+    if(activeSpeech){activeSpeech=null;window.speechSynthesis.cancel();}
+    cardsEl.querySelectorAll(".speaking").forEach(function(c){c.classList.remove("speaking");});
+  }
+  function canSpeak(regime,now){
+    return voiceEnabled && speechAvailable && regime!=="eq" && voiceCount<3 && !activeSpeech && now-lastSpoken>=5500 && !document.hidden && Number(document.getElementById("vol").value)>0;
+  }
+  function speakCard(card,text,regime,now){
+    if(!canSpeak(regime,now)||spokenQuotes.has(text))return;
+    var speech=makeSpeech(text);
+    // Reserve before calling speak, so even canceled or interrupted quotes cannot replay.
+    spokenQuotes.add(text);activeSpeech=speech;voiceCount++;lastSpoken=now;card.classList.add("speaking");voiceStatus.textContent="Speaking…";
+    function done(){if(activeSpeech!==speech)return;activeSpeech=null;card.classList.remove("speaking");voiceStatus.textContent=statusText();}
+    speech.onend=done;speech.onerror=function(e){if(activeSpeech!==speech)return;done();if(e.error!=="interrupted"&&e.error!=="canceled")voiceStatus.textContent="Voice unavailable · try another voice";};
+    try{window.speechSynthesis.speak(speech);}catch(e){done();voiceStatus.textContent="Voice unavailable";}
+  }
+  if(!speechAvailable){voiceBtn.disabled=true;voiceSelect.disabled=true;voicePreview.disabled=true;voiceStatus.textContent="Not supported in this browser";}
+  else{refreshVoices();window.speechSynthesis.addEventListener("voiceschanged",refreshVoices);}
+  voiceSelect.addEventListener("change",function(){stopSpeech();voiceStatus.textContent=statusText();});
+  voicePreview.addEventListener("click",function(){
+    if(!speechAvailable)return;stopSpeech();
+    var speech=makeSpeech("Listen to the voices of the market. How does this voice sound?");
+    if(!speech.volume){voiceStatus.textContent="Raise volume to preview";return;}
+    activeSpeech=speech;voiceStatus.textContent="Previewing…";
+    function done(){if(activeSpeech===speech){activeSpeech=null;voiceStatus.textContent=statusText();}}
+    speech.onend=done;speech.onerror=function(){done();};
+    try{window.speechSynthesis.speak(speech);}catch(e){done();voiceStatus.textContent="Voice unavailable";}
+  });
+  voiceBtn.addEventListener("click",function(){
+    voiceEnabled=!voiceEnabled;voiceBtn.setAttribute("aria-pressed",String(voiceEnabled));document.getElementById("voiceText").textContent=voiceEnabled?"Mute comments":"Read comments aloud";
+    stopSpeech();voiceStatus.textContent=statusText();
+    if(voiceEnabled&&cardRegime!=="eq"){
+      var card=Array.from(cardsEl.children).find(function(c){return c.dataset.quote&&!spokenQuotes.has(c.dataset.quote);});
+      if(card)speakCard(card,card.dataset.quote,cardRegime,performance.now());
     }
-    eqSince = 0;
+  });
+  document.addEventListener("visibilitychange",function(){if(document.hidden){stopSpeech();voiceStatus.textContent=statusText();}});
+  window.addEventListener("pagehide",stopSpeech);
+  function maybeCard(regime, gap, now) {
+    if (regime !== cardRegime) { stopSpeech();voiceCount=0;lastSpoken=-Infinity;if(speechAvailable)voiceStatus.textContent=voiceEnabled?"On · occasional voices":"Off";clearCards(); cardRegime=regime; lastCard=now-2000; if(regime==="eq") cardsEl.innerHTML='<div class="empty-voices">The market is in balance. Buyers can purchase what sellers offer. Move the price to hear from them.</div>'; }
+    if (regime === "eq") return;
     var g = Math.min(1, gap / 8);
     var interval = 1600 - g * 1100; // ms; more frequent as gap grows
     if (now - lastCard < interval) return;
     lastCard = now;
     var pool = regime === "short" ? SHORT_CARDS : SURP_CARDS;
-    var pick = pool[Math.floor(Math.random() * pool.length)];
+    var visible=new Set(Array.from(cardsEl.children).map(function(c){return c.dataset.quote;}));
+    var choices=pool.filter(function(item){return !visible.has(item[1]);});
+    if(canSpeak(regime,now)){var unspoken=pool.filter(function(item){return !spokenQuotes.has(item[1]);});var fresh=unspoken.filter(function(item){return !visible.has(item[1]);});if(fresh.length)choices=fresh;else if(unspoken.length)choices=unspoken;else voiceStatus.textContent="On · all unique reactions heard";}
+    if(!choices.length)choices=pool.filter(function(item){return !cardsEl.firstChild||cardsEl.firstChild.dataset.quote!==item[1];});
+    var pick = choices[Math.floor(Math.random() * choices.length)];
     var div = document.createElement("div");
     div.className = "card " + (regime === "short" ? "consumer" : "producer");
     div.innerHTML = '<div class="who">' + pick[0] + '</div>' + pick[1];
+    div.dataset.quote=pick[1];
     cardsEl.insertBefore(div, cardsEl.firstChild);
-    while (cardsEl.children.length > 6) cardsEl.removeChild(cardsEl.lastChild);
+    cardsEl.scrollTop=0;
+    speakCard(div,pick[1],regime,now);
+    while (cardsEl.children.length > 6) {var oldest=cardsEl.lastChild;if(oldest.classList.contains("speaking"))oldest=oldest.previousElementSibling;cardsEl.removeChild(oldest);}
   }
   function clearCards() { cardsEl.innerHTML = ""; }
 
@@ -311,7 +340,7 @@
       " vec2 q=uv*3.0;",
       " float f=fbm(q+vec2(t*.5,t*.3))+0.5*fbm(q*2.+vec2(-t,t*.7));",
       " f=mix(0.5,f,0.4+uHeat*0.6);",
-      " vec3 cold=vec3(0.05,0.10,0.28);vec3 cold2=vec3(0.10,0.30,0.55);",
+      " vec3 cold=vec3(0.035,0.12,0.24);vec3 cold2=vec3(0.25,0.77,1.0);",
       " vec3 calm=vec3(0.04,0.10,0.09);vec3 calm2=vec3(0.10,0.34,0.22);",
       " vec3 hot=vec3(0.35,0.06,0.02);vec3 hot2=vec3(0.95,0.45,0.10);",
       " vec3 a,b;",
@@ -340,7 +369,7 @@
     resizeGL();
   }
   function resizeGL() {
-    if (!glOK) return;
+    if (!glOK || !gl) return;
     var cv = document.getElementById("glcanvas");
     cv.width = window.innerWidth; cv.height = window.innerHeight;
     gl.viewport(0, 0, cv.width, cv.height);
@@ -351,7 +380,10 @@
   var heatS = 0, modeS = 0;
 
   // ── Update visuals from price ──
+  var lastPrice = null, lastResult;
   function update() {
+    if(price === lastPrice) return lastResult;
+    lastPrice=price;
     var qs = Qs(price), qd = Qd(price);
     var gap = Math.abs(qd - qs);
     var regime;
@@ -362,15 +394,34 @@
     var y = py(price);
     priceLine.setAttribute("y1", y); priceLine.setAttribute("y2", y);
     handle.setAttribute("cy", y);
+    priceTag.setAttribute("y",y-11.5);priceValue.setAttribute("y",y);priceValue.textContent=price;
+    [[qsProject,qs],[qdProject,qd]].forEach(function(pair){pair[0].setAttribute("x1",px(pair[1]));pair[0].setAttribute("x2",px(pair[1]));pair[0].setAttribute("y1",y);pair[0].style.opacity=regime==="eq"?"0.3":"0.65";});
+    [[qsDot,qs],[qdDot,qd]].forEach(function(pair){pair[0].setAttribute("cx",px(pair[1]));pair[0].setAttribute("cy",y);pair[0].style.visibility=regime==="eq"?"hidden":"visible";});
+    dlab.style.opacity=Math.abs(price-1.5)<1.25?"0.18":"1";slab.style.opacity=Math.abs(price-8.6)<1.25?"0.18":"1";
+    document.body.dataset.regime=regime;
+    var coldStrength=regime==="surp"?gap/10:0;
+    document.body.style.setProperty("--surplus-glow",(.06+.55*coldStrength).toFixed(3));
+    document.body.style.setProperty("--surplus-panel",(.02+.24*coldStrength).toFixed(3));
+    document.body.style.setProperty("--surplus-border",(.18+.57*coldStrength).toFixed(3));
+    document.getElementById("priceSlider").value=price;
+    document.getElementById("priceDisplay").textContent=price;
+    document.getElementById("metricQs").textContent=qs;
+    document.getElementById("metricQd").textContent=qd;
+    document.getElementById("metricGap").textContent=gap;
+    document.getElementById("pressureText").textContent=gap===0?"Balanced":gap<=3?"Mild":gap<=6?"Moderate":"Severe";
+    document.querySelectorAll("#meter i").forEach(function(el,i){el.classList.toggle("on",i<gap);});
+    document.getElementById("signalText").textContent=regime==="eq"?"A calm chord. No excess demand or supply.":regime==="short"?"Higher, sharper pulses as excess demand grows.":"Lower, heavier pulses as excess supply grows.";
+    var w="M1 15",cycles=regime==="eq"?2:Math.round(2+gap/2),amp=regime==="eq"?3:4+gap*.8;
+    for(var k=1;k<=60;k++){var val=15+Math.sin(k/60*cycles*Math.PI*2)*amp;w+=" L"+(k+1)+" "+val.toFixed(1);}document.getElementById("wavePath").setAttribute("d",w);
 
     // gap line drawn at this price between Qs and Qd
     gapLine.setAttribute("x1", px(qs)); gapLine.setAttribute("y1", y);
     gapLine.setAttribute("x2", px(qd)); gapLine.setAttribute("y2", y);
-    gapLine.setAttribute("stroke", regime === "short" ? "#ff5a2c" : regime === "surp" ? "#5b9bdd" : "#9ff0bb");
+    gapLine.setAttribute("stroke", regime === "short" ? "#ff9b72" : regime === "surp" ? "#8ebfff" : "#a5e5bb");
 
     // Repeated D (excess demand) or S (excess supply) letters along the gap
     while (gapLetters.firstChild) gapLetters.removeChild(gapLetters.firstChild);
-    var displayGap = Math.round(gap);
+    var displayGap = gap;
     if (regime !== "eq" && displayGap > 0) {
       var leftX = Math.min(px(qs), px(qd));
       var rightX = Math.max(px(qs), px(qd));
@@ -394,16 +445,18 @@
     var qLabelY = below ? y + 30 : y - 20;
     // Qs hugs the supply curve (open side is below-right of its point)
     var qsX = Math.min(px(qs) + 8, X1 - 4);
+    if(qs>8.5) qsX=px(qs)-8;
     qsLabel.setAttribute("x", qsX);
     qsLabel.setAttribute("y", qLabelY);
-    qsLabel.setAttribute("text-anchor", "start");
-    qsLabel.textContent = "Qs " + Math.round(qs);
+    qsLabel.setAttribute("text-anchor", qs>8.5?"end":"start");
+    qsLabel.textContent = "Qs " + qs;
     // Qd hugs the demand curve (open side is below-left of its point)
     var qdX = Math.max(px(qd) - 8, X0 + 4);
+    if(qd<1.5) qdX=px(qd)+8;
     qdLabel.setAttribute("x", qdX);
     qdLabel.setAttribute("y", qLabelY);
-    qdLabel.setAttribute("text-anchor", "end");
-    qdLabel.textContent = "Qd " + Math.round(qd);
+    qdLabel.setAttribute("text-anchor", qd<1.5?"start":"end");
+    qdLabel.textContent = "Qd " + qd;
 
     var fmtP = function (v) { return (Math.round(v * 2) / 2).toString(); };
     var badge = document.getElementById("stateBadge");
@@ -412,24 +465,24 @@
     if (regime === "eq") {
       badge.className = "state eq"; badge.textContent = "equilibrium";
       roH.textContent = "Market clears at P = " + fmtP(price);
-      roD.textContent = "Qs = Qd = " + Math.round(qs) + " units · no shortage, no surplus";
+      roD.textContent = "Qs = Qd = " + qs + " units · no shortage, no surplus";
     } else if (regime === "short") {
       badge.className = "state short"; badge.textContent = "shortage";
-      roH.textContent = "Shortage of " + Math.round(gap) + " units";
-      roD.textContent = "at P = " + fmtP(price) + " · buyers want " + Math.round(qd) + ", sellers offer " + Math.round(qs);
+      roH.textContent = "Shortage of " + gap + " units";
+      roD.textContent = "at P = " + fmtP(price) + " · buyers want " + qd + ", sellers offer " + qs;
     } else {
       badge.className = "state surp"; badge.textContent = "surplus";
-      roH.textContent = "Surplus of " + Math.round(gap) + " units";
-      roD.textContent = "at P = " + fmtP(price) + " · sellers offer " + Math.round(qs) + ", buyers want " + Math.round(qd);
+      roH.textContent = "Surplus of " + gap + " units";
+      roD.textContent = "at P = " + fmtP(price) + " · sellers offer " + qs + ", buyers want " + qd;
     }
-    return { regime: regime, gap: gap };
+    lastResult={ regime: regime, gap: gap }; return lastResult;
   }
 
   // ── Drag handling ──
   var dragging = false;
-  function clientToPrice(clientY) {
-    var rect = svg.getBoundingClientRect();
-    var svgY = (clientY - rect.top) / rect.height * VH;
+  function clientToPrice(clientX,clientY) {
+    var pt=svg.createSVGPoint(); pt.x=clientX; pt.y=clientY;
+    var svgY=pt.matrixTransform(svg.getScreenCTM().inverse()).y;
     var p = pyToPrice(svgY);
     p = Math.max(0, Math.min(10, p));
     return Math.round(p * 2) / 2;
@@ -438,19 +491,22 @@
   function moveDrag(e) {
     if (!dragging) return;
     var cy = (e.touches ? e.touches[0].clientY : e.clientY);
-    price = clientToPrice(cy);
+    price = clientToPrice(e.clientX,cy);
   }
   function endDrag() { dragging = false; }
   svg.addEventListener("pointerdown", startDrag);
   window.addEventListener("pointermove", moveDrag);
   window.addEventListener("pointerup", endDrag);
+  window.addEventListener("pointercancel",endDrag);
+  document.getElementById("priceSlider").addEventListener("input",function(e){price=Number(e.target.value);update();});
+  document.getElementById("resetBtn").addEventListener("click",function(){price=5;update();});
 
   // ── Main loop ──
   var lastT = performance.now();
   function loop(now) {
     var dt = Math.min(0.05, (now - lastT) / 1000); lastT = now;
     var r = update();
-    var g = Math.min(1, r.gap / 8);
+    var g = Math.min(1, r.gap / (r.regime === "surp" ? 10 : 8));
 
     // target shader heat/mode
     var targetHeat = r.regime === "eq" ? 0.12 : 0.25 + g * 0.75;
@@ -466,7 +522,7 @@
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
 
-    if (started && master) master.gain.rampTo(parseInt(document.getElementById("vol").value) / 100, 0.1);
+
     audioTick(dt, r.regime, r.gap);
     maybeCard(r.regime, r.gap, now);
 
@@ -474,21 +530,39 @@
   }
 
   // ── Start ──
+  function nativeNote(freq,type,duration,level,attack){
+    var t=nativeCtx.currentTime,o=nativeCtx.createOscillator(),g=nativeCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(level,t+attack);g.gain.exponentialRampToValueAtTime(.0001,t+duration);o.connect(g);g.connect(nativeMaster);o.start(t);o.stop(t+duration+.02);
+  }
+  function nativeTick(dt,regime,gap){
+    var g=Math.min(1,gap/8);pulseAcc+=dt;
+    if(regime==="eq"){if(nativeCtx.currentTime-lastPad>3.2||!lastPad){lastPad=nativeCtx.currentTime;[261.6,329.6,392].forEach(function(f){nativeNote(f,"sine",3.6,.085,.6);});}pulseAcc=0;return;}
+    if(pulseAcc>=.6-g*.42){pulseAcc=0;nativeNote(midiToFreq(regime==="short"?64+Math.round(g*14):48-Math.round(g*10)),regime==="short"?"sawtooth":"square",regime==="short"?.15:.35,regime==="short"?.07:.055,.018);}
+  }
+  function setVolume(){var v=Number(document.getElementById("vol").value)/100;if(master)master.gain.rampTo(started?v:0,.1);if(nativeMaster)nativeMaster.gain.setTargetAtTime(started?v:0,nativeCtx.currentTime,.05);}
+  document.getElementById("vol").addEventListener("input",setVolume);
   document.getElementById("startBtn").addEventListener("click", async function () {
-    await Tone.start();
-    initAudio();
-    started = true;
-    document.getElementById("start").style.display = "none";
+    var btn=this;btn.disabled=true;
+    try{
+      if(!audioReady){
+        if(window.Tone){try{await Tone.start();initAudio();}catch(e){master=null;}}
+        if(!master){nativeCtx=new (window.AudioContext||window.webkitAudioContext)();await nativeCtx.resume();nativeMaster=nativeCtx.createGain();nativeMaster.gain.value=0;nativeMaster.connect(nativeCtx.destination);}
+        audioReady=true;
+      }
+      started=!started;lastPad=0;pulseAcc=0;setVolume();
+      if(!started&&padA)try{padA.releaseAll();}catch(e){}
+      btn.setAttribute("aria-pressed",String(started));document.getElementById("soundText").textContent=started?"Mute sound":"Turn on sound";
+      document.getElementById("audioError").hidden=true;
+    }catch(e){var msg=document.getElementById("audioError");msg.textContent="Audio is unavailable in this browser. You can still explore the graph.";msg.hidden=false;}finally{btn.disabled=false;}
   });
 
   // init
-  initGL();
+  try { initGL(); } catch(e) { glOK=false; }
   price = 5;
   update();
   requestAnimationFrame(loop);
 })();
 </script>
 <script>window.goatcounter={path:function(p){return location.host+p}}</script>
-<script data-goatcounter="https://jtreme.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>if(location.protocol==="https:"||location.protocol==="http:"){var analytics=document.createElement("script");analytics.dataset.goatcounter="https://jtreme.goatcounter.com/count";analytics.async=true;analytics.src="https://gc.zgo.at/count.js";document.head.appendChild(analytics);}</script>
 </body>
 </html>
