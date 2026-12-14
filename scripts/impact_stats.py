@@ -17,6 +17,7 @@ import sys
 import time
 import urllib.parse
 import urllib.request
+import http.client
 
 SITE = "https://jtreme.goatcounter.com"
 START = dt.date(2026, 11, 1)          # earliest day to pull
@@ -44,25 +45,41 @@ def api(path, params):
                 continue
             body = e.read().decode("utf-8", "replace")[:500]
             sys.exit(f"GoatCounter said {e.code} for {path}: {body}")
-    raise RuntimeError("GoatCounter kept rate-limiting")
+        except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as e:
+            print(f"retrying after: {e!r}")
+            time.sleep(5 + attempt * 5)
+            continue
+    raise RuntimeError("GoatCounter did not answer after several tries")
 
 
-def fetch_hits(start, end):
-    """Every path with its daily counts between start and end (inclusive)."""
+def fetch_window(start, end):
+    """Every path with daily counts from start through end (inclusive), one page at a time."""
     hits, seen = [], []
     while True:
         params = {"start": start.isoformat() + "T00:00:00Z",
                   "end": (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
-                  "limit": 100, "group": "day"}
+                  "limit": 50, "group": "day"}
         if seen:
             params["exclude_paths"] = seen
         d = api("stats/hits", params)
         batch = d.get("hits") or []
         hits += batch
-        seen += [h["path_id"] for h in batch]
+        seen += [str(h["path_id"]) for h in batch]
         if not d.get("more") or not batch:
             return hits
-        time.sleep(0.3)
+        time.sleep(0.5)
+
+
+def fetch_hits(start, end):
+    """Query a week at a time; one long range is too heavy for GoatCounter."""
+    out, a = [], start
+    while a <= end:
+        b = min(end, a + dt.timedelta(days=6))
+        out += fetch_window(a, b)
+        print(f"fetched {a}..{b}: {len(out)} rows so far")
+        a = b + dt.timedelta(days=1)
+        time.sleep(0.5)
+    return out
 
 
 def card_titles():
@@ -144,25 +161,49 @@ def main():
     index = {d: i for i, d in enumerate(days)}
     pages, clicks, ncards = card_titles()
 
-    series = {}
-    for h in fetch_hits(START, end):
-        c = classify(h, pages, clicks)
-        if not c:
-            continue
-        group, key, label = c
-        sid = f"{group}:{key}"
-        s = series.setdefault(sid, {"group": group, "key": key, "label": label, "daily": [0] * len(days)})
-        for st in h.get("stats") or []:
-            i = index.get(st.get("day"))
-            if i is not None:
-                s["daily"][i] += int(st.get("daily") or 0)
-
     old = {}
     if os.path.exists(OUT):
         try:
             old = json.load(open(OUT, encoding="utf-8"))
         except Exception:
             old = {}
+
+    # Keep what earlier runs saved and refetch only the last four weeks.
+    series = {}
+    fetch_from = START
+    if old.get("days") and old.get("series"):
+        fetch_from = max(START, end - dt.timedelta(days=27))
+        oi = {d: i for i, d in enumerate(old["days"])}
+        for sid, s0 in old["series"].items():
+            s = series.setdefault(sid, {"group": s0["group"], "key": s0["key"], "label": s0["label"], "daily": [0] * len(days)})
+            for d, i in index.items():
+                if d < fetch_from.isoformat() and d in oi:
+                    s["daily"][i] = s0["daily"][oi[d]]
+    fresh = set()
+    for h in fetch_hits(fetch_from, end):
+        c = classify(h, pages, clicks)
+        if not c:
+            continue
+        group, key, label = c
+        sid = f"{group}:{key}"
+        s = series.setdefault(sid, {"group": group, "key": key, "label": label, "daily": [0] * len(days)})
+        s["label"] = label
+        if sid not in fresh:  # clear the refetched days once, then add every path that maps here
+            fresh.add(sid)
+            for d, i in index.items():
+                if d >= fetch_from.isoformat():
+                    s["daily"][i] = 0
+        for st in h.get("stats") or []:
+            i = index.get(st.get("day"))
+            if i is not None:
+                s["daily"][i] += int(st.get("daily") or 0)
+
+    for sid, s in series.items():
+        if sid not in fresh:
+            for d, i in index.items():
+                if d >= fetch_from.isoformat():
+                    s["daily"][i] = 0
+
     listings = [x for x in old.get("listings", []) if x.get("date") != today.isoformat()]
     n = count_listings()
     if n is not None:
