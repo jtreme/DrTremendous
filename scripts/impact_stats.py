@@ -28,14 +28,18 @@ JOBS_URL = "https://jtreme.github.io/abm-news/internships/"
 TABS = {"internships": "Internships", "jobs": "Full-time jobs", "scholarships": "Scholarships & programs", "clubs": "Clubs & teams"}
 
 
-def api(path, params):
+class Dropped(Exception):
+    """GoatCounter closed the connection; the query was too heavy."""
+
+
+def api(path, params, tries=3):
     token = os.environ.get("GOATCOUNTER_TOKEN", "").strip()
     if not token:
         sys.exit("GOATCOUNTER_TOKEN is not set")
     q = urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(f"{SITE}/api/v0/{path}?{q}", headers={
         "Authorization": f"Bearer {token}", "Accept": "application/json"})
-    for attempt in range(5):
+    for attempt in range(tries):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
                 return json.load(r)
@@ -46,32 +50,40 @@ def api(path, params):
             body = e.read().decode("utf-8", "replace")[:500]
             sys.exit(f"GoatCounter said {e.code} for {path}: {body}")
         except (urllib.error.URLError, http.client.HTTPException, TimeoutError, ConnectionError) as e:
-            print(f"retrying after: {e!r}")
-            time.sleep(5 + attempt * 5)
+            print(f"  dropped ({e.__class__.__name__}), waiting and retrying")
+            time.sleep(4 + attempt * 4)
             continue
-    raise RuntimeError("GoatCounter did not answer after several tries")
+    raise Dropped(path)
 
 
 def fetch_window(start, end):
-    """Every path with daily counts from start through end (inclusive), one page at a time."""
+    """Every path with daily counts from start through end (inclusive).
+    If GoatCounter drops a heavy query, split the range in half and try again."""
     hits, seen = [], []
-    while True:
-        params = {"start": start.isoformat() + "T00:00:00Z",
-                  "end": (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
-                  "limit": 50, "group": "day"}
-        if seen:
-            params["exclude_paths"] = seen
-        d = api("stats/hits", params)
-        batch = d.get("hits") or []
-        hits += batch
-        seen += [str(h["path_id"]) for h in batch]
-        if not d.get("more") or not batch:
-            return hits
-        time.sleep(0.5)
+    try:
+        while True:
+            params = {"start": start.isoformat() + "T00:00:00Z",
+                      "end": (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
+                      "limit": 25, "group": "day"}
+            if seen:
+                params["exclude_paths"] = seen
+            d = api("stats/hits", params, tries=2 if start < end else 4)
+            batch = d.get("hits") or []
+            hits += batch
+            seen += [str(h["path_id"]) for h in batch]
+            if not d.get("more") or not batch:
+                return hits
+            time.sleep(0.5)
+    except Dropped:
+        if start >= end:
+            raise RuntimeError(f"GoatCounter would not answer even for one day ({start})")
+        mid = start + dt.timedelta(days=(end - start).days // 2)
+        print(f"  splitting {start}..{end}")
+        return fetch_window(start, mid) + fetch_window(mid + dt.timedelta(days=1), end)
 
 
 def fetch_hits(start, end):
-    """Query a week at a time; one long range is too heavy for GoatCounter."""
+    """Query a week at a time; long ranges are too heavy for GoatCounter."""
     out, a = [], start
     while a <= end:
         b = min(end, a + dt.timedelta(days=6))
