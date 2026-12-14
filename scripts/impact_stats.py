@@ -33,7 +33,7 @@ def api(path, params):
         sys.exit("GOATCOUNTER_TOKEN is not set")
     q = urllib.parse.urlencode(params, doseq=True)
     req = urllib.request.Request(f"{SITE}/api/v0/{path}?{q}", headers={
-        "Authorization": f"Bearer {token}", "Content-Type": "application/json"})
+        "Authorization": f"Bearer {token}", "Accept": "application/json"})
     for attempt in range(5):
         try:
             with urllib.request.urlopen(req, timeout=60) as r:
@@ -42,7 +42,8 @@ def api(path, params):
             if e.code == 429:
                 time.sleep(2 + attempt * 2)
                 continue
-            raise
+            body = e.read().decode("utf-8", "replace")[:500]
+            sys.exit(f"GoatCounter said {e.code} for {path}: {body}")
     raise RuntimeError("GoatCounter kept rate-limiting")
 
 
@@ -50,7 +51,9 @@ def fetch_hits(start, end):
     """Every path with its daily counts between start and end (inclusive)."""
     hits, seen = [], []
     while True:
-        params = {"start": start.isoformat(), "end": end.isoformat(), "limit": 100, "daily": "true"}
+        params = {"start": start.isoformat() + "T00:00:00Z",
+                  "end": (end + dt.timedelta(days=1)).isoformat() + "T00:00:00Z",
+                  "limit": 100, "group": "day"}
         if seen:
             params["exclude_paths"] = seen
         d = api("stats/hits", params)
