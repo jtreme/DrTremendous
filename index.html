@@ -548,6 +548,32 @@
     .footer-col a { display: block; padding: 9px 0; }
   }
 </style>
+<style>
+/* Dec 2026 hierarchy pass: desktop only (featured exhibition from 1200px up). Tighter masthead; Featured work as an exhibition, wider than the library below. */
+@media (min-width: 901px) {
+  .hero { padding: 29px 56px 32px; }
+  .hero-lockup { margin-bottom: 13px; }
+  .hero-intro { padding: 29px 0 6px; }
+  .hero-lede { margin-bottom: 22px; }
+}
+@media (min-width: 1200px) {
+  .tool-group.featured { margin-inline: calc((100% - min(1400px, 100vw - 64px)) / 2); }
+  .tool-group.featured .section-head.sub { padding: 48px 0 34px; }
+  .tool-group.featured .section-head .left { max-width: none; }
+  .tool-group.featured .section-head .eyebrow { font-size: 14px; margin-bottom: 12px; }
+  .tool-group.featured .section-head h2 { font-size: clamp(48px, 4.4vw, 62px); }
+  .tool-group.featured .tools-live { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; }
+  .tool-group.featured .tool { padding: 40px 38px 34px; }
+  .tool-group.featured .tool-preview { margin: -40px -38px 26px; }
+  .tool-group.featured .tool-top { margin-bottom: 20px; }
+  .tool-group.featured .tool-title { font-size: clamp(28px, 2.45vw, 35px); margin-bottom: 16px; }
+  .tool-group.featured .tool-desc { font-size: clamp(16px, 1.25vw, 17.5px); line-height: 1.62; }
+  .tool-group.featured .tool-use { font-size: 15px; }
+  .tool-group.featured .tool-principle { font-size: 13px; }
+  .tool-group.featured .tool-course { font-size: 13px; }
+  .tool-group.featured .tool-launch { font-size: 15px; padding: 11px 16px; }
+}
+</style>
 </head>
 <body>
 
