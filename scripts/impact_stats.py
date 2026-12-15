@@ -164,6 +164,33 @@ def count_listings():
         return None
 
 
+QB_URL = "https://quiz-bowl-trainer-default-rtdb.firebaseio.com/hist.json"
+QB_EARLIER = 1200  # answers logged in the trainer's earlier database, as the trainer's own header counts them
+
+
+def qb_daily(index):
+    """Count Quiz Bowl Trainer answers per day (Eastern time) from the trainer's public practice log.
+    Only daily counts are kept: no names, questions or scores."""
+    from zoneinfo import ZoneInfo
+    et = ZoneInfo("America/New_York")
+    try:
+        with urllib.request.urlopen(QB_URL, timeout=120) as r:
+            hist = json.loads(r.read().decode("utf-8")) or {}
+    except Exception as e:  # keep the run going if the trainer's database is unreachable
+        print("quiz bowl count failed:", e)
+        return None, None
+    daily = [0] * len(index)
+    for rec in hist.values():
+        ts = rec.get("ts") if isinstance(rec, dict) else None
+        if not ts:
+            continue
+        day = dt.datetime.fromtimestamp(ts / 1000, et).date().isoformat()
+        i = index.get(day)
+        if i is not None:
+            daily[i] += 1
+    return daily, len(hist) + QB_EARLIER
+
+
 def main():
     today = dt.date.today()
     end = today - dt.timedelta(days=1)
@@ -211,6 +238,12 @@ def main():
         s["daily"][i] += int(row.get("count") or 0)
         added += int(row.get("count") or 0)
 
+    qb, qb_total = qb_daily(index)
+    if qb is None:
+        qb_total = old.get("qb_total")
+    else:
+        series["qb:answers"] = {"group": "qb", "key": "answers", "label": "Quiz Bowl Trainer", "daily": qb}
+
     listings = [x for x in old.get("listings", []) if x.get("date") != today.isoformat()]
     n = count_listings()
     if n is not None:
@@ -222,6 +255,7 @@ def main():
         "series": series,
         "listings": listings[-104:],
         "tools_on_site": ncards,
+        "qb_total": qb_total,
     }
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
