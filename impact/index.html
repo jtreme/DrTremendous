@@ -32,7 +32,7 @@
 
   .band { background:var(--navy); color:var(--cream); border-radius:4px; padding:30px 30px 26px; position:relative; overflow:hidden; }
   .band::after { content:""; position:absolute; right:-80px; top:-80px; width:320px; height:320px; border-radius:50%; background:radial-gradient(circle, rgba(216,162,73,.18), transparent 70%); pointer-events:none; }
-  .kpis { display:grid; grid-template-columns:repeat(5,1fr); gap:0; position:relative; z-index:1; }
+  .kpis { display:grid; grid-template-columns:repeat(3,1fr); row-gap:30px; gap:0; position:relative; z-index:1; }
   .kpi { padding:4px 22px 0; border-left:1px solid rgba(249,242,226,.14); }
   .kpi:first-child { border-left:0; padding-left:0; }
   .kpi .lbl { font-size:12.5px; font-weight:700; color:#e9cf9d; min-height:34px; }
@@ -128,7 +128,7 @@
   <div id="app"></div>
 
   <footer>
-    <div>Counts come from GoatCounter: no cookies and no personal data. A view is one page load; a click is one tap on a homepage card or an Apply link.<br>Tools hosted on other sites are ranked by homepage clicks, since their own pages aren't counted here.</div>
+    <div>Counts come from GoatCounter: no cookies and no personal data. A view is one page load; a click is one tap on a homepage card or an Apply link.<br>Tools hosted on other sites are ranked by homepage clicks, since their own pages aren't counted here. Quiz Bowl questions answered come from the trainer's own practice log.</div>
     <div>Refreshes every Monday morning.</div>
   </footer>
 </div>
@@ -180,6 +180,7 @@
     var M = {
       tools: {label:'Tool views', d: groupDaily('tool')},
       clicks:{label:'Homepage card clicks', d: groupDaily('click')},
+      qb:    {label:'Quiz Bowl questions answered', d: groupDaily('qb')},
       drop:  {label:'ABM Drop reads', d: groupDaily('drop')},
       apply: {label:'Job board apply clicks', d: groupDaily('jobs-apply')}
     };
@@ -194,7 +195,8 @@
         if (p>0){ var pc=Math.round((cur-p)/p*100); dl = '<span class="'+(pc>=0?'up':'down')+'"><b>'+(pc>=0?'▲ ':'▼ ')+Math.abs(pc)+'%</b></span> vs. prior '+(range==='7'?'week':'30 days'); }
         else if (cur>0) dl = 'New this '+(range==='7'?'week':'period');
       } else dl = 'Since '+dlabel(D.days[0]);
-      k += '<div class="kpi"><div class="lbl mono">'+m.label+'</div><div class="num">'+fmt(cur)+'</div><div class="delta">'+dl+'</div>'+spark(weekly(m.d).map(function(x){return x.v;}))+'</div>';
+      var extra = (key==='qb' && D.qb_total) ? '<div class="delta">'+fmt(D.qb_total)+' since the trainer launched</div>' : '';
+      k += '<div class="kpi"><div class="lbl mono">'+m.label+'</div><div class="num">'+fmt(cur)+'</div><div class="delta">'+dl+'</div>'+extra+spark(weekly(m.d).map(function(x){return x.v;}))+'</div>';
     });
     k += '<div class="kpi"><div class="lbl mono">Open listings on the job board</div><div class="num">'+(lastL==null?'–':fmt(lastL))+'</div><div class="delta">'+
          (prevL!=null ? ((lastL-prevL>=0?'+':'')+(lastL-prevL)+' since last Monday') : 'Counted each Monday')+'</div>'+spark(L.map(function(x){return x.count;}))+'</div>';
