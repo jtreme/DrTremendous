@@ -1,0 +1,925 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Merger Desk | Dr. Tremendous</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500&family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FBF7EE;
+  --cream-deep:#F2EAD8;
+  --paper:#FFFDF7;
+  --navy:#16283F;
+  --navy-soft:#2B4463;
+  --navy-line:#D8CFBC;
+  --gold:#C29A26;
+  --gold-deep:#A07E14;
+  --gold-pale:#F4E6BC;
+  --rust:#A3402E;
+  --rust-pale:#F6E3DD;
+  --moss:#3E6B4F;
+  --moss-pale:#E2EDE4;
+  --ink-soft:#4A5468;
+  --radius:14px;
+  --shadow:0 2px 6px rgba(22,40,63,.07),0 10px 28px rgba(22,40,63,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto} *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}}
+body{
+  background:var(--cream);
+  color:var(--navy);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:16px;line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px 80px}
+
+/* ---------- header ---------- */
+header{padding:38px 0 10px;border-bottom:3px double var(--navy);margin-bottom:8px}
+.brandline{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-family:'Fraunces',serif;font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase}
+.brand .rex{color:var(--gold-deep)}
+.tagline{font-family:'Fraunces',serif;font-style:italic;font-size:.9rem;color:var(--ink-soft)}
+h1{font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.4rem,5.5vw,3.6rem);line-height:1.05;margin:18px 0 10px}
+.deck{max-width:640px;color:var(--ink-soft);font-size:1.02rem;margin-bottom:26px}
+.deck strong{color:var(--navy)}
+
+/* ---------- shared ---------- */
+.eyebrow{font-family:'Fraunces',serif;font-weight:700;font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:6px}
+.card{background:var(--paper);border:1px solid var(--navy-line);border-radius:var(--radius);box-shadow:var(--shadow);padding:26px 26px 28px;margin:26px 0}
+.card h2{font-family:'Playfair Display',serif;font-weight:700;font-size:1.55rem;margin-bottom:4px}
+.card .sub{color:var(--ink-soft);font-size:.95rem;max-width:620px;margin-bottom:18px}
+button{font-family:'Inter',sans-serif;font-weight:600;font-size:.92rem;border-radius:999px;cursor:pointer;border:2px solid var(--navy);background:var(--navy);color:var(--cream);padding:10px 22px;transition:transform .12s ease,background .12s ease}
+button:hover{background:var(--navy-soft)}
+button:active{transform:scale(.97)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button.ghost{background:transparent;color:var(--navy)}
+button.ghost:hover{background:var(--cream-deep)}
+button:disabled{opacity:.35;cursor:not-allowed}
+.small{font-size:.82rem;color:var(--ink-soft)}
+
+/* ---------- step 1: sliders + gauge ---------- */
+.marketgrid{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+@media(max-width:820px){.marketgrid{grid-template-columns:1fr}}
+.firmrow{display:grid;grid-template-columns:110px 1fr 58px;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--navy-line)}
+.firmrow:last-of-type{border-bottom:none}
+.firmname{font-weight:600;font-size:.92rem;display:flex;align-items:center;gap:8px}
+.dot{width:12px;height:12px;border-radius:3px;flex:none}
+input[type=range]{width:100%;accent-color:var(--gold-deep);height:22px}
+.shareval{font-family:'Fraunces',serif;font-weight:700;text-align:right;font-variant-numeric:tabular-nums}
+.fringerow{display:flex;justify-content:space-between;padding:10px 2px 0;color:var(--ink-soft);font-size:.88rem}
+.fringerow b{font-family:'Fraunces',serif}
+
+.readout{display:flex;gap:26px;align-items:flex-end;margin-top:6px;flex-wrap:wrap}
+.stat .label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+.stat .num{font-family:'Fraunces',serif;font-weight:700;font-size:2.6rem;line-height:1;font-variant-numeric:tabular-nums}
+.stat .num small{font-size:1.1rem;color:var(--ink-soft)}
+.zonebadge{font-family:'Fraunces',serif;font-weight:700;font-size:.85rem;padding:5px 14px;border-radius:999px;border:1.5px solid}
+.zone-un{color:var(--moss);border-color:var(--moss);background:var(--moss-pale)}
+.zone-mod{color:var(--gold-deep);border-color:var(--gold-deep);background:var(--gold-pale)}
+.zone-high{color:var(--rust);border-color:var(--rust);background:var(--rust-pale)}
+
+.gauge{margin-top:18px}
+.gaugebar{position:relative;height:30px;border-radius:8px;overflow:hidden;border:1.5px solid var(--navy);display:flex}
+.gz{height:100%}
+.gz1{background:var(--moss-pale);width:25%}
+.gz2{background:var(--gold-pale);width:20%}
+.gz3{background:var(--rust-pale);width:55%}
+.needle{position:absolute;top:-4px;bottom:-4px;width:4px;background:var(--navy);border-radius:2px;transition:left .25s ease}
+.needle::after{content:"";position:absolute;top:-7px;left:50%;transform:translateX(-50%);border:7px solid transparent;border-top-color:var(--navy)}
+.gaugelabels{display:flex;font-size:.72rem;color:var(--ink-soft);margin-top:5px}
+.gaugelabels span{position:relative}
+.gl1{width:25%}.gl2{width:20%}.gl3{flex:1;text-align:left}
+.gaugelabels b{color:var(--navy)}
+
+/* ---------- squares viz ---------- */
+.sqwrap{margin-top:6px}
+.sqcanvas{width:100%;height:auto;display:block}
+.sqcaption{font-size:.85rem;color:var(--ink-soft);margin-top:8px}
+.hhieq{font-family:'Fraunces',serif;font-size:1.05rem;margin-top:12px;background:var(--cream-deep);border-radius:10px;padding:12px 16px;overflow-x:auto;white-space:nowrap}
+
+/* ---------- merger desk ---------- */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 18px}
+.chip{border:2px solid var(--navy);background:var(--paper);color:var(--navy);border-radius:999px;padding:8px 18px;font-weight:600;font-size:.9rem;display:flex;align-items:center;gap:8px}
+.chip .dot{width:10px;height:10px}
+.chip[aria-pressed=true]{background:var(--navy);color:var(--cream)}
+.chip:hover{background:var(--cream-deep)}
+.chip[aria-pressed=true]:hover{background:var(--navy-soft)}
+.mergestage{border:1.5px dashed var(--navy-line);border-radius:var(--radius);padding:20px;margin-top:6px;background:var(--cream)}
+.mergestage.empty{color:var(--ink-soft);font-size:.92rem;text-align:center;padding:26px}
+.predictrow{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+.predictq{font-family:'Playfair Display',serif;font-weight:700;font-size:1.15rem}
+.verdict{border-radius:var(--radius);padding:18px 20px;margin-top:16px;border:2px solid}
+.verdict.flag{background:var(--rust-pale);border-color:var(--rust)}
+.verdict.clear{background:var(--moss-pale);border-color:var(--moss)}
+.verdict h3{font-family:'Playfair Display',serif;font-size:1.3rem;margin-bottom:6px}
+.verdict.flag h3{color:var(--rust)}
+.verdict.clear h3{color:var(--moss)}
+.mathrow{display:flex;gap:22px;flex-wrap:wrap;margin-top:10px;font-variant-numeric:tabular-nums}
+.mathrow .stat .num{font-size:1.9rem}
+.predright{font-weight:700}
+.predright.yes{color:var(--moss)}
+.predright.no{color:var(--rust)}
+
+/* gnomon */
+.gnomonwrap{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:26px;align-items:center;margin-top:18px}
+@media(max-width:700px){.gnomonwrap{grid-template-columns:1fr}}
+.gnomonnote{font-size:.95rem}
+.gnomonnote .big{font-family:'Fraunces',serif;font-size:1.15rem;background:var(--gold-pale);border-radius:10px;padding:10px 14px;display:inline-block;margin-top:8px}
+.legendrow{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:.83rem}
+.legendrow span{display:flex;align-items:center;gap:6px}
+.sw{width:13px;height:13px;border-radius:3px;border:1px solid rgba(22,40,63,.35)}
+
+/* ---------- quiz ---------- */
+.q{border-top:1px dashed var(--navy-line);padding:18px 0 6px;margin-top:14px}
+.q:first-of-type{border-top:none;margin-top:0}
+.qtext{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{text-align:left;border:1.5px solid var(--navy-line);background:var(--paper);color:var(--navy);border-radius:10px;padding:10px 14px;font-weight:500;font-size:.92rem}
+.opt:hover{background:var(--cream-deep)}
+.opt.correct{border-color:var(--moss);background:var(--moss-pale);font-weight:600}
+.opt.wrong{border-color:var(--rust);background:var(--rust-pale)}
+.fb{font-size:.9rem;margin-top:10px;padding:10px 14px;border-radius:10px;display:none}
+.fb.show{display:block}
+.fb.good{background:var(--moss-pale);color:var(--moss)}
+.fb.bad{background:var(--rust-pale);color:var(--rust)}
+
+/* ---------- hover hints on stats ---------- */
+.hint{position:relative;display:inline-flex;align-items:center;gap:6px;cursor:help;border-bottom:2px dotted var(--gold-deep)}
+.hint .tip{position:absolute;bottom:calc(100% + 10px);left:0;z-index:30;min-width:250px;max-width:320px;background:var(--navy);color:var(--cream);border-radius:10px;padding:12px 14px;font-size:.83rem;line-height:1.5;font-family:'Inter',sans-serif;letter-spacing:0;text-transform:none;font-weight:500;box-shadow:0 8px 24px rgba(22,40,63,.28);opacity:0;visibility:hidden;transform:translateY(4px);transition:opacity .15s ease,transform .15s ease}
+.hint .tip b{font-family:'Fraunces',serif;color:var(--gold-pale)}
+.hint .tip::after{content:"";position:absolute;top:100%;left:22px;border:7px solid transparent;border-top-color:var(--navy)}
+.hint:hover .tip,.hint:focus-visible .tip,.hint:focus-within .tip{opacity:1;visibility:visible;transform:translateY(0)}
+@media (max-width:480px){.hint .tip{min-width:0;width:200px;overflow-wrap:anywhere}.hhieq{white-space:normal}}
+
+/* ---------- rule plaque ---------- */
+.plaque{background:var(--navy);color:var(--cream);border-radius:var(--radius);padding:22px 24px;margin:18px 0 6px;position:relative;overflow:hidden}
+.plaque::before{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:var(--gold)}
+.plaque .peyebrow{font-family:'Fraunces',serif;font-weight:700;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-pale);margin-bottom:8px}
+.plaque .prule{font-family:'Playfair Display',serif;font-weight:700;font-size:1.25rem;line-height:1.35;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px}
+.plaque .prule .cond{background:rgba(194,154,38,.22);border:1px solid var(--gold);border-radius:8px;padding:5px 12px;white-space:nowrap;font-variant-numeric:tabular-nums;flex:none}
+.plaque .prule .and{font-family:'Fraunces',serif;font-style:italic;color:var(--gold-pale);padding:0 6px;font-size:1.05rem}
+.plaque .pnote{font-size:.82rem;color:#C8D2E0;margin-top:10px}
+
+/* ---------- why square ---------- */
+.whysq{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--navy-line)}
+@media(max-width:700px){.whysq{grid-template-columns:1fr}}
+.whysq h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:8px}
+.whysq p{font-size:.93rem;color:var(--ink-soft)}
+.whysq p b{color:var(--navy)}
+.whysq .kicker{font-family:'Fraunces',serif;background:var(--gold-pale);border-radius:10px;padding:10px 14px;margin-top:10px;font-size:.95rem;color:var(--navy);display:inline-block}
+
+/* ---------- field guide ---------- */
+.spectrum{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0;border-radius:var(--radius);overflow:hidden;border:1.5px solid var(--navy);margin-top:18px}
+@media(max-width:820px){.spectrum{grid-template-columns:1fr}}
+.speccol{padding:18px 18px 22px}
+.speccol.high{background:var(--rust-pale)}
+.speccol.mid{background:var(--gold-pale)}
+.speccol.low{background:var(--moss-pale)}
+.speccol h3{font-family:'Fraunces',serif;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;margin-bottom:3px}
+.speccol.high h3{color:var(--rust)}
+.speccol.mid h3{color:var(--gold-deep)}
+.speccol.low h3{color:var(--moss)}
+.speccol .range{font-size:.78rem;color:var(--ink-soft);margin-bottom:14px}
+.indcard{background:var(--paper);border:1px solid rgba(22,40,63,.14);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.indcard .iname{font-weight:600;font-size:.92rem}
+.indcard .inum{font-family:'Fraunces',serif;font-weight:700;font-size:1.35rem;font-variant-numeric:tabular-nums}
+.indcard .inum small{font-size:.78rem;font-weight:500;color:var(--ink-soft);font-family:'Inter',sans-serif}
+.indcard .inote{font-size:.8rem;color:var(--ink-soft);margin-top:2px}
+.squeeze{margin-top:20px;background:var(--cream-deep);border-radius:var(--radius);padding:18px 22px;font-size:.95rem}
+.squeeze b{font-family:'Playfair Display',serif;font-size:1.05rem}
+
+/* ---------- statute timeline ---------- */
+.lawline{position:relative;margin-top:20px;padding-left:26px}
+.lawline::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:3px;background:var(--gold);border-radius:2px}
+.lawcard{position:relative;background:var(--paper);border:1px solid var(--navy-line);border-radius:12px;padding:16px 18px;margin-bottom:14px}
+.lawcard::before{content:"";position:absolute;left:-25px;top:22px;width:13px;height:13px;border-radius:50%;background:var(--navy);border:3px solid var(--gold)}
+.lawyear{font-family:'Fraunces',serif;font-weight:700;font-size:.85rem;color:var(--gold-deep);letter-spacing:.1em}
+.lawname{font-family:'Playfair Display',serif;font-weight:700;font-size:1.2rem;margin:2px 0 4px}
+.lawwhat{font-size:.92rem;color:var(--ink-soft)}
+.lawwhat b{color:var(--navy)}
+.enforcer{display:inline-block;font-family:'Fraunces',serif;font-weight:700;font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;background:var(--navy);color:var(--gold-pale);border-radius:999px;padding:3px 12px;margin-top:9px}
+.whostrip{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin-top:24px}
+@media(max-width:760px){.whostrip{grid-template-columns:1fr}}
+.whocard{background:var(--cream-deep);border-radius:12px;padding:14px 16px}
+.whocard h4{font-family:'Fraunces',serif;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:5px}
+.whocard p{font-size:.86rem;color:var(--ink-soft)}
+.whocard p b{color:var(--navy)}
+
+/* ---------- sources ---------- */
+.sources{margin-top:22px;border-top:1px dashed var(--navy-line);padding-top:14px}
+.sources h4{font-family:'Fraunces',serif;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-deep);margin-bottom:8px}
+.sources ul{list-style:none}
+.sources li{font-size:.82rem;color:var(--ink-soft);padding:3px 0}
+.sources a{color:var(--navy);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:3px}
+.sources a:hover{color:var(--gold-deep)}
+
+.tblcap{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;margin-top:18px}
+.lawtbl{margin-top:10px}
+
+/* ---------- concentration trend chart ---------- */
+.trend{margin:6px 0 26px}
+.trendtitle{font-family:'Playfair Display',serif;font-weight:700;font-size:1.1rem;margin-bottom:2px}
+.trendsvg{width:100%;height:auto;display:block;margin-top:6px}
+.trendsrc{font-size:.78rem;color:var(--ink-soft);margin-top:4px}
+
+.whynote{margin-top:12px;border:1px solid var(--navy-line);border-radius:10px;background:var(--cream-deep)}
+.whynote summary{cursor:pointer;font-weight:600;font-size:.92rem;padding:11px 16px;list-style:none;display:flex;align-items:center;gap:8px}
+.whynote summary::before{content:"+";font-family:'Fraunces',serif;font-weight:700;color:var(--gold-deep);font-size:1.1rem;line-height:1}
+.whynote[open] summary::before{content:"\2013"}
+.whynote summary::-webkit-details-marker{display:none}
+.whynote summary:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:10px}
+.whynote p{font-size:.9rem;color:var(--ink-soft);padding:0 16px 12px;max-width:660px}
+.whynote p b{color:var(--navy)}
+
+/* ---------- statute table (Tufte) ---------- */
+.lawtbl{width:100%;border-collapse:collapse;margin-top:18px;border-top:3px double var(--navy);border-bottom:1.5px solid var(--navy)}
+.lawtbl th{font-family:'Fraunces',serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:10px 14px 8px 0;border-bottom:1px solid var(--navy);font-weight:700}
+.lawtbl td{padding:12px 14px 12px 0;border-bottom:1px solid var(--navy-line);vertical-align:top;font-size:.9rem}
+.lawtbl tr:last-child td{border-bottom:none}
+.lawtbl .yr{font-family:'Fraunces',serif;font-weight:700;color:var(--gold-deep);white-space:nowrap}
+.lawtbl .nm{font-weight:600;white-space:nowrap}
+.lawtbl .what{color:var(--ink-soft);max-width:420px}
+.lawtbl .what b{color:var(--navy)}
+.lawtbl .job{font-family:'Fraunces',serif;font-weight:700;white-space:nowrap}
+.lawtbl .job.conduct{color:var(--navy)}
+.lawtbl .job.structure{color:var(--gold-deep)}
+.lawtbl .enf{white-space:nowrap;color:var(--ink-soft)}
+.tblnote{font-size:.82rem;color:var(--ink-soft);margin-top:10px;max-width:640px}
+@media(max-width:760px){
+  .lawtbl thead{display:none}
+  .lawtbl,.lawtbl tbody,.lawtbl tr,.lawtbl td{display:block;width:100%}
+  .lawtbl td{padding:4px 0;border-bottom:none}
+  .lawtbl tr{border-bottom:1px solid var(--navy-line);padding:12px 0}
+  .lawtbl .what{max-width:none}
+}
+
+/* ---------- seed exercise ---------- */
+.seedtbl{width:100%;border-collapse:collapse;margin-top:14px;border-top:3px double var(--navy);border-bottom:1.5px solid var(--navy);max-width:560px}
+.seedtbl th{font-family:'Fraunces',serif;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);text-align:left;padding:9px 12px 7px 0;border-bottom:1px solid var(--navy);font-weight:700}
+.seedtbl th:last-child,.seedtbl td:last-child{text-align:right}
+.seedtbl td{padding:8px 12px 8px 0;border-bottom:1px solid var(--navy-line);font-size:.92rem}
+.seedtbl tr:last-child td{border-bottom:none}
+.seedtbl .num{font-family:'Fraunces',serif;font-weight:700;font-variant-numeric:tabular-nums}
+.seedtbl .fr td{color:var(--ink-soft);font-size:.85rem}
+.calcrow{display:flex;gap:22px;flex-wrap:wrap;margin-top:20px;align-items:flex-end}
+.calcfield label{display:block;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:5px;font-weight:600}
+.calcfield input{font-family:'Fraunces',serif;font-weight:700;font-size:1.3rem;width:130px;padding:8px 12px;border:2px solid var(--navy);border-radius:10px;background:var(--paper);color:var(--navy)}
+.calcfield input.good{border-color:var(--moss);background:var(--moss-pale)}
+.calcfield input.bad{border-color:var(--rust);background:var(--rust-pale)}
+.calcfb{margin-top:14px}
+.worked{margin-top:14px;background:var(--cream-deep);border-radius:10px;padding:14px 16px;font-family:'Fraunces',serif;font-size:.98rem;display:none;overflow-x:auto}
+.worked.show{display:block}
+.wave{margin-top:24px;display:none}
+.wave.show{display:block}
+.wavecard{border-left:4px solid var(--gold);background:var(--paper);border-radius:0 12px 12px 0;padding:14px 18px;margin-bottom:12px;border-top:1px solid var(--navy-line);border-right:1px solid var(--navy-line);border-bottom:1px solid var(--navy-line)}
+.wavecard h4{font-family:'Playfair Display',serif;font-size:1.1rem;margin-bottom:4px}
+.wavecard p{font-size:.9rem;color:var(--ink-soft)}
+.wavecard p b{color:var(--navy)}
+.wavecard .dhhi{font-family:'Fraunces',serif;font-weight:700;color:var(--gold-deep)}
+
+footer{margin-top:60px;border-top:3px double var(--navy);padding-top:18px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:.82rem;color:var(--ink-soft)}
+footer .brand{font-size:.82rem}
+.footnote{max-width:560px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brandline">
+    <div class="brand">Dr<span class="rex">.</span>Tremendous <span class="rex">&#129430;</span></div>
+    <div class="tagline">Solutions, made visible.</div>
+  </div>
+  <div class="eyebrow" style="margin-top:26px">ARE 201 &middot; Imperfect Competition &middot; Market Concentration</div>
+  <h1>The Merger Desk</h1>
+  <p class="deck">You are an analyst at the Department of Justice. Four packers slaughter roughly <strong>85% of America's fed cattle</strong>. Your job: measure how concentrated this market is, and decide which mergers get flagged. Your instrument is the <strong>Herfindahl&ndash;Hirschman Index</strong>.</p>
+</header>
+
+<!-- STEP 1 -->
+<section class="card" aria-labelledby="s1h">
+  <div class="eyebrow">Step 1 &middot; Measure the market</div>
+  <h2 id="s1h">Build the beef packing market</h2>
+  <p class="sub">HHI = the sum of every firm's <em>squared</em> market share. Drag the sliders and watch the index move. The starting shares approximate the real fed cattle slaughter market.</p>
+
+  <div class="marketgrid">
+    <div>
+      <div id="firmrows"></div>
+      <div class="fringerow"><span>Fringe (hundreds of small packers)</span><b id="fringeval">15%</b></div>
+      <p class="small" style="margin-top:10px">We model the fringe as 100 equal small packers, so its HHI contribution is <span style="font-family:'Fraunces',serif">fringe&sup2; &divide; 100</span>: about 2 points at the starting shares, counted in the total above. Concentration lives at the top.</p>
+      <div style="margin-top:14px"><button class="ghost" id="resetShares">Reset to real-world shares</button></div>
+    </div>
+    <div>
+      <div class="readout">
+        <div class="stat">
+          <div class="label"><span class="hint" tabindex="0">HHI<span class="tip" id="hhiTip"></span></span></div>
+          <div class="num" id="hhiNum">0</div>
+        </div>
+        <div class="stat">
+          <div class="label"><span class="hint" tabindex="0">CR4<span class="tip" id="cr4Tip"></span></span></div>
+          <div class="num" id="cr4Num">0<small>%</small></div>
+        </div>
+        <div class="zonebadge zone-un" id="zoneBadge">Unconcentrated</div>
+      </div>
+      <p class="small" style="margin-top:6px">Hover either measure to see the live calculation.</p>
+      <div class="gauge">
+        <div class="gaugebar" aria-hidden="true">
+          <div class="gz gz1"></div><div class="gz gz2"></div><div class="gz gz3"></div>
+          <div class="needle" id="needle" style="left:0%"></div>
+        </div>
+        <div class="gaugelabels">
+          <span class="gl1">0 &ndash; <b>1,000</b><br>unconcentrated</span>
+          <span class="gl2"><b>1,800</b><br>moderate</span>
+          <span class="gl3">highly concentrated &rarr; 4,000+</span>
+        </div>
+        <p class="small" style="margin-top:8px">Zones follow the 2023 DOJ/FTC Merger Guidelines. A pure monopoly scores 100&sup2; = 10,000.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 2 -->
+<section class="card" aria-labelledby="s2h">
+  <div class="eyebrow">Step 2 &middot; See the squares</div>
+  <h2 id="s2h">Why squaring changes everything</h2>
+  <p class="sub">Each firm below is drawn as a literal square: its side is the firm's market share, so its <em>area</em> is that share squared. HHI is the total area on the board. Big firms do not just count more. They count <em>quadratically</em> more.</p>
+  <div class="sqwrap">
+    <svg id="sqviz" class="sqcanvas" viewBox="0 0 1000 260" role="img" aria-label="Each firm drawn as a square with side equal to its market share"></svg>
+    <div class="hhieq" id="hhiEq"></div>
+    <p class="sqcaption">Try it: set one firm to 50 and the rest low. One 50-share square (area 2,500) outweighs four 20-share squares combined (area 1,600).</p>
+    <div class="whysq">
+      <div>
+        <h3>So why square the shares at all?</h3>
+        <p>Because <b>counting firms is not enough</b>. A market with ten firms where one holds 91% and nine hold 1% each is nearly a monopoly, but a headcount, or even CR4, can miss how lopsided it is. Squaring makes the index respond to <b>dominance</b>, not just to how many names are on the list. Adding up plain shares tells you nothing: they always sum to 100.</p>
+      </div>
+      <div>
+        <h3>The economic logic</h3>
+        <p>Market power grows <b>faster than size</b>. A firm with 40% of the market is not twice as powerful as one with 20%; it faces fewer rivals, sets prices with more slack, and is harder to discipline. Squaring builds that acceleration into the measure.</p>
+        <div class="kicker">Double a firm's share &rarr; 4&times; its weight in HHI.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 3 -->
+<section class="card" aria-labelledby="s3h">
+  <div class="eyebrow">Step 3 &middot; Review a merger</div>
+  <h2 id="s3h">The merger desk</h2>
+  <p class="sub">Select two firms proposing to merge. Predict the verdict before you reveal it. Every case on this desk is judged against one rule:</p>
+
+  <div class="plaque">
+    <div class="peyebrow">2023 DOJ/FTC Merger Guidelines &middot; The structural presumption</div>
+    <div class="prule"><span>A merger is presumed anticompetitive when</span> <span class="cond">post-merger HHI &gt; 1,800</span> <span class="and">and</span> <span class="cond">&Delta;HHI &gt; 100</span></div>
+    <div class="pnote">Both conditions must hold. Miss either one and the merger clears this screen, though regulators can still investigate on other grounds.</div>
+  </div>
+
+  <div class="chips" id="chips" role="group" aria-label="Select two firms to merge"></div>
+
+  <div class="mergestage empty" id="stage">Select two firms above to open a merger review.</div>
+
+  <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+    <button class="ghost" id="undoMerge" disabled>Undo last merger</button>
+    <button class="ghost" id="resetAll">Start over</button>
+  </div>
+</section>
+
+<!-- STEP 4 -->
+<section class="card" aria-labelledby="s6h">
+  <div class="eyebrow">Step 4 &middot; Know the statutes</div>
+  <h2 id="s6h">The laws behind the desk</h2>
+  <p class="sub">The verdicts you just issued did not come from nowhere. Five statutes, spanning nearly a century, give concentration measures their legal teeth. These are the famous ones.</p>
+
+  <div class="tblcap">Conduct laws came first; structure laws made mergers reviewable before they close</div>
+  <table class="lawtbl">
+    <thead>
+      <tr><th>Year</th><th>Statute</th><th>What it does</th><th>Polices</th><th>Enforcer</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="yr">1890</td>
+        <td class="nm">Sherman Act</td>
+        <td class="what">Outlaws <b>collusion</b> (price fixing, bid rigging, market division) and <b>monopolization</b>. Criminal penalties: the Unit 9 broiler price-fixing indictments were Sherman Section 1 cases.</td>
+        <td class="job conduct">Conduct</td>
+        <td class="enf">DOJ</td>
+      </tr>
+      <tr>
+        <td class="yr">1914</td>
+        <td class="nm">Clayton Act</td>
+        <td class="what">Section 7 blocks acquisitions whose effect <b>"may be substantially to lessen competition."</b> Every HHI verdict on this desk is a Clayton Section 7 judgment.</td>
+        <td class="job structure">Structure</td>
+        <td class="enf">DOJ &amp; FTC</td>
+      </tr>
+      <tr>
+        <td class="yr">1914</td>
+        <td class="nm">FTC Act</td>
+        <td class="what">Creates the <b>FTC</b> and bans unfair methods of competition, adding a second enforcement agency alongside the DOJ.</td>
+        <td class="job conduct">Conduct</td>
+        <td class="enf">FTC</td>
+      </tr>
+      <tr>
+        <td class="yr">1921</td>
+        <td class="nm">Packers &amp; Stockyards Act</td>
+        <td class="what">Agriculture's own statute, born from the FTC's Big Five packer investigation. Bans unfair, deceptive, and discriminatory practices in livestock and poultry markets.</td>
+        <td class="job conduct">Conduct</td>
+        <td class="enf">USDA</td>
+      </tr>
+      <tr>
+        <td class="yr">1976</td>
+        <td class="nm">Hart-Scott-Rodino Act</td>
+        <td class="what">Large mergers must be <b>reported to DOJ and FTC before closing</b> and wait for review. Easier to stop a merger than to unscramble one.</td>
+        <td class="job structure">Structure</td>
+        <td class="enf">DOJ &amp; FTC</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="tblnote">Division of labor: the DOJ is the only agency with criminal antitrust authority; the DOJ and FTC split merger review by industry; USDA polices day-to-day conduct in livestock and poultry markets but cannot block a merger. Structure stays with DOJ and FTC.</p>
+</section>
+
+<!-- STEP 5 -->
+<section class="card" aria-labelledby="s5h">
+  <div class="eyebrow">Step 5 &middot; Beyond beef</div>
+  <h2 id="s5h">A field guide to concentration in agriculture</h2>
+  <p class="sub">Beef packing is not an outlier. Approximate four-firm concentration ratios across food and agriculture, from most to least concentrated. Notice where farmers themselves sit.</p>
+
+  <div class="trend">
+    <div class="trendtitle">Beef packing concentrated fastest: CR4 rose from 36 to 81 in fifteen years</div>
+    <svg class="trendsvg" viewBox="0 0 760 330" role="img" aria-label="Four-firm concentration ratios over time for beef packing, hog slaughter, and broiler processing">
+  <line x1="46" y1="296.0" x2="642" y2="296.0" stroke="#E8E0CE" stroke-width="1"/><text x="38" y="300.0" text-anchor="end" font-family="Inter" font-size="11.5" fill="#4A5468">0</text><line x1="46" y1="228.5" x2="642" y2="228.5" stroke="#E8E0CE" stroke-width="1"/><text x="38" y="232.5" text-anchor="end" font-family="Inter" font-size="11.5" fill="#4A5468">25</text><line x1="46" y1="161.0" x2="642" y2="161.0" stroke="#E8E0CE" stroke-width="1"/><text x="38" y="165.0" text-anchor="end" font-family="Inter" font-size="11.5" fill="#4A5468">50</text><line x1="46" y1="93.5" x2="642" y2="93.5" stroke="#E8E0CE" stroke-width="1"/><text x="38" y="97.5" text-anchor="end" font-family="Inter" font-size="11.5" fill="#4A5468">75</text><line x1="46" y1="26.0" x2="642" y2="26.0" stroke="#E8E0CE" stroke-width="1"/><text x="38" y="30.0" text-anchor="end" font-family="Inter" font-size="11.5" fill="#4A5468">100</text><text x="105.6" y="320" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#4A5468">1980</text><text x="224.8" y="320" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#4A5468">1990</text><text x="344.0" y="320" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#4A5468">2000</text><text x="463.2" y="320" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#4A5468">2010</text><text x="582.4" y="320" text-anchor="middle" font-family="Inter" font-size="11.5" fill="#4A5468">2020</text>
+  <line x1="46" y1="296.0" x2="642" y2="296.0" stroke="#16283F" stroke-width="1.5"/>
+  <path d="M105.6,198.8 L165.2,161.0 L224.8,101.6 L284.4,77.3 L570.5,66.5" fill="none" stroke="#16283F" stroke-width="2.6"/>
+  <path d="M105.6,204.2 L224.8,188.0 L344.0,144.8 L570.5,115.1" fill="none" stroke="#A07E14" stroke-width="2.2"/>
+  <path d="M69.8,236.6 L582.4,152.9" fill="none" stroke="#3E6B4F" stroke-width="2.2" stroke-dasharray="1,0"/>
+  <circle cx="105.6" cy="198.8" r="3.4" fill="#16283F"/><circle cx="165.2" cy="161.0" r="3.4" fill="#16283F"/><circle cx="224.8" cy="101.6" r="3.4" fill="#16283F"/><circle cx="284.4" cy="77.3" r="3.4" fill="#16283F"/><circle cx="570.5" cy="66.5" r="3.4" fill="#16283F"/><circle cx="105.6" cy="204.2" r="3.4" fill="#A07E14"/><circle cx="224.8" cy="188.0" r="3.4" fill="#A07E14"/><circle cx="344.0" cy="144.8" r="3.4" fill="#A07E14"/><circle cx="570.5" cy="115.1" r="3.4" fill="#A07E14"/><circle cx="69.8" cy="236.6" r="3.4" fill="#3E6B4F"/><circle cx="582.4" cy="152.9" r="3.4" fill="#3E6B4F"/>
+  <text x="580.5" y="70.5" font-family="Inter" font-weight="600" font-size="12.5" fill="#16283F">Beef 85</text>
+  <text x="580.5" y="119.1" font-family="Inter" font-weight="600" font-size="12.5" fill="#A07E14">Hogs 67</text>
+  <text x="592.4" y="156.9" font-family="Inter" font-weight="600" font-size="12.5" fill="#3E6B4F">Broilers 53</text>
+  <text x="99.6" y="212.8" text-anchor="start" font-family="Fraunces" font-size="11.5" fill="#16283F">36</text>
+  <text x="284.4" y="68.3" text-anchor="middle" font-family="Fraunces" font-size="11.5" fill="#16283F">81</text>
+  <text x="189.0" y="44.9" text-anchor="middle" font-family="Inter" font-style="italic" font-size="12" fill="#4A5468">Beef CR4 more than doubled, 1980&#8211;95</text>
+  <line x1="189.0" y1="53.0" x2="201.0" y2="123.2" stroke="#4A5468" stroke-width="1"/>
+</svg>
+    <p class="trendsrc">Four-firm concentration ratio, percent of national slaughter or purchases. Beef is steer and heifer slaughter. Sources: USDA ERS, <em>Concentration in U.S. Meatpacking</em> (Amber Waves, 2024) and TB-1874; USDA Packers &amp; Stockyards data via Federal Register (2022) for broilers.</p>
+    <details class="whynote">
+      <summary>Why did beef double when hogs and broilers did not?</summary>
+      <p>All three industries built bigger, cheaper plants over this period. The difference was <b>demand</b>. Per capita beef consumption peaked in the mid-1970s and fell for two decades, so beef was a zero-sum market: every animal a new million-head plant slaughtered had to come out of a rival's kill floor, and high-cost plants exited. Broiler demand was growing so fast that big plants could expand without pushing anyone out; the pie grew around them. Same technology shock, opposite demand conditions, very different CR4 paths.</p>
+      <p>The beef-specific accelerants: <b>boxed beef</b> (fabricating carcasses into vacuum-packed cuts at the plant) added a second layer of scale economies and freed plants from old urban locations; <b>feedlots concentrated on the High Plains</b>, so new plants located beside their cattle supply; and new rural plants ran at <b>far lower labor costs</b> than the old-line urban packers. Growth in a stagnant market is exit, and exit is concentration. (USDA ERS, <em>Consolidation in U.S. Meatpacking</em>, AER-785.)</p>
+    </details>
+  </div>
+
+
+  <div class="spectrum">
+    <div class="speccol high">
+      <h3>Highly concentrated</h3>
+      <div class="range">CR4 above ~65% &middot; HHI typically well above 1,800</div>
+      <div class="indcard"><div class="iname">Wet corn milling</div><div class="inum">89<small>% CR4 (2017)</small></div><div class="inote">Sweeteners, starch, ethanol inputs. Economic Census.</div></div>
+      <div class="indcard"><div class="iname">Beef packing</div><div class="inum">85<small>% CR4 (2019)</small></div><div class="inote">Steer and heifer slaughter; the market on this desk. USDA ERS / Packers &amp; Stockyards.</div></div>
+      <div class="indcard"><div class="iname">Soybean processing</div><div class="inum">~80<small>% CR4</small></div><div class="inote">Crushing beans into meal and oil. Economic Census.</div></div>
+      <div class="indcard"><div class="iname">Corn seed</div><div class="inum">72<small>% CR2 (2018&ndash;20)</small></div><div class="inote">Just <em>two</em> firms plant 72% of corn acres, so HHI runs very high. USDA ERS.</div></div>
+      <div class="indcard"><div class="iname">Pork packing</div><div class="inum">67<small>% CR4 (2019)</small></div><div class="inote">Hog slaughter. USDA ERS.</div></div>
+    </div>
+    <div class="speccol mid">
+      <h3>Moderately concentrated</h3>
+      <div class="range">CR4 roughly 30&ndash;60% &middot; HHI often 1,000&ndash;1,800</div>
+      <div class="indcard"><div class="iname">Broiler processing</div><div class="inum">53<small>% CR4 (2020)</small></div><div class="inote">Chicken; less concentrated than beef, but recall the price-fixing case from Unit 9. USDA P&amp;S data.</div></div>
+      <div class="indcard"><div class="iname">Cow &amp; bull slaughter</div><div class="inum">47<small>% CR4 (2021)</small></div><div class="inote">Same species, different market than fed cattle, and only half as concentrated. Market definition matters. USDA P&amp;S.</div></div>
+      <div class="indcard"><div class="iname">Grocery retail (national)</div><div class="inum">34<small>% CR4 (2019)</small></div><div class="inote">But in most metro areas five or six chains hold most sales; define the market locally and concentration jumps. USDA ERS.</div></div>
+    </div>
+    <div class="speccol low">
+      <h3>Barely concentrated</h3>
+      <div class="range">CR4 in single digits &middot; HHI near zero</div>
+      <div class="indcard"><div class="iname">Corn and soybean farming</div><div class="inum">&lt;5<small>% CR4</small></div><div class="inote">Hundreds of thousands of farms; no single grower moves the price</div></div>
+      <div class="indcard"><div class="iname">Cow-calf ranching</div><div class="inum">&lt;5<small>% CR4</small></div><div class="inote">Hundreds of thousands of operations selling into four buyers</div></div>
+      <div class="indcard"><div class="iname">Fresh produce farming</div><div class="inum">&lt;10<small>% CR4</small></div><div class="inote">Textbook perfect competition territory</div></div>
+    </div>
+  </div>
+
+  <div class="squeeze">
+    <b>The squeeze.</b> Read the spectrum left to right and you have the central tension of agricultural markets: nearly perfectly competitive farmers <em>buy inputs from</em> and <em>sell output to</em> highly concentrated industries on both sides. A rancher with no market power sells cattle to four packers, using seed and equipment from a handful of suppliers. This is exactly why the Packers and Stockyards Act of 1921 exists, and why agriculture keeps antitrust economists employed.
+  </div>
+
+  <div class="sources">
+    <h4>Sources for these figures</h4>
+    <ul>
+      <li>MacDonald, Dong &amp; Fuglie (2023), <em>Concentration and Competition in U.S. Agribusiness</em>, USDA ERS, EIB-256: beef, pork, corn seed, and grocery retail figures. <a href="https://www.ers.usda.gov/publications/pub-details?pubid=106794" target="_blank" rel="noopener">ers.usda.gov</a></li>
+      <li>USDA ERS Amber Waves (Jan. 2024), <em>Concentration in U.S. Meatpacking Industry</em>: 85% steer/heifer and 67% hog CR4. <a href="https://www.ers.usda.gov/amber-waves/2024/january/concentration-in-u-s-meatpacking-industry-and-how-it-affects-competition-and-cattle-prices" target="_blank" rel="noopener">ers.usda.gov</a></li>
+      <li>USDA AMS Packers &amp; Stockyards annual reports: cow and bull slaughter concentration. <a href="https://www.ams.usda.gov/reports/psd-annual-reports" target="_blank" rel="noopener">ams.usda.gov</a></li>
+      <li>Federal Register (Oct. 2022), Inclusive Competition and Market Integrity Under the Packers and Stockyards Act: broiler CR4 of 53% in 2020, citing USDA P&amp;S data. <a href="https://www.federalregister.gov/documents/2022/10/03/2022-21114/inclusive-competition-and-market-integrity-under-the-packers-and-stockyards-act" target="_blank" rel="noopener">federalregister.gov</a></li>
+      <li>U.S. Census Bureau, Economic Census concentration ratios (2017): wet corn milling and soybean processing, as summarized by SDSU Extension. <a href="https://extension.sdstate.edu/grain-merchant-and-processor-consolidation-concentration-and-competition" target="_blank" rel="noopener">extension.sdstate.edu</a></li>
+    </ul>
+  </div>
+
+</section>
+
+<!-- STEP 6 -->
+<section class="card" aria-labelledby="s7h">
+  <div class="eyebrow">Step 6 &middot; Your turn: the seed industry</div>
+  <h2 id="s7h">Calculate one yourself: corn seed, 2015</h2>
+  <p class="sub">In 2015 the seed and agricultural chemical industry was led by six firms: Monsanto, DuPont, Syngenta, Dow, Bayer, and BASF. Below are stylized U.S. corn seed shares from just before the merger wave (individual shares rounded for hand calculation; the market as a whole is real). Compute CR4 and HHI by hand, ignoring the fringe, then check your answers.</p>
+
+  <table class="seedtbl">
+    <thead><tr><th>Firm</th><th>U.S. corn seed share</th></tr></thead>
+    <tbody>
+      <tr><td>Monsanto</td><td class="num">35%</td></tr>
+      <tr><td>DuPont Pioneer</td><td class="num">34%</td></tr>
+      <tr><td>AgReliant</td><td class="num">7%</td></tr>
+      <tr><td>Syngenta</td><td class="num">6%</td></tr>
+      <tr><td>Dow AgroSciences</td><td class="num">4%</td></tr>
+      <tr><td>Bayer</td><td class="num">1%</td></tr>
+      <tr class="fr"><td>Fringe (regional and independent seed companies)</td><td class="num">13%</td></tr>
+    </tbody>
+  </table>
+
+  <div class="calcrow">
+    <div class="calcfield"><label for="seedCR4">CR4 (%)</label><input id="seedCR4" type="number" inputmode="numeric" step="1" min="0" max="100" aria-describedby="seedFb"></div>
+    <div class="calcfield"><label for="seedHHI">HHI (points)</label><input id="seedHHI" type="number" inputmode="numeric" step="1" min="0" max="10000" aria-describedby="seedFb"></div>
+    <button id="seedCheck">Check my answers</button>
+    <button class="ghost" id="seedWork">Show the work</button>
+  </div>
+  <div class="fb calcfb" id="seedFb"></div>
+  <div class="worked" id="seedWorked">
+    CR4 = 35 + 34 + 7 + 6 = <b>82%</b><br>
+    HHI = 35&#178; + 34&#178; + 7&#178; + 6&#178; + 4&#178; + 1&#178; = 1,225 + 1,156 + 49 + 36 + 16 + 1 = <b>2,483</b><br>
+    <span style="font-size:.85rem;color:#4A5468">Already highly concentrated before any merger. (Counting the fringe as 100 small firms adds 13&#178;&divide;100 &asymp; 2 points.)</span>
+  </div>
+
+  <div style="margin-top:22px"><button id="waveBtn">Now watch what actually happened (2017&ndash;2018)</button></div>
+  <div class="wave" id="wave">
+    <div class="wavecard">
+      <h4>Dow + DuPont &rarr; Corteva</h4>
+      <p>&Delta;HHI = 2 &times; 34 &times; 4 = <span class="dhhi">+272</span>. Post-merger HHI well above 1,800 and &Delta; above 100: <b>hits the structural presumption</b>. Regulators cleared it only after requiring divestitures.</p>
+    </div>
+    <div class="wavecard">
+      <h4>Bayer + Monsanto ($63 billion)</h4>
+      <p>&Delta;HHI = 2 &times; 1 &times; 35 = <span class="dhhi">+70</span> in corn seed: below 100, so corn alone would clear the screen. But <b>market definition matters</b>: the deal raised concentration sharply in cottonseed, soybeans, and vegetable seeds, so the DOJ required Bayer to sell roughly $9 billion of seed and trait businesses to BASF before approving.</p>
+    </div>
+    <div class="wavecard">
+      <h4>ChemChina + Syngenta ($43 billion)</h4>
+      <p>&Delta;HHI = <span class="dhhi">+0</span>. ChemChina had no U.S. seed share, and a takeover by an outsider does not change concentration at all. HHI measures <b>structure, not ownership or nationality</b>: any concerns here ran through other policy channels, not the merger math.</p>
+    </div>
+    <p class="small" style="margin-top:10px">Where it landed: by 2018&ndash;20, Bayer and Corteva together held 71.6% of U.S. corn seed sales, and the four largest firms (with Syngenta and AgReliant) held a CR4 of 83.4% (USDA ERS, EIB-256). Six firms became four, and two of the four hold most of the market.</p>
+  </div>
+</section>
+
+<!-- STEP 7 -->
+<section class="card" aria-labelledby="s4h">
+  <div class="eyebrow">Step 7 &middot; Check yourself</div>
+  <h2 id="s4h">Six questions before you leave the desk</h2>
+
+  <div class="q">
+    <p class="qtext">1. Market A has two firms at 50% each. Market B has four firms at 25% each. Which market has the higher HHI?</p>
+    <div class="opts" data-answer="0">
+      <button class="opt">Market A (HHI = 5,000)</button>
+      <button class="opt">Market B (HHI = 5,000)</button>
+      <button class="opt">They are equal, both are 2,500</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Right. 50&sup2; + 50&sup2; = 5,000, while 4 &times; 25&sup2; = 2,500. Same total share at the top, double the concentration. Squaring rewards size.</template>
+    <template class="fb-bad">Square each share, then add. Market A: 50&sup2; + 50&sup2; = 5,000. Market B: 25&sup2; &times; 4 = 2,500. Fewer, bigger firms means a higher HHI even when the combined share is identical.</template>
+  </div>
+
+  <div class="q">
+    <p class="qtext">2. A firm with a 20% share merges with a firm holding 10%. Without recomputing the whole index, how much does HHI rise?</p>
+    <div class="opts" data-answer="2">
+      <button class="opt">100 points</button>
+      <button class="opt">200 points</button>
+      <button class="opt">400 points</button>
+      <button class="opt">900 points</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Exactly. The shortcut is &Delta;HHI = 2 &times; s&#8321; &times; s&#8322; = 2 &times; 20 &times; 10 = 400. That gold gnomon in the merger reveal is this number, drawn as area.</template>
+    <template class="fb-bad">Use the shortcut: (a + b)&sup2; = a&sup2; + b&sup2; + 2ab, so the index rises by exactly 2ab = 2 &times; 20 &times; 10 = 400 points. The two cross rectangles in the merged square are the increase.</template>
+  </div>
+
+  <div class="q">
+    <p class="qtext">3. A market sits at HHI 1,700. A proposed merger would raise it by 90 points. Under the 2023 structural presumption, is the merger presumed anticompetitive?</p>
+    <div class="opts" data-answer="1">
+      <button class="opt">Yes: the market becomes highly concentrated</button>
+      <button class="opt">No: it fails both parts of the test</button>
+      <button class="opt">Yes: any increase above 50 points is flagged</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Correct, and it is a near miss on both prongs: post-merger HHI is 1,790 (not above 1,800) and the change is 90 (not above 100). The presumption needs both conditions. Agencies can still investigate, but the structural tripwire is not hit.</template>
+    <template class="fb-bad">Check both prongs. Post-merger HHI = 1,700 + 90 = 1,790, which is below 1,800, and the 90-point change is below 100. The presumption requires post-HHI above 1,800 <em>and</em> a change above 100. This one narrowly clears both.</template>
+  </div>
+
+  <div class="q">
+    <p class="qtext">4. In Unit 9 you read about chicken processing executives indicted for fixing broiler prices. Which statute makes that a federal crime?</p>
+    <div class="opts" data-answer="0">
+      <button class="opt">Sherman Antitrust Act (1890)</button>
+      <button class="opt">Clayton Act (1914)</button>
+      <button class="opt">Packers and Stockyards Act (1921)</button>
+      <button class="opt">Hart-Scott-Rodino Act (1976)</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Right. Price-fixing agreements are per se illegal under Section 1 of the Sherman Act, and the DOJ can prosecute them criminally, which is why executives, not just firms, were indicted.</template>
+    <template class="fb-bad">Collusion among competitors falls under Section 1 of the Sherman Act, the 1890 foundation statute. It carries criminal penalties, which is why individual executives faced indictment in the broiler cases.</template>
+  </div>
+
+  <div class="q">
+    <p class="qtext">5. Every verdict on this merger desk gets its legal force from a statute blocking acquisitions whose effect "may be substantially to lessen competition." Which one?</p>
+    <div class="opts" data-answer="1">
+      <button class="opt">Sherman Antitrust Act (1890)</button>
+      <button class="opt">Clayton Act, Section 7 (1914)</button>
+      <button class="opt">Federal Trade Commission Act (1914)</button>
+      <button class="opt">Packers and Stockyards Act (1921)</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Correct. Section 7 of the Clayton Act is the merger law. The HHI thresholds in the Merger Guidelines are how the agencies operationalize that "substantially lessen competition" language.</template>
+    <template class="fb-bad">The merger statute is Section 7 of the Clayton Act (1914). Sherman covers collusion and monopolization after the fact; Clayton Section 7 lets the government stop a merger before harm occurs, and the HHI screen is its working tool.</template>
+  </div>
+
+  <div class="q">
+    <p class="qtext">6. Two large packers agree to merge. Why do the DOJ and FTC get to review the deal <em>before</em> it closes rather than after?</p>
+    <div class="opts" data-answer="1">
+      <button class="opt">The Packers and Stockyards Act requires USDA sign-off on all packer mergers</button>
+      <button class="opt">The Hart-Scott-Rodino Act requires large deals to be reported and to wait for review</button>
+      <button class="opt">They do not; antitrust review only happens after a merger is complete</button>
+    </div>
+    <div class="fb"></div>
+    <template class="fb-good">Exactly. Hart-Scott-Rodino (1976) created premerger notification: large deals must be filed with the DOJ and FTC and observe a waiting period. It is far easier to block a merger than to unscramble one.</template>
+    <template class="fb-bad">The tripwire is the Hart-Scott-Rodino Act (1976): large mergers must be reported to the DOJ and FTC and wait for review before closing. USDA polices conduct in livestock markets but does not approve or block mergers.</template>
+  </div>
+</section>
+
+
+<footer>
+  <div>
+    <div class="brand">Dr<span class="rex">.</span>Tremendous <span class="rex">&#129430;</span></div>
+    <div class="tagline">Solutions, made visible.</div>
+  </div>
+  <div class="footnote">Individual packer shares are illustrative estimates scaled to sum to the official four-firm concentration ratio of 85% for steer and heifer slaughter (USDA ERS, <em>Concentration and Competition in U.S. Agribusiness</em>, EIB-256, 2023; USDA AMS Packers &amp; Stockyards annual reports). Field guide figures: USDA ERS EIB-256 (beef, pork, corn seed, grocery retail), USDA Packers &amp; Stockyards data (broilers, cow and bull slaughter), U.S. Economic Census concentration ratios (wet corn milling, soybean processing). Merger thresholds follow the 2023 DOJ/FTC Merger Guidelines. For teaching use in ARE 201.</div>
+</footer>
+
+</div>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------- state ---------- */
+const BASE = [
+  {name:"Tyson",       share:26, color:"#16283F"},
+  {name:"JBS",         share:23, color:"#C29A26"},
+  {name:"Cargill",     share:22, color:"#3E6B4F"},
+  {name:"National Beef",share:14, color:"#A3402E"}
+];
+let firms = [];          // {name, share, color}
+let history = [];        // snapshots for undo
+let selected = [];       // indices selected for merger
+let pendingMerge = null; // {i,j, prediction:null|'flag'|'clear'}
+const GAUGE_MAX = 4000;
+
+const $ = id => document.getElementById(id);
+const fmt = n => Math.round(n).toLocaleString("en-US");
+
+function clone(a){return a.map(f=>({...f}));}
+function reset(){ firms = clone(BASE); history=[]; selected=[]; pendingMerge=null; renderAll(); }
+
+/* ---------- math ---------- */
+const FRINGE_N = 100; // fringe modeled as 100 equal small packers
+function fringe(){ return Math.max(0, 100 - firms.reduce((s,f)=>s+f.share,0)); }
+function fringeHHI(){ const f=fringe(); return f*f/FRINGE_N; }
+function hhi(){ return firms.reduce((s,f)=>s+f.share*f.share,0) + fringeHHI(); }
+function cr4(){ return firms.map(f=>f.share).sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b,0); }
+function zone(h){ return h<1000?["Unconcentrated","zone-un"]:h<1800?["Moderately concentrated","zone-mod"]:["Highly concentrated","zone-high"]; }
+
+/* ---------- step 1: sliders + gauge ---------- */
+function renderSliders(){
+  const box = $("firmrows"); box.innerHTML = "";
+  firms.forEach((f,i)=>{
+    const row = document.createElement("div"); row.className="firmrow";
+    row.innerHTML =
+      `<span class="firmname"><span class="dot" style="background:${f.color}"></span>${f.name}</span>
+       <input type="range" min="0" max="100" step="1" value="${Math.round(f.share)}" aria-label="${f.name} market share">
+       <span class="shareval">${Math.round(f.share)}%</span>`;
+    const slider = row.querySelector("input");
+    slider.addEventListener("input", ()=>{
+      let v = +slider.value;
+      const others = firms.reduce((s,g,k)=> k===i? s : s+g.share, 0);
+      if(others + v > 100){ v = 100 - others; slider.value = v; }
+      firms[i].share = v;
+      row.querySelector(".shareval").textContent = v + "%";
+      renderStats(); renderSquares(); syncStage();
+    });
+    box.appendChild(row);
+  });
+}
+function renderStats(){
+  const h = hhi();
+  $("hhiNum").textContent = fmt(h);
+  $("cr4Num").innerHTML = Math.round(cr4()) + "<small>%</small>";
+  $("fringeval").textContent = Math.round(fringe()) + "%";
+  const [zl, zc] = zone(h);
+  const badge = $("zoneBadge");
+  badge.textContent = zl; badge.className = "zonebadge " + zc;
+  $("needle").style.left = "calc(" + Math.min(100, h/GAUGE_MAX*100) + "% - 2px)";
+
+  const shares = firms.map(f=>Math.round(f.share));
+  const fh = fringeHHI();
+  $("hhiTip").innerHTML = "<b>Sum of squared shares</b><br>" +
+    shares.map(s=>s+"&#178;").join(" + ") + " + fringe = " + fmt(h) +
+    "<br><span style='opacity:.75'>Fringe: " + Math.round(fringe()) + "% split among 100 small packers adds " + Math.round(fringe()) + "&#178;&divide;100 &asymp; " + (Math.round(fh*10)/10) + " points.</span>";
+  const top4 = [...shares].sort((a,b)=>b-a).slice(0,4);
+  $("cr4Tip").innerHTML = "<b>Four-firm concentration ratio</b><br>Sum of the four largest shares:<br>" +
+    top4.join(" + ") + " = " + Math.round(cr4()) + "%";
+}
+
+/* ---------- step 2: squares ---------- */
+function renderSquares(){
+  const svg = $("sqviz");
+  const K = 4.4;                       // px per share point (viewBox units)
+  const baseY = 218;
+  let x = 8;
+  let parts = [], eq = [];
+  const sorted = [...firms].map((f,i)=>({...f,i})).sort((a,b)=>b.share-a.share);
+  sorted.forEach(f=>{
+    const s = Math.max(0, f.share), side = s*K;
+    if(s>0){
+      parts.push(`<rect x="${x}" y="${baseY-side}" width="${side}" height="${side}" fill="${f.color}" opacity="0.88" rx="4"></rect>`);
+      parts.push(`<text x="${x+side/2}" y="${baseY+18}" text-anchor="middle" font-family="Inter" font-size="13" font-weight="600" fill="#16283F">${f.name}</text>`);
+      parts.push(`<text x="${x+side/2}" y="${baseY+35}" text-anchor="middle" font-family="Fraunces" font-size="13" fill="#4A5468">${Math.round(s)}&#178; = ${fmt(s*s)}</text>`);
+      if(side>46) parts.push(`<text x="${x+side/2}" y="${baseY-side/2+5}" text-anchor="middle" font-family="Fraunces" font-size="15" font-weight="700" fill="#FBF7EE">${Math.round(s)}%</text>`);
+      x += side + 26;
+    }
+    eq.push(`${Math.round(s)}&#178;`);
+  });
+  svg.innerHTML = parts.join("");
+  $("hhiEq").innerHTML = "HHI &nbsp;=&nbsp; " + eq.join(" + ") + (fringe()>0 ? " + <span style='color:#4A5468'>" + (Math.round(fringeHHI()*10)/10) + " fringe</span>" : "") + " &nbsp;=&nbsp; <b>" + fmt(hhi()) + "</b>";
+}
+
+/* ---------- step 3: merger desk ---------- */
+function renderChips(){
+  const box = $("chips"); box.innerHTML="";
+  firms.forEach((f,i)=>{
+    const b = document.createElement("button");
+    b.className="chip"; b.setAttribute("aria-pressed", selected.includes(i) ? "true":"false");
+    b.innerHTML = `<span class="dot" style="background:${f.color}"></span>${f.name} &middot; ${Math.round(f.share)}%`;
+    b.addEventListener("click", ()=>{
+      if(selected.includes(i)) selected = selected.filter(k=>k!==i);
+      else { selected.push(i); if(selected.length>2) selected.shift(); }
+      pendingMerge = selected.length===2 ? {i:selected[0], j:selected[1], prediction:null} : null;
+      renderChips(); syncStage();
+    });
+    box.appendChild(b);
+  });
+  $("undoMerge").disabled = history.length===0;
+}
+
+function syncStage(){
+  const stage = $("stage");
+  if(!pendingMerge){
+    stage.className="mergestage empty";
+    stage.innerHTML = firms.length<2
+      ? "Only one packer remains. You built a monopoly. Use <b>Start over</b> to try a different path."
+      : "Select two firms above to open a merger review.";
+    return;
+  }
+  const a = firms[pendingMerge.i], b = firms[pendingMerge.j];
+  stage.className="mergestage";
+  if(pendingMerge.prediction===null){
+    stage.innerHTML =
+      `<div class="eyebrow">Case file</div>
+       <div class="predictq">${a.name} (${Math.round(a.share)}%) proposes to acquire ${b.name} (${Math.round(b.share)}%).</div>
+       <p class="small" style="margin-top:6px">Current HHI: <b>${fmt(hhi())}</b>. Before revealing the numbers: does this merger hit the structural presumption (post-HHI &gt; 1,800 <em>and</em> &Delta;HHI &gt; 100)?</p>
+       <div class="predictrow">
+         <button id="predFlag">Predict: flagged</button>
+         <button id="predClear" class="ghost">Predict: cleared</button>
+       </div>`;
+    $("predFlag").onclick = ()=>{ pendingMerge.prediction="flag"; reveal(); };
+    $("predClear").onclick = ()=>{ pendingMerge.prediction="clear"; reveal(); };
+  }
+}
+
+function reveal(){
+  const {i,j,prediction} = pendingMerge;
+  const a = firms[i], b = firms[j];
+  const before = hhi();
+  const delta = 2*a.share*b.share;
+  const after = before + delta;
+  const flagged = after>1800 && delta>100;
+  const right = (prediction==="flag")===flagged;
+
+  // commit the merger
+  history.push(clone(firms));
+  const merged = {name: a.name+" + "+b.name, share: a.share+b.share, color: a.color};
+  firms = firms.filter((_,k)=>k!==i && k!==j); firms.unshift(merged);
+  selected=[];
+
+  const stage = $("stage");
+  stage.className="mergestage";
+  stage.innerHTML =
+    `<div class="verdict ${flagged?'flag':'clear'}">
+      <div class="eyebrow">DOJ verdict</div>
+      <h3>${flagged ? "Flagged: presumed anticompetitive" : "Cleared the structural screen"}</h3>
+      <p class="small">Your prediction was <span class="predright ${right?'yes':'no'}">${right ? "correct" : "not quite"}</span>. ${flagged
+        ? "Post-merger HHI exceeds 1,800 and the increase exceeds 100 points, so both prongs of the presumption are met."
+        : "At least one prong of the test is not met, so the structural presumption does not apply (regulators could still investigate on other grounds)."}</p>
+      <div class="mathrow">
+        <div class="stat"><div class="label">HHI before</div><div class="num">${fmt(before)}</div></div>
+        <div class="stat"><div class="label">&Delta;HHI = 2ab</div><div class="num">+${fmt(delta)}</div></div>
+        <div class="stat"><div class="label">HHI after</div><div class="num">${fmt(after)}</div></div>
+      </div>
+    </div>
+    <div class="gnomonwrap">
+      <svg viewBox="0 0 ${(a.share+b.share)*4.4+40} ${(a.share+b.share)*4.4+40}" class="sqcanvas" role="img" aria-label="The merged square decomposed into a squared, b squared, and the 2ab gnomon">
+        ${gnomonSVG(a.share, b.share, a.color, b.color)}
+      </svg>
+      <div class="gnomonnote">
+        <div class="eyebrow">Why exactly +${fmt(delta)}?</div>
+        <p>The merged firm's square has side ${Math.round(a.share)} + ${Math.round(b.share)}. Its area contains the two old squares <em>plus</em> the gold L-shape: two rectangles of ${Math.round(a.share)} &times; ${Math.round(b.share)} each.</p>
+        <div class="big">(a + b)&sup2; = a&sup2; + b&sup2; + <b>2ab</b></div>
+        <div class="legendrow">
+          <span><span class="sw" style="background:${a.color};opacity:.88"></span>a&sup2; = ${fmt(a.share*a.share)}</span>
+          <span><span class="sw" style="background:${b.color};opacity:.88"></span>b&sup2; = ${fmt(b.share*b.share)}</span>
+          <span><span class="sw" style="background:#E4C766"></span>2ab = ${fmt(delta)}</span>
+        </div>
+      </div>
+    </div>
+    <p class="small" style="margin-top:14px">The market has been updated above: ${merged.name} now holds ${Math.round(merged.share)}%. Keep merging and watch the squares take over the board, or undo.</p>`;
+
+  pendingMerge = null;
+  renderSliders(); renderStats(); renderSquares(); renderChips();
+  stage.scrollIntoView({behavior:"smooth", block:"nearest"});
+}
+
+function gnomonSVG(a,b,ca,cb){
+  const K=4.4, m=8, S=(a+b)*K;
+  const aa=a*K, bb=b*K;
+  return `
+   <rect x="${m}" y="${m+bb}" width="${aa}" height="${aa}" fill="${ca}" opacity="0.88"></rect>
+   <rect x="${m+aa}" y="${m}" width="${bb}" height="${bb}" fill="${cb}" opacity="0.88"></rect>
+   <rect x="${m+aa}" y="${m+bb}" width="${bb}" height="${aa}" fill="#E4C766"></rect>
+   <rect x="${m}" y="${m}" width="${aa}" height="${bb}" fill="#E4C766"></rect>
+   <rect x="${m}" y="${m}" width="${S}" height="${S}" fill="none" stroke="#16283F" stroke-width="2.5" rx="4"></rect>
+   ${aa>40?`<text x="${m+aa/2}" y="${m+bb+aa/2+5}" text-anchor="middle" font-family="Fraunces" font-size="15" font-weight="700" fill="#FBF7EE">a&#178;</text>`:""}
+   ${bb>40?`<text x="${m+aa+bb/2}" y="${m+bb/2+5}" text-anchor="middle" font-family="Fraunces" font-size="15" font-weight="700" fill="#FBF7EE">b&#178;</text>`:""}
+   <text x="${m+aa+bb/2}" y="${m+bb+aa/2+5}" text-anchor="middle" font-family="Fraunces" font-size="14" font-weight="700" fill="#16283F">ab</text>
+   <text x="${m+aa/2}" y="${m+bb/2+5}" text-anchor="middle" font-family="Fraunces" font-size="14" font-weight="700" fill="#16283F">ab</text>`;
+}
+
+/* ---------- undo / reset ---------- */
+$("undoMerge").addEventListener("click", ()=>{
+  if(history.length){ firms = history.pop(); selected=[]; pendingMerge=null; renderAll(); }
+});
+$("resetAll").addEventListener("click", reset);
+$("resetShares").addEventListener("click", reset);
+
+/* ---------- quiz ---------- */
+document.querySelectorAll(".q").forEach(q=>{
+  const opts = q.querySelector(".opts");
+  const ans = +opts.dataset.answer;
+  const fb = q.querySelector(".fb");
+  const good = q.querySelector(".fb-good").innerHTML;
+  const bad  = q.querySelector(".fb-bad").innerHTML;
+  opts.querySelectorAll(".opt").forEach((btn,k)=>{
+    btn.addEventListener("click", ()=>{
+      opts.querySelectorAll(".opt").forEach((b2,k2)=>{
+        b2.classList.remove("correct","wrong");
+        if(k2===ans) b2.classList.add("correct");
+      });
+      if(k!==ans) btn.classList.add("wrong");
+      fb.className = "fb show " + (k===ans ? "good":"bad");
+      fb.innerHTML = k===ans ? good : bad;
+    });
+  });
+});
+
+
+/* ---------- seed exercise ---------- */
+(function(){
+  const CR4=82, HHI=2483, TOL=6; // accept with-fringe answers too
+  const fb=document.getElementById("seedFb");
+  const iC=document.getElementById("seedCR4"), iH=document.getElementById("seedHHI");
+  document.getElementById("seedCheck").addEventListener("click",()=>{
+    const c=parseFloat(iC.value), h=parseFloat(iH.value);
+    const cOK=Math.abs(c-CR4)<0.6, hOK=Math.abs(h-HHI)<=TOL;
+    iC.className=isNaN(c)?"":(cOK?"good":"bad");
+    iH.className=isNaN(h)?"":(hOK?"good":"bad");
+    if(isNaN(c)||isNaN(h)){ fb.className="fb calcfb show bad"; fb.textContent="Enter both numbers first: CR4 as a percent, HHI as points."; return; }
+    if(cOK&&hOK){ fb.className="fb calcfb show good"; fb.innerHTML="Both right. CR4 = 82% and HHI = 2,483: this market was already deep in the highly concentrated zone <em>before</em> the merger wave."; }
+    else if(cOK){ fb.className="fb calcfb show bad"; fb.innerHTML="CR4 is right. For HHI, square each of the six shares first, then add. The two big squares do almost all the work."; }
+    else if(hOK){ fb.className="fb calcfb show bad"; fb.innerHTML="HHI is right. CR4 is just the sum of the four largest shares, no squaring."; }
+    else { fb.className="fb calcfb show bad"; fb.innerHTML="Not yet. CR4: add the four largest shares. HHI: square each share, then add. Ignore the fringe. Use Show the work if you are stuck."; }
+  });
+  document.getElementById("seedWork").addEventListener("click",()=>{
+    document.getElementById("seedWorked").classList.toggle("show");
+  });
+  document.getElementById("waveBtn").addEventListener("click",(e)=>{
+    document.getElementById("wave").classList.add("show");
+    e.target.style.display="none";
+  });
+})();
+
+/* ---------- boot ---------- */
+function renderAll(){ renderSliders(); renderStats(); renderSquares(); renderChips(); syncStage(); }
+reset();
+})();
+</script>
+<script>window.goatcounter={path:function(p){return location.host+p}}</script>
+<script>if(location.protocol==="https:"||location.protocol==="http:"){var analytics=document.createElement("script");analytics.dataset.goatcounter="https://jtreme.goatcounter.com/count";analytics.async=true;analytics.src="https://gc.zgo.at/count.js";document.head.appendChild(analytics);}</script>
+</body>
+</html>
